@@ -1,0 +1,17 @@
+# Core dependency bounds follow the official Dome-DETR requirements.
+torch>=2.0.1
+torchvision>=0.15.2
+faster-coco-eval>=1.6.5
+faster-coco-eval-aitod
+numpy
+Pillow
+pycocotools
+PyYAML
+tensorboard
+scipy
+matplotlib
+opencv-python
+calflops
+transformers
+scikit-image
+tqdm

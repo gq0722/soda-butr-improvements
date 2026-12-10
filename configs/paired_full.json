@@ -1,0 +1,10 @@
+{
+  "min_score": 0.02,
+  "min_pair_iou": 0.35,
+  "train_positive_iou": 0.35,
+  "hidden_dim": 48,
+  "edge_delta_scale": 0.5,
+  "learning_rate": 0.001,
+  "smooth_l1_beta": 0.05,
+  "checkpoint_interval_images": 32
+}

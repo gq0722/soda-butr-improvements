@@ -8,6 +8,7 @@ from torch import nn
 from torchvision.ops import box_iou
 
 
+SETTINGS = json.loads((Path(__file__).resolve().parent / "configs" / "paired_full.json").read_text())
 GROUPS = ("A", "L", "Q", "LQ")
 
 
@@ -29,7 +30,7 @@ def prepare_pairs(groups, coords):
                 center = (rows[:, :2]+rows[:, 2:4])/2
                 valid = (center >= center.new_tensor(common[:2])).all(1)
                 valid &= (center <= center.new_tensor(common[2:])).all(1)
-                indices.append(torch.where(valid & (rows[:, 4] >= .02))[0])
+                indices.append(torch.where(valid & (rows[:, 4] >= SETTINGS["min_score"]))[0])
             a, b = indices
             if not len(a) or not len(b):
                 continue
@@ -38,7 +39,7 @@ def prepare_pairs(groups, coords):
             overlap.masked_fill_(p[:, 5, None] != q[None, :, 5], 0)
             quality, near = overlap.max(1)
             mutual = overlap.argmax(0)[near] == torch.arange(len(a))
-            for k in torch.where(mutual & (quality >= .35))[0].tolist():
+            for k in torch.where(mutual & (quality >= SETTINGS["min_pair_iou"]))[0].tolist():
                 candidates.append((float(quality[k]), i, int(a[k]), j, int(b[near[k]])))
     used = set()
     pairs = []
@@ -73,8 +74,8 @@ def quality_target(box, labels, gt, gt_labels):
 class PairHeads(nn.Module):
     def __init__(self):
         super().__init__()
-        self.edges = nn.Sequential(nn.Linear(14,48),nn.ReLU(),nn.Linear(48,4))
-        self.confidence = nn.Sequential(nn.Linear(18,48),nn.ReLU(),nn.Linear(48,1))
+        self.edges = nn.Sequential(nn.Linear(14,SETTINGS["hidden_dim"]),nn.ReLU(),nn.Linear(SETTINGS["hidden_dim"],4))
+        self.confidence = nn.Sequential(nn.Linear(18,SETTINGS["hidden_dim"]),nn.ReLU(),nn.Linear(SETTINGS["hidden_dim"],1))
         for head in (self.edges,self.confidence):
             nn.init.zeros_(head[-1].weight)
             nn.init.zeros_(head[-1].bias)
@@ -85,7 +86,7 @@ class PairHeads(nn.Module):
         delta = ((q[:,:4]-box)/size(box)).clamp(-1,1)
         features = torch.cat((delta, margins(box,pairs[:,2:4]).clamp(0,2),
                               margins(q[:,:4],pairs[:,4:6]).clamp(0,2),p[:,4:5],q[:,4:5]),1)
-        moved = box + self.edges(features).tanh()*.5*delta*size(box)
+        moved = box + self.edges(features).tanh()*SETTINGS["edge_delta_scale"]*delta*size(box)
         valid = (moved[:,2:] > moved[:,:2]).all(1,keepdim=True)
         moved = torch.where(valid,moved,box)
         def score(b):
@@ -101,12 +102,12 @@ def update(head, optimizer, rows, pairs, gt, labels):
     base, moved, raw_score, moved_score = head(rows,pairs)
     cls=rows[pairs[:,0],5]
     q, idx = quality_target(base,cls,gt,labels)
-    positive = q >= .35
+    positive = q >= SETTINGS["train_positive_iou"]
     # Negatives also supervise score calibration; localization uses attributable GT only.
     loc = moved.sum()*0
     if positive.any():
         residual=(moved[positive]-gt[idx[positive]])/size(base[positive])
-        loc=nn.functional.smooth_l1_loss(residual,torch.zeros_like(residual),beta=.05)
+        loc=nn.functional.smooth_l1_loss(residual,torch.zeros_like(residual),beta=SETTINGS["smooth_l1_beta"])
     new_q,_=quality_target(moved.detach(),cls,gt,labels)
     thresholds=torch.arange(.50,.96,.05)
     def bce(score, iou):
@@ -129,9 +130,9 @@ def save(obj,path):
 
 def run(args,train,val,work,read,axis,detect,merge,measure,classes):
     head=PairHeads()
-    opt=torch.optim.AdamW(head.parameters(),lr=.001)
+    opt=torch.optim.AdamW(head.parameters(),lr=SETTINGS["learning_rate"])
     manifest=dict(seed=args.seed,checkpoint=hashlib.sha256(Path(args.checkpoint).read_bytes()).hexdigest(),
-                  train=len(train),val=len(val),version=1)
+                  train=len(train),val=len(val),version=1, settings=SETTINGS)
     runfile=work/"paired_config.json"
     if runfile.exists() and json.loads(runfile.read_text())!=manifest:
         raise RuntimeError("Resume config differs; choose another output directory")
@@ -154,7 +155,7 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
         im,gt,labels=read("train",train[i])
         rows,pairs=forward_image(im)
         seen+=update(head,opt,rows,pairs,gt,labels)
-        if (i+1)%32==0 or i+1==len(train):
+        if (i+1)%SETTINGS["checkpoint_interval_images"]==0 or i+1==len(train):
             save(dict(head=head.state_dict(),optimizer=opt.state_dict(),offset=i+1,pairs=seen),ckpt)
             print("train originals",i+1,len(train),"paired examples",seen,flush=True)
     if seen==0:

@@ -96,6 +96,53 @@ class PairHeads(nn.Module):
         return box,moved,score(box),score(moved)
 
 
+def geometry_controls(rows, pairs, width, height):
+    """Prefer the unclipped view independently for each of the four edges."""
+    boxes = [rows[pairs[:, i], :4] for i in (0, 1)]
+    flags = []
+    for box, origin in zip(boxes, (pairs[:, 2:4], pairs[:, 4:6])):
+        end = origin + 800
+        internal = torch.cat((origin > 0, end < end.new_tensor([width, height])), 1)
+        distance = torch.cat((box[:, :2] - origin, end - box[:, 2:]), 1)
+        flags.append(internal & (distance <= 1))
+    mean = (boxes[0] + boxes[1]) / 2
+    visible = torch.where(flags[0] & ~flags[1], boxes[1], mean)
+    visible = torch.where(flags[1] & ~flags[0], boxes[0], visible)
+    valid = (visible[:, 2:] > visible[:, :2]).all(1, keepdim=True)
+    return mean, torch.where(valid, visible, mean)
+
+
+def geometry_diagnostics(rows, pairs, boxes, gt, labels, width, height):
+    """Post-prediction diagnostic. Attribute both views to the same annotated object."""
+    small = ((gt[:, 2:] - gt[:, :2]).prod(1) <= 144)
+    result = {"es_gt": int(small.sum()), "paired_es_gt": 0, "strata": {}}
+    if not len(gt) or not len(pairs):
+        return result
+    first, second = rows[pairs[:, 0]], rows[pairs[:, 1]]
+    q1, id1 = quality_target(first[:, :4], first[:, 5], gt, labels)
+    q2, id2 = quality_target(second[:, :4], second[:, 5], gt, labels)
+    matched = (q1 >= 0.5) & (q2 >= 0.5) & (id1 == id2)
+    result["paired_es_gt"] = len(id1[matched & small[id1]].unique())
+    target = gt[id1]
+    clipped = torch.zeros(len(pairs), dtype=torch.bool)
+    for origin in (pairs[:, 2:4], pairs[:, 4:6]):
+        end = origin + 800
+        clipped |= ((target[:, :2] < origin) & (origin > 0)).any(1)
+        clipped |= ((target[:, 2:] > end) & (end < end.new_tensor([width, height]))).any(1)
+    for name, mask in (("clipped", matched & clipped), ("visible", matched & ~clipped)):
+        truth = target[mask]
+        stats = {"pairs": len(truth)}
+        for group, candidate in boxes.items():
+            box = candidate[mask]
+            inter = (torch.minimum(box[:, 2:], truth[:, 2:]) -
+                     torch.maximum(box[:, :2], truth[:, :2])).clamp_min(0).prod(1)
+            union = (box[:, 2:] - box[:, :2]).prod(1) + (truth[:, 2:] - truth[:, :2]).prod(1) - inter
+            stats[group] = {"sum_iou": float((inter / union.clamp_min(1e-9)).sum()),
+                            "sum_absolute_edge_error_px": (box - truth).abs().sum(0).tolist()}
+        result["strata"][name] = stats
+    return result
+
+
 def update(head, optimizer, rows, pairs, gt, labels):
     if not len(pairs):
         return 0
@@ -133,13 +180,29 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
     opt=torch.optim.AdamW(head.parameters(),lr=SETTINGS["learning_rate"])
     manifest=dict(seed=args.seed,checkpoint=hashlib.sha256(Path(args.checkpoint).read_bytes()).hexdigest(),
                   train=len(train),val=len(val),version=1, settings=SETTINGS)
+    reference = args.geometry_reference
+    groups_to_score = ("A", "M", "V", "L") if reference else GROUPS
+    if reference:
+        if reference.resolve() == work.resolve():
+            raise ValueError("Choose a separate geometry output directory")
+        if json.loads((reference/"paired_config.json").read_text()) != manifest:
+            raise ValueError("Reference checkpoint, settings, split sizes or seed differ")
+        head_file = reference/"pair_heads.pt"
+        manifest["geometry_version"] = 1
+        manifest["head_sha256"] = hashlib.sha256(head_file.read_bytes()).hexdigest()
     runfile=work/"paired_config.json"
     if runfile.exists() and json.loads(runfile.read_text())!=manifest:
         raise RuntimeError("Resume config differs; choose another output directory")
     runfile.write_text(json.dumps(manifest,indent=2))
     ckpt=work/"pair_heads.pt"
     offset=seen=0
-    if ckpt.exists():
+    if reference:
+        ck = torch.load(head_file, map_location="cpu", weights_only=True)
+        head.load_state_dict(ck["head"])
+        offset, seen = ck["offset"], ck["pairs"]
+        if offset != len(train):
+            raise ValueError("Reference head training is incomplete")
+    elif ckpt.exists():
         ck=torch.load(ckpt,weights_only=True)
         head.load_state_dict(ck["head"])
         opt.load_state_dict(ck["optimizer"])
@@ -180,10 +243,16 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
                 base,moved,score0,score1=head(rows,pairs)
                 moved[:,0::2].clamp_(0,im.width)
                 moved[:,1::2].clamp_(0,im.height)
-            for group in GROUPS:
+                if reference:
+                    mean, visible = geometry_controls(rows, pairs, im.width, im.height)
+            for group in groups_to_score:
                 det=rows.clone()
                 if len(pairs):
                     ids=pairs[:,0]
+                    if group == "M":
+                        det[ids,:4] = mean
+                    if group == "V":
+                        det[ids,:4] = visible
                     if "L" in group:
                         det[ids,:4]=moved
                     if "Q" in group:
@@ -195,17 +264,26 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
                     for l,t,r,b,s,_ in subset.tolist():
                         result.append(dict(image_id=int(name),category_id=c+1,bbox=[l,t,r-l,b-t],score=s))
                 record[group]=result
+            if reference:
+                boxes = dict(A=base, M=mean, V=visible, L=moved) if len(pairs) else {}
+                record["diagnostics"] = geometry_diagnostics(rows, pairs, boxes, gt, labels, im.width, im.height)
             tmp=path.with_suffix(".tmp")
             tmp.write_text(json.dumps(record,separators=(",",":")))
             tmp.replace(path)
             if (i+1)%32==0:
                 print("validation originals",i+1,len(val),flush=True)
     assert len(list(pred.glob("*.json")))==len(val)
-    scores={g:measure(gtdata,g) for g in GROUPS}
-    interaction={m:scores["LQ"][m]-scores["L"][m]-scores["Q"][m]+scores["A"][m]
+    scores={g:measure(gtdata,g) for g in groups_to_score}
+    interaction={} if reference else {m:scores["LQ"][m]-scores["L"][m]-scores["Q"][m]+scores["A"][m]
                  for m in ("AP","AP50","AP75","APeS") if all(scores[g].get(m) is not None for g in GROUPS)}
     report=dict(**manifest,paired_training_examples=seen,classes=classes,groups=scores,
                 interaction_points=interaction,protocol="converted SODA-D validation; no official ignore regions")
+    if reference:
+        previous = json.loads((reference/"metrics.json").read_text())["groups"]
+        for group in ("A", "L"):
+            for metric in ("AP", "AP50", "AP75", "APeS"):
+                if abs(scores[group][metric] - previous[group][metric]) > 0.01:
+                    raise ValueError(f"{group} {metric} differs from reference by over 0.01 points")
     (work/"metrics.json").write_text(json.dumps(report,indent=2))
     print("Complete:",work/"metrics.json",flush=True)
 

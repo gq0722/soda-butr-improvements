@@ -46,3 +46,29 @@ venv/bin/python -u bootstrap_al.py --run runs/paired-full-270783
 ~~~
 
 如原图包位于其他数据卷，追加参数 --images /path/to/Images.zip。结果写入实验目录下的 bootstrap_AL.json，报告 L 减 A 的 AP、AP50、AP75 和极小目标 AP 差值及逐指标 95% 百分位区间。区间描述固定检查点在验证图像抽样中的波动，多训练种子之间的波动需单独验证。
+
+## 第三轮：跨切片定位的收益来自哪里？
+
+第二轮同一 checkpoint 上，L 相对 A 提升 0.091 AP，极小目标提升 0.143 AP。原图配对 bootstrap 的 95% 区间分别为 [0.046, 0.125] 和 [0.050, 0.210] 个百分点。这衡量验证图抽样波动，训练种子和 checkpoint 的影响仍待验证。当前使用转换版 SODA-D 标签，缺少官方 ignore regions，论文表格需注明此口径。
+
+### 第一阶段 · 已提供运行入口
+
+在完成第二轮的服务器仓库执行。需要保留原运行目录的 pair_heads.pt、paired_config.json、metrics.json，以及同一检测器 snapshot.pt。若只有 Git 克隆，可以先以相同权重和 seed 执行第二轮全量命令生成定位头。
+
+```bash
+git pull --ff-only
+SODA_OUT="$PWD/runs/geometry-270783" bash run_soda_improvements.sh --geometry-reference runs/paired-full-270783
+for baseline in M V A; do
+  venv/bin/python bootstrap_al.py --run runs/geometry-270783 --baseline "$baseline" --images "${SODA_IMAGES:-Images.zip}" || exit 1
+done
+```
+
+四组共享一次检测、匹配、代表框、原始置信度与 NMS。A 保留代表框。M 对两框的四条边分别取均值。V 在某一视图的预测边距切片内部边界不超过 1 像素、另一视图可见时采用另一条边，其余情况取均值；原图外边界排除，拼接出无效框时回退到均值。L 复用第二轮的学习式四边修正。全部覆盖 5,017 张验证原图，A 和 L 须在四项指标上复现第二轮结果，容差为 0.01 个百分点。
+
+主要比较 L−M 的极小目标 AP（原图框面积 ≤144 平方像素）。同时报告 L−V、L−A、总体 AP、AP50、AP75 及图像级配对区间。metrics.json 提供点估计，bootstrap_ML.json 等提供区间。每张预测文件的 diagnostics 记录两视图同时匹配同一同类 GT（各 IoU ≥0.5）的框对，分为 GT 被切片截断和完整可见两组。各组边误差和 IoU 总和除以累计框对数即可得到均值。汇总 paired_es_gt / es_gt 可估计可被该机制直接影响的极小目标比例。该诊断偏向已有两个较好预测的目标，漏检需结合覆盖率解读。
+
+### 第二、三阶段 · 按结果推进
+
+1. 若 L 对 M 的主要指标区间下界大于零，并优于 V，换最终 12 epoch BUTR-S 权重，用该检测器的训练集预测重新训练定位头，再复跑四组。若 V 或 M 持平或更好，优先验证该简单规则。若增益无法复现，停止扩展定位头。
+2. 在相同 SODA-D 划分上训练 YOLO11s，对照其自身 A 与入选方法。学习式方案需要用 YOLO11s 的训练输出重新拟合头。固定切片尺寸、步长、评测实现和验证图，分别报告每种检测器的绝对 AP 和方法带来的差值。YOLO 接口与训练属于后续工作。
+3. 效率比较采用同一设备、相同 batch、预热及固定原图列表，逐组独立计时，报告从解码图像至最终框的每图延迟及峰值显存。四组联合验证的总耗时不能充当单组部署延迟。

@@ -13,7 +13,9 @@ from src.core import YAMLConfig
 parser=argparse.ArgumentParser(description="Frozen BUTR-S cross-tile experiments")
 parser.add_argument("--images",default="Images.zip")
 parser.add_argument("--checkpoint",default="snapshot.pt")
-parser.add_argument("--paired-full", action="store_true", help="Full-data paired localization and quality factorial")
+mode=parser.add_mutually_exclusive_group()
+mode.add_argument("--geometry-reference", type=Path, help="Evaluate A/M/V/L with a completed paired-full run")
+mode.add_argument("--paired-full", action="store_true", help="Full-data paired localization and quality factorial")
 parser.add_argument("--train-images",type=int,default=None)
 parser.add_argument("--val-images",type=int,default=0,help="0 = entire validation split")
 parser.add_argument("--device",default="cuda")
@@ -21,7 +23,7 @@ parser.add_argument("--seed",type=int,default=41)
 parser.add_argument("--out",default="results")
 args=parser.parse_args()
 if args.train_images is None:
-    args.train_images=0 if args.paired_full else 512
+    args.train_images=0 if args.paired_full or args.geometry_reference else 512
 assert args.train_images>=0 and args.val_images>=0
 torch.set_num_threads(2)
 torch.manual_seed(args.seed)
@@ -188,7 +190,7 @@ def measure(gtdata,group):
     return dict(AP=mean(p[:,:,:,0,-1]),AP50=mean(p[0,:,:,0,-1]),AP75=mean(p[5,:,:,0,-1]),APeS=mean(p[:,:,:,4,-1]),class_AP=[mean(p[:,:,i,0,-1]) for i in range(9)])
 
 classes=["people","rider","bicycle","motor","vehicle","traffic-sign","traffic-light","traffic-camera","warning-cone"]
-if args.paired_full:
+if args.paired_full or args.geometry_reference:
     # Decode unmodified BUTR proposals; all four arms share exactly these rows.
     d._select_topk=original_select
     from paired_full import run

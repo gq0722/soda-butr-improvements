@@ -24,8 +24,8 @@ if [[ ! -f "$image" ]]; then
   done
 fi
 echo "$sha  $image" | sha256sum -c -
-output="$PWD/runs/$(date +%Y%m%d-%H%M%S)"
+output="${SODA_OUT:-$PWD/runs/$(date +%Y%m%d-%H%M%S)}"
 mkdir -p "$output"
-echo "A-F improvement experiment: $output"
-"$py" -u experiment.py --images "$image" --out "$output" "$@" 2>&1 | tee "$output/run.log"
+echo "Experiment output: $output"
+"$py" -u experiment.py --images "$image" --out "$output" "$@" 2>&1 | tee -a "$output/run.log"
 exit 0

@@ -13,13 +13,16 @@ from src.core import YAMLConfig
 parser=argparse.ArgumentParser(description="Frozen BUTR-S cross-tile experiments")
 parser.add_argument("--images",default="Images.zip")
 parser.add_argument("--checkpoint",default="snapshot.pt")
-parser.add_argument("--train-images",type=int,default=512)
+parser.add_argument("--paired-full", action="store_true", help="Full-data paired localization and quality factorial")
+parser.add_argument("--train-images",type=int,default=None)
 parser.add_argument("--val-images",type=int,default=0,help="0 = entire validation split")
 parser.add_argument("--device",default="cuda")
 parser.add_argument("--seed",type=int,default=41)
 parser.add_argument("--out",default="results")
 args=parser.parse_args()
-assert args.train_images>0 and args.val_images>=0
+if args.train_images is None:
+    args.train_images=0 if args.paired_full else 512
+assert args.train_images>=0 and args.val_images>=0
 torch.set_num_threads(2)
 torch.manual_seed(args.seed)
 device=torch.device(args.device)
@@ -61,30 +64,6 @@ def scale(b):
     return wh(b).repeat(1,2)
 def pooled(f,b):
     return roi_align(f,[b.to(device)],(3,3),spatial_scale=f.shape[-1]/800,aligned=True).flatten(1)
-head=nn.Sequential(nn.LazyLinear(96),nn.ReLU(),nn.Linear(96,4),nn.Tanh()).to(device)
-optim=torch.optim.AdamW(head.parameters(),lr=0.0005)
-updates=0
-for n in train:
-    im,gt,cl=read("train",n)
-    grid=[(x,y) for y in axis(im.height) for x in axis(im.width)]
-    rng.shuffle(grid)
-    for x,y in grid:
-        g=gt-torch.tensor([x,y,x,y])
-        g=g[(g[:,:2]>=0).all(1)&(g[:,2:]<=800).all(1)]
-        if not len(g):continue
-        g=g.repeat(3,1).to(device)
-        b=(g+(torch.rand_like(g)-0.5)*scale(g)*0.45).clamp(0,800)
-        keep=(b[:,2:]>b[:,:2]).all(1)
-        if not keep.any():continue
-        g,b=g[keep],b[keep]
-        with torch.no_grad():f=model.backbone(crop(im,x,y))[0]
-        pred=head(pooled(f,b))*0.4
-        loss=nn.functional.smooth_l1_loss(pred,(g-b)/scale(b),beta=0.05)
-        optim.zero_grad();loss.backward();optim.step()
-        updates+=1
-        break
-assert updates>0,"No train ROIs"
-torch.save(head.state_dict(),work/"refiner.pt")
 def matches(a,b):
     # Mutual best IoU with identical classes yields one-to-one correspondence.
     if len(a)==0 or len(b)==0:return []
@@ -209,6 +188,36 @@ def measure(gtdata,group):
     return dict(AP=mean(p[:,:,:,0,-1]),AP50=mean(p[0,:,:,0,-1]),AP75=mean(p[5,:,:,0,-1]),APeS=mean(p[:,:,:,4,-1]),class_AP=[mean(p[:,:,i,0,-1]) for i in range(9)])
 
 classes=["people","rider","bicycle","motor","vehicle","traffic-sign","traffic-light","traffic-camera","warning-cone"]
+if args.paired_full:
+    # Decode unmodified BUTR proposals; all four arms share exactly these rows.
+    d._select_topk=original_select
+    from paired_full import run
+    run(args,train,val,work,read,axis,detect,merge,measure,classes)
+    raise SystemExit(0)
+head=nn.Sequential(nn.LazyLinear(96),nn.ReLU(),nn.Linear(96,4),nn.Tanh()).to(device)
+optim=torch.optim.AdamW(head.parameters(),lr=0.0005)
+updates=0
+for n in train:
+    im,gt,cl=read("train",n)
+    grid=[(x,y) for y in axis(im.height) for x in axis(im.width)]
+    rng.shuffle(grid)
+    for x,y in grid:
+        g=gt-torch.tensor([x,y,x,y])
+        g=g[(g[:,:2]>=0).all(1)&(g[:,2:]<=800).all(1)]
+        if not len(g):continue
+        g=g.repeat(3,1).to(device)
+        b=(g+(torch.rand_like(g)-0.5)*scale(g)*0.45).clamp(0,800)
+        keep=(b[:,2:]>b[:,:2]).all(1)
+        if not keep.any():continue
+        g,b=g[keep],b[keep]
+        with torch.no_grad():f=model.backbone(crop(im,x,y))[0]
+        pred=head(pooled(f,b))*0.4
+        loss=nn.functional.smooth_l1_loss(pred,(g-b)/scale(b),beta=0.05)
+        optim.zero_grad();loss.backward();optim.step()
+        updates+=1
+        break
+assert updates>0,"No train ROIs"
+torch.save(head.state_dict(),work/"refiner.pt")
 gtdata=dict(info={},images=[],annotations=[],categories=[dict(id=i+1,name=n) for i,n in enumerate(classes)])
 predpath=work/"predictions"
 predpath.mkdir(exist_ok=False)

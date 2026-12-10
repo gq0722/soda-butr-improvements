@@ -1,0 +1,636 @@
+train originals 32 12383 paired examples 6249
+train originals 64 12383 paired examples 12895
+train originals 96 12383 paired examples 17289
+train originals 128 12383 paired examples 23044
+train originals 160 12383 paired examples 28720
+train originals 192 12383 paired examples 34172
+train originals 224 12383 paired examples 39164
+train originals 256 12383 paired examples 44510
+train originals 288 12383 paired examples 48786
+train originals 320 12383 paired examples 55249
+train originals 352 12383 paired examples 60131
+train originals 384 12383 paired examples 66174
+train originals 416 12383 paired examples 72217
+train originals 448 12383 paired examples 78237
+train originals 480 12383 paired examples 82712
+train originals 512 12383 paired examples 88476
+train originals 544 12383 paired examples 93161
+train originals 576 12383 paired examples 97621
+train originals 608 12383 paired examples 104084
+train originals 640 12383 paired examples 108461
+train originals 672 12383 paired examples 113567
+train originals 704 12383 paired examples 118578
+train originals 736 12383 paired examples 123708
+train originals 768 12383 paired examples 129572
+train originals 800 12383 paired examples 132977
+train originals 832 12383 paired examples 138213
+train originals 864 12383 paired examples 144592
+train originals 896 12383 paired examples 149341
+train originals 928 12383 paired examples 154939
+train originals 960 12383 paired examples 160648
+train originals 992 12383 paired examples 164240
+train originals 1024 12383 paired examples 169268
+train originals 1056 12383 paired examples 174498
+train originals 1088 12383 paired examples 179643
+train originals 1120 12383 paired examples 184781
+train originals 1152 12383 paired examples 189454
+train originals 1184 12383 paired examples 194472
+train originals 1216 12383 paired examples 199941
+train originals 1248 12383 paired examples 205193
+train originals 1280 12383 paired examples 210673
+train originals 1312 12383 paired examples 215505
+train originals 1344 12383 paired examples 222961
+train originals 1376 12383 paired examples 228011
+train originals 1408 12383 paired examples 234208
+train originals 1440 12383 paired examples 238701
+train originals 1472 12383 paired examples 244473
+train originals 1504 12383 paired examples 249955
+train originals 1536 12383 paired examples 256033
+train originals 1568 12383 paired examples 261710
+train originals 1600 12383 paired examples 267439
+train originals 1632 12383 paired examples 271158
+train originals 1664 12383 paired examples 275800
+train originals 1696 12383 paired examples 280575
+train originals 1728 12383 paired examples 284914
+train originals 1760 12383 paired examples 290093
+train originals 1792 12383 paired examples 294718
+train originals 1824 12383 paired examples 298474
+train originals 1856 12383 paired examples 303830
+train originals 1888 12383 paired examples 308759
+train originals 1920 12383 paired examples 312878
+train originals 1952 12383 paired examples 317500
+train originals 1984 12383 paired examples 322352
+train originals 2016 12383 paired examples 328112
+train originals 2048 12383 paired examples 332453
+train originals 2080 12383 paired examples 336871
+train originals 2112 12383 paired examples 341183
+train originals 2144 12383 paired examples 348315
+train originals 2176 12383 paired examples 353197
+train originals 2208 12383 paired examples 358106
+train originals 2240 12383 paired examples 362639
+train originals 2272 12383 paired examples 368495
+train originals 2304 12383 paired examples 374165
+train originals 2336 12383 paired examples 380018
+train originals 2368 12383 paired examples 385180
+train originals 2400 12383 paired examples 390148
+train originals 2432 12383 paired examples 394215
+train originals 2464 12383 paired examples 399860
+train originals 2496 12383 paired examples 404719
+train originals 2528 12383 paired examples 410169
+train originals 2560 12383 paired examples 416450
+train originals 2592 12383 paired examples 421865
+train originals 2624 12383 paired examples 426677
+train originals 2656 12383 paired examples 430982
+train originals 2688 12383 paired examples 435483
+train originals 2720 12383 paired examples 441596
+train originals 2752 12383 paired examples 446217
+train originals 2784 12383 paired examples 453022
+train originals 2816 12383 paired examples 458203
+train originals 2848 12383 paired examples 461547
+train originals 2880 12383 paired examples 466143
+train originals 2912 12383 paired examples 471038
+train originals 2944 12383 paired examples 476041
+train originals 2976 12383 paired examples 480649
+train originals 3008 12383 paired examples 486617
+train originals 3040 12383 paired examples 492585
+train originals 3072 12383 paired examples 497374
+train originals 3104 12383 paired examples 503155
+train originals 3136 12383 paired examples 507250
+train originals 3168 12383 paired examples 510525
+train originals 3200 12383 paired examples 514984
+train originals 3232 12383 paired examples 520948
+train originals 3264 12383 paired examples 524092
+train originals 3296 12383 paired examples 529413
+train originals 3328 12383 paired examples 533111
+train originals 3360 12383 paired examples 537278
+train originals 3392 12383 paired examples 541828
+train originals 3424 12383 paired examples 546887
+train originals 3456 12383 paired examples 551121
+train originals 3488 12383 paired examples 554866
+train originals 3520 12383 paired examples 559787
+train originals 3552 12383 paired examples 563673
+train originals 3584 12383 paired examples 566826
+train originals 3616 12383 paired examples 571565
+train originals 3648 12383 paired examples 577438
+train originals 3680 12383 paired examples 581223
+train originals 3712 12383 paired examples 585595
+train originals 3744 12383 paired examples 588672
+train originals 3776 12383 paired examples 592542
+train originals 3808 12383 paired examples 598485
+train originals 3840 12383 paired examples 602763
+train originals 3872 12383 paired examples 606893
+train originals 3904 12383 paired examples 612109
+train originals 3936 12383 paired examples 617273
+train originals 3968 12383 paired examples 621733
+train originals 4000 12383 paired examples 626478
+train originals 4032 12383 paired examples 631756
+train originals 4064 12383 paired examples 636009
+train originals 4096 12383 paired examples 640318
+train originals 4128 12383 paired examples 645638
+train originals 4160 12383 paired examples 650696
+train originals 4192 12383 paired examples 655769
+train originals 4224 12383 paired examples 660334
+train originals 4256 12383 paired examples 665240
+train originals 4288 12383 paired examples 670131
+train originals 4320 12383 paired examples 674882
+train originals 4352 12383 paired examples 680255
+train originals 4384 12383 paired examples 685776
+train originals 4416 12383 paired examples 691446
+train originals 4448 12383 paired examples 696719
+train originals 4480 12383 paired examples 700767
+train originals 4512 12383 paired examples 705808
+train originals 4544 12383 paired examples 711322
+train originals 4576 12383 paired examples 716715
+train originals 4608 12383 paired examples 722315
+train originals 4640 12383 paired examples 726119
+train originals 4672 12383 paired examples 730839
+train originals 4704 12383 paired examples 735866
+train originals 4736 12383 paired examples 741543
+train originals 4768 12383 paired examples 745748
+train originals 4800 12383 paired examples 750793
+train originals 4832 12383 paired examples 755769
+train originals 4864 12383 paired examples 759827
+train originals 4896 12383 paired examples 765292
+train originals 4928 12383 paired examples 770665
+train originals 4960 12383 paired examples 775740
+train originals 4992 12383 paired examples 779620
+train originals 5024 12383 paired examples 783594
+train originals 5056 12383 paired examples 787542
+train originals 5088 12383 paired examples 794032
+train originals 5120 12383 paired examples 799703
+train originals 5152 12383 paired examples 804380
+train originals 5184 12383 paired examples 810400
+train originals 5216 12383 paired examples 815038
+train originals 5248 12383 paired examples 820658
+train originals 5280 12383 paired examples 824965
+train originals 5312 12383 paired examples 830076
+train originals 5344 12383 paired examples 835386
+train originals 5376 12383 paired examples 841058
+train originals 5408 12383 paired examples 846040
+train originals 5440 12383 paired examples 850719
+train originals 5472 12383 paired examples 856232
+train originals 5504 12383 paired examples 859212
+train originals 5536 12383 paired examples 863565
+train originals 5568 12383 paired examples 867551
+train originals 5600 12383 paired examples 873151
+train originals 5632 12383 paired examples 878227
+train originals 5664 12383 paired examples 883897
+train originals 5696 12383 paired examples 889508
+train originals 5728 12383 paired examples 893109
+train originals 5760 12383 paired examples 898673
+train originals 5792 12383 paired examples 902525
+train originals 5824 12383 paired examples 907422
+train originals 5856 12383 paired examples 912041
+train originals 5888 12383 paired examples 917633
+train originals 5920 12383 paired examples 922032
+train originals 5952 12383 paired examples 926274
+train originals 5984 12383 paired examples 931775
+train originals 6016 12383 paired examples 934968
+train originals 6048 12383 paired examples 940272
+train originals 6080 12383 paired examples 944070
+train originals 6112 12383 paired examples 948982
+train originals 6144 12383 paired examples 954334
+train originals 6176 12383 paired examples 957669
+train originals 6208 12383 paired examples 962350
+train originals 6240 12383 paired examples 967598
+train originals 6272 12383 paired examples 974231
+train originals 6304 12383 paired examples 979395
+train originals 6336 12383 paired examples 985360
+train originals 6368 12383 paired examples 989684
+train originals 6400 12383 paired examples 993717
+train originals 6432 12383 paired examples 998071
+train originals 6464 12383 paired examples 1003307
+train originals 6496 12383 paired examples 1008162
+train originals 6528 12383 paired examples 1013562
+train originals 6560 12383 paired examples 1018560
+train originals 6592 12383 paired examples 1024848
+train originals 6624 12383 paired examples 1028223
+train originals 6656 12383 paired examples 1032780
+train originals 6688 12383 paired examples 1038365
+train originals 6720 12383 paired examples 1043625
+train originals 6752 12383 paired examples 1049535
+train originals 6784 12383 paired examples 1055115
+train originals 6816 12383 paired examples 1060082
+train originals 6848 12383 paired examples 1063544
+train originals 6880 12383 paired examples 1068386
+train originals 6912 12383 paired examples 1071863
+train originals 6944 12383 paired examples 1077197
+train originals 6976 12383 paired examples 1081699
+train originals 7008 12383 paired examples 1086809
+train originals 7040 12383 paired examples 1091459
+train originals 7072 12383 paired examples 1096914
+train originals 7104 12383 paired examples 1100799
+train originals 7136 12383 paired examples 1105950
+train originals 7168 12383 paired examples 1110976
+train originals 7200 12383 paired examples 1116524
+train originals 7232 12383 paired examples 1122383
+train originals 7264 12383 paired examples 1127720
+train originals 7296 12383 paired examples 1131881
+train originals 7328 12383 paired examples 1136667
+train originals 7360 12383 paired examples 1142009
+train originals 7392 12383 paired examples 1146981
+train originals 7424 12383 paired examples 1152807
+train originals 7456 12383 paired examples 1159052
+train originals 7488 12383 paired examples 1164210
+train originals 7520 12383 paired examples 1167619
+train originals 7552 12383 paired examples 1175083
+train originals 7584 12383 paired examples 1179344
+train originals 7616 12383 paired examples 1185338
+train originals 7648 12383 paired examples 1190032
+train originals 7680 12383 paired examples 1195330
+train originals 7712 12383 paired examples 1200435
+train originals 7744 12383 paired examples 1205895
+train originals 7776 12383 paired examples 1210761
+train originals 7808 12383 paired examples 1216570
+train originals 7840 12383 paired examples 1221323
+train originals 7872 12383 paired examples 1226450
+train originals 7904 12383 paired examples 1231412
+train originals 7936 12383 paired examples 1236343
+train originals 7968 12383 paired examples 1243064
+train originals 8000 12383 paired examples 1249081
+train originals 8032 12383 paired examples 1253406
+train originals 8064 12383 paired examples 1257790
+train originals 8096 12383 paired examples 1262659
+train originals 8128 12383 paired examples 1268756
+train originals 8160 12383 paired examples 1273932
+train originals 8192 12383 paired examples 1279608
+train originals 8224 12383 paired examples 1284690
+train originals 8256 12383 paired examples 1288645
+train originals 8288 12383 paired examples 1294156
+train originals 8320 12383 paired examples 1298783
+train originals 8352 12383 paired examples 1304677
+train originals 8384 12383 paired examples 1309138
+train originals 8416 12383 paired examples 1312060
+train originals 8448 12383 paired examples 1318710
+train originals 8480 12383 paired examples 1322881
+train originals 8512 12383 paired examples 1328642
+train originals 8544 12383 paired examples 1334157
+train originals 8576 12383 paired examples 1339329
+train originals 8608 12383 paired examples 1344587
+train originals 8640 12383 paired examples 1348439
+train originals 8672 12383 paired examples 1353754
+train originals 8704 12383 paired examples 1359038
+train originals 8736 12383 paired examples 1363163
+train originals 8768 12383 paired examples 1368690
+train originals 8800 12383 paired examples 1375558
+train originals 8832 12383 paired examples 1382679
+train originals 8864 12383 paired examples 1387520
+train originals 8896 12383 paired examples 1392465
+train originals 8928 12383 paired examples 1398069
+train originals 8960 12383 paired examples 1403120
+train originals 8992 12383 paired examples 1408352
+train originals 9024 12383 paired examples 1413432
+train originals 9056 12383 paired examples 1419057
+train originals 9088 12383 paired examples 1425116
+train originals 9120 12383 paired examples 1430612
+train originals 9152 12383 paired examples 1435256
+train originals 9184 12383 paired examples 1441832
+train originals 9216 12383 paired examples 1446149
+train originals 9248 12383 paired examples 1450350
+train originals 9280 12383 paired examples 1456010
+train originals 9312 12383 paired examples 1460937
+train originals 9344 12383 paired examples 1466054
+train originals 9376 12383 paired examples 1471813
+train originals 9408 12383 paired examples 1476987
+train originals 9440 12383 paired examples 1481888
+train originals 9472 12383 paired examples 1486502
+train originals 9504 12383 paired examples 1491641
+train originals 9536 12383 paired examples 1497420
+train originals 9568 12383 paired examples 1501179
+train originals 9600 12383 paired examples 1505703
+train originals 9632 12383 paired examples 1511037
+train originals 9664 12383 paired examples 1514499
+train originals 9696 12383 paired examples 1520892
+train originals 9728 12383 paired examples 1525491
+train originals 9760 12383 paired examples 1530332
+train originals 9792 12383 paired examples 1535416
+train originals 9824 12383 paired examples 1540834
+train originals 9856 12383 paired examples 1545375
+train originals 9888 12383 paired examples 1551651
+train originals 9920 12383 paired examples 1557312
+train originals 9952 12383 paired examples 1562025
+train originals 9984 12383 paired examples 1567085
+train originals 10016 12383 paired examples 1570321
+train originals 10048 12383 paired examples 1575312
+train originals 10080 12383 paired examples 1580445
+train originals 10112 12383 paired examples 1585107
+train originals 10144 12383 paired examples 1591137
+train originals 10176 12383 paired examples 1598702
+train originals 10208 12383 paired examples 1605359
+train originals 10240 12383 paired examples 1610050
+train originals 10272 12383 paired examples 1615625
+train originals 10304 12383 paired examples 1621573
+train originals 10336 12383 paired examples 1626758
+train originals 10368 12383 paired examples 1631541
+train originals 10400 12383 paired examples 1636123
+train originals 10432 12383 paired examples 1641856
+train originals 10464 12383 paired examples 1646850
+train originals 10496 12383 paired examples 1652844
+train originals 10528 12383 paired examples 1658505
+train originals 10560 12383 paired examples 1661912
+train originals 10592 12383 paired examples 1666722
+train originals 10624 12383 paired examples 1672514
+train originals 10656 12383 paired examples 1677765
+train originals 10688 12383 paired examples 1682646
+train originals 10720 12383 paired examples 1687902
+train originals 10752 12383 paired examples 1694212
+train originals 10784 12383 paired examples 1699908
+train originals 10816 12383 paired examples 1704813
+train originals 10848 12383 paired examples 1710269
+train originals 10880 12383 paired examples 1714203
+train originals 10912 12383 paired examples 1719271
+train originals 10944 12383 paired examples 1723984
+train originals 10976 12383 paired examples 1727825
+train originals 11008 12383 paired examples 1732962
+train originals 11040 12383 paired examples 1738492
+train originals 11072 12383 paired examples 1743930
+train originals 11104 12383 paired examples 1749350
+train originals 11136 12383 paired examples 1755094
+train originals 11168 12383 paired examples 1759410
+train originals 11200 12383 paired examples 1765848
+train originals 11232 12383 paired examples 1771278
+train originals 11264 12383 paired examples 1775806
+train originals 11296 12383 paired examples 1780447
+train originals 11328 12383 paired examples 1786382
+train originals 11360 12383 paired examples 1791384
+train originals 11392 12383 paired examples 1797354
+train originals 11424 12383 paired examples 1802257
+train originals 11456 12383 paired examples 1807580
+train originals 11488 12383 paired examples 1812413
+train originals 11520 12383 paired examples 1816924
+train originals 11552 12383 paired examples 1821972
+train originals 11584 12383 paired examples 1827793
+train originals 11616 12383 paired examples 1833022
+train originals 11648 12383 paired examples 1838251
+train originals 11680 12383 paired examples 1843289
+train originals 11712 12383 paired examples 1849753
+train originals 11744 12383 paired examples 1854405
+train originals 11776 12383 paired examples 1859832
+train originals 11808 12383 paired examples 1864985
+train originals 11840 12383 paired examples 1869821
+train originals 11872 12383 paired examples 1873769
+train originals 11904 12383 paired examples 1881406
+train originals 11936 12383 paired examples 1886463
+train originals 11968 12383 paired examples 1891130
+train originals 12000 12383 paired examples 1896361
+train originals 12032 12383 paired examples 1900654
+train originals 12064 12383 paired examples 1906966
+train originals 12096 12383 paired examples 1911763
+train originals 12128 12383 paired examples 1917370
+train originals 12160 12383 paired examples 1923634
+train originals 12192 12383 paired examples 1930928
+train originals 12224 12383 paired examples 1936965
+train originals 12256 12383 paired examples 1940802
+train originals 12288 12383 paired examples 1945983
+train originals 12320 12383 paired examples 1951306
+train originals 12352 12383 paired examples 1956174
+train originals 12383 12383 paired examples 1962870
+validation originals 32 5017
+validation originals 64 5017
+validation originals 96 5017
+validation originals 128 5017
+validation originals 160 5017
+validation originals 192 5017
+validation originals 224 5017
+validation originals 256 5017
+validation originals 288 5017
+validation originals 320 5017
+validation originals 352 5017
+validation originals 384 5017
+validation originals 416 5017
+validation originals 448 5017
+validation originals 480 5017
+validation originals 512 5017
+validation originals 544 5017
+validation originals 576 5017
+validation originals 608 5017
+validation originals 640 5017
+validation originals 672 5017
+validation originals 704 5017
+validation originals 736 5017
+validation originals 768 5017
+validation originals 800 5017
+validation originals 832 5017
+validation originals 864 5017
+validation originals 896 5017
+validation originals 928 5017
+validation originals 960 5017
+validation originals 992 5017
+validation originals 1024 5017
+validation originals 1056 5017
+validation originals 1088 5017
+validation originals 1120 5017
+validation originals 1152 5017
+validation originals 1184 5017
+validation originals 1216 5017
+validation originals 1248 5017
+validation originals 1280 5017
+validation originals 1312 5017
+validation originals 1344 5017
+validation originals 1376 5017
+validation originals 1408 5017
+validation originals 1440 5017
+validation originals 1472 5017
+validation originals 1504 5017
+validation originals 1536 5017
+validation originals 1568 5017
+validation originals 1600 5017
+validation originals 1632 5017
+validation originals 1664 5017
+validation originals 1696 5017
+validation originals 1728 5017
+validation originals 1760 5017
+validation originals 1792 5017
+validation originals 1824 5017
+validation originals 1856 5017
+validation originals 1888 5017
+validation originals 1920 5017
+validation originals 1952 5017
+validation originals 1984 5017
+validation originals 2016 5017
+validation originals 2048 5017
+validation originals 2080 5017
+validation originals 2112 5017
+validation originals 2144 5017
+validation originals 2176 5017
+validation originals 2208 5017
+validation originals 2240 5017
+validation originals 2272 5017
+validation originals 2304 5017
+validation originals 2336 5017
+validation originals 2368 5017
+validation originals 2400 5017
+validation originals 2432 5017
+validation originals 2464 5017
+validation originals 2496 5017
+validation originals 2528 5017
+validation originals 2560 5017
+validation originals 2592 5017
+validation originals 2624 5017
+validation originals 2656 5017
+validation originals 2688 5017
+validation originals 2720 5017
+validation originals 2752 5017
+validation originals 2784 5017
+validation originals 2816 5017
+validation originals 2848 5017
+validation originals 2880 5017
+validation originals 2912 5017
+validation originals 2944 5017
+validation originals 2976 5017
+validation originals 3008 5017
+validation originals 3040 5017
+validation originals 3072 5017
+validation originals 3104 5017
+validation originals 3136 5017
+validation originals 3168 5017
+validation originals 3200 5017
+validation originals 3232 5017
+validation originals 3264 5017
+validation originals 3296 5017
+validation originals 3328 5017
+validation originals 3360 5017
+validation originals 3392 5017
+validation originals 3424 5017
+validation originals 3456 5017
+validation originals 3488 5017
+validation originals 3520 5017
+validation originals 3552 5017
+validation originals 3584 5017
+validation originals 3616 5017
+validation originals 3648 5017
+validation originals 3680 5017
+validation originals 3712 5017
+validation originals 3744 5017
+validation originals 3776 5017
+validation originals 3808 5017
+validation originals 3840 5017
+validation originals 3872 5017
+validation originals 3904 5017
+validation originals 3936 5017
+validation originals 3968 5017
+validation originals 4000 5017
+validation originals 4032 5017
+validation originals 4064 5017
+validation originals 4096 5017
+validation originals 4128 5017
+validation originals 4160 5017
+validation originals 4192 5017
+validation originals 4224 5017
+validation originals 4256 5017
+validation originals 4288 5017
+validation originals 4320 5017
+validation originals 4352 5017
+validation originals 4384 5017
+validation originals 4416 5017
+validation originals 4448 5017
+validation originals 4480 5017
+validation originals 4512 5017
+validation originals 4544 5017
+validation originals 4576 5017
+validation originals 4608 5017
+validation originals 4640 5017
+validation originals 4672 5017
+validation originals 4704 5017
+validation originals 4736 5017
+validation originals 4768 5017
+validation originals 4800 5017
+validation originals 4832 5017
+validation originals 4864 5017
+validation originals 4896 5017
+validation originals 4928 5017
+validation originals 4960 5017
+validation originals 4992 5017
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.63s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=104.35s).
+Accumulating evaluation results...
+DONE (t=28.97s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.202
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.430
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.165
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.183
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.260
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.129
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.338
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.403
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.530
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=9.11s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=104.42s).
+Accumulating evaluation results...
+DONE (t=27.28s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.203
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.431
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.166
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.184
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.261
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.130
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.339
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.404
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.531
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.14s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=106.43s).
+Accumulating evaluation results...
+DONE (t=29.64s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.200
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.425
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.162
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.181
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.257
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.128
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.336
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.402
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.526
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.44s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=106.45s).
+Accumulating evaluation results...
+DONE (t=28.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.200
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.425
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.162
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.181
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.257
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.128
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.336
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.402
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.526
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+Complete: /home/u22/kyz/gq/soda-butr-improvements/runs/paired-full-270783/metrics.json

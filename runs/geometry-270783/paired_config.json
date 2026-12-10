@@ -1,0 +1,19 @@
+{
+  "seed": 41,
+  "checkpoint": "c3ec55c5be04de53749bc698e399bcf6b525c85d5c74abba9cae952dd2c28449",
+  "train": 12383,
+  "val": 5017,
+  "version": 1,
+  "settings": {
+    "min_score": 0.02,
+    "min_pair_iou": 0.35,
+    "train_positive_iou": 0.35,
+    "hidden_dim": 48,
+    "edge_delta_scale": 0.5,
+    "learning_rate": 0.001,
+    "smooth_l1_beta": 0.05,
+    "checkpoint_interval_images": 32
+  },
+  "geometry_version": 1,
+  "head_sha256": "dbd15c52312e61039c4dad84a7d314bef453cbadac4e108d19f671b1e0c5b246"
+}

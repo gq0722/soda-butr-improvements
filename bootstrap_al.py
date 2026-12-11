@@ -1,4 +1,4 @@
-"""Paired image bootstrap for frozen SODA-D A/L predictions (CPU only)."""
+"""Paired image bootstrap for frozen SODA-D predictions (CPU only)."""
 import argparse
 import contextlib
 import io
@@ -105,54 +105,123 @@ def eval_metrics(blocks,counts):
                          np.nanmean(aps[:,0,5]),np.nanmean(aps[:,1])])
 
 
+def summarize_geometry(paths):
+    coverage = dict(es_gt=0, paired_es_gt=0, paired_clipped_es_gt=0)
+    strata = {}
+    edge_counts = np.zeros(4, dtype=int)
+    edge_errors = {}
+    detailed_images = 0
+    for path in paths:
+        data = json.loads(path.read_text())["diagnostics"]
+        for key in coverage:
+            coverage[key] += data.get(key, 0)
+        for name, row in data["strata"].items():
+            entry = strata.setdefault(name, {"pairs": 0, "groups": {}})
+            entry["pairs"] += row["pairs"]
+            for group, stats in row.items():
+                if group == "pairs":
+                    continue
+                totals = entry["groups"].setdefault(group, np.zeros(5))
+                totals += [stats["sum_iou"], *stats["sum_absolute_edge_error_px"]]
+        if "clipped_edges" in data:
+            detailed_images += 1
+            stats = data["clipped_edges"]
+            edge_counts += stats["counts"]
+            for group, errors in stats["sum_error_px"].items():
+                totals = edge_errors.setdefault(group, np.zeros(4))
+                totals += errors
+
+    for entry in strata.values():
+        if entry["pairs"]:
+            for group, totals in entry["groups"].items():
+                averages = totals / entry["pairs"]
+                entry["groups"][group] = dict(mean_iou=float(averages[0]),
+                                              mean_absolute_edge_error_px=averages[1:].tolist())
+        else:
+            entry["groups"] = {}
+    denominator = coverage["es_gt"]
+    result = dict(images=len(paths), es_gt=denominator, paired_es_gt=coverage["paired_es_gt"],
+                  paired_es_fraction=coverage["paired_es_gt"]/denominator if denominator else None,
+                  strata=strata, edge_order=["left","top","right","bottom"])
+    if detailed_images:
+        result.update(paired_clipped_es_gt=coverage["paired_clipped_es_gt"],
+                      paired_clipped_es_fraction=coverage["paired_clipped_es_gt"]/denominator if denominator else None,
+                      clipped_edge_counts=edge_counts.tolist(),
+                      clipped_edge_mean_absolute_error_px={
+                          group: [float(error/count) if count else None for error, count in zip(errors, edge_counts)]
+                          for group, errors in edge_errors.items()
+                      })
+    return result
+
+
+def write_json(path, obj):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, indent=2, allow_nan=False))
+    tmp.replace(path)
+    print(path, flush=True)
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--run",type=Path,default=Path("runs/paired-full-270783"))
-    p.add_argument("--images",type=Path,default=Path("Images.zip"))
-    p.add_argument("--labels",type=Path,default=Path("labels.zip"))
-    p.add_argument("--samples",type=int,default=1000)
-    p.add_argument("--seed",type=int,default=41)
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--run", type=Path, default=Path("runs/paired-full-270783"))
+    p.add_argument("--images", type=Path, default=Path("Images.zip"))
+    p.add_argument("--labels", type=Path, default=Path("labels.zip"))
+    p.add_argument("--samples", type=int, default=1000)
+    p.add_argument("--seed", type=int, default=41)
     p.add_argument("--baseline", choices=("A","M","V"), default="A")
-    args=p.parse_args()
-    baseline=args.baseline
-    groups=(baseline,"L")
-    if args.samples<2:
+    p.add_argument("--compare", nargs="+", metavar="GROUP:BASELINE")
+    p.add_argument("--diagnostics", action="store_true")
+    args = p.parse_args()
+    reference = json.loads((args.run/"metrics.json").read_text())
+    comparisons = [item.split(":") for item in args.compare or [f"L:{args.baseline}"]]
+    for pair in comparisons:
+        if len(pair) != 2 or pair[0] == pair[1] or not all(g in reference["groups"] for g in pair):
+            p.error(f"Invalid comparison {':'.join(pair)} for this run")
+    groups = tuple(dict.fromkeys(group for pair in comparisons for group in pair))
+    if args.samples < 2:
         p.error("--samples must be at least 2")
-    reference=json.loads((args.run/"metrics.json").read_text())
-    paths=sorted((args.run/"predictions").glob("*.json"),key=lambda p:int(p.stem))
-    if not paths or len(paths)!=reference["val"]:
+    paths = sorted((args.run/"predictions").glob("*.json"), key=lambda path: int(path.stem))
+    if not paths or len(paths) != reference["val"]:
         p.error(f"Expected {reference['val']} per-image JSON files; found {len(paths)}")
-    cats=[dict(id=i+1,name=c) for i,c in enumerate(reference["classes"])]
+    if args.diagnostics:
+        write_json(args.run/"geometry_diagnostics.json", summarize_geometry(paths))
+    cats = [dict(id=i+1, name=c) for i,c in enumerate(reference["classes"])]
     with zipfile.ZipFile(args.images) as images, zipfile.ZipFile(args.labels) as labels:
-        blocks=read_matches(paths,images,labels,cats,groups)
-    count=len(paths)
-    observed={}
+        blocks = read_matches(paths, images, labels, cats, groups)
+    count = len(paths)
+    original = np.ones(count, dtype=int)
+    observed = {group: eval_metrics(blocks[group], original) for group in groups}
     for group in groups:
-        observed[group]=eval_metrics(blocks[group],np.ones(count,dtype=int))
-        expected=[reference["groups"][group][m] for m in METRICS]
-        np.testing.assert_allclose(observed[group],expected,atol=1e-6,rtol=0,
+        expected = np.array([reference["groups"][group][m] for m in METRICS], dtype=float)
+        np.testing.assert_allclose(observed[group], expected, atol=1e-6, rtol=0,
                                    err_msg=f"{group} does not reproduce metrics.json")
-    delta=observed["L"]-observed[baseline]
-    rng=np.random.default_rng(args.seed)
-    draws=np.empty((args.samples,len(METRICS)))
-    print("Verified original metrics. Resampling",count,"originals per draw",flush=True)
+    rng = np.random.default_rng(args.seed)
+    draws = {group: np.empty((args.samples,len(METRICS))) for group in groups}
+    print("Verified original metrics. Resampling", count, "originals per draw", flush=True)
     for i in range(args.samples):
-        counts=np.bincount(rng.integers(count,size=count),minlength=count)
-        draws[i]=eval_metrics(blocks["L"],counts)-eval_metrics(blocks[baseline],counts)
-        if (i+1)%10==0:
-            print("bootstrap",i+1,"/",args.samples,flush=True)
-    low,high=np.nanpercentile(draws,[2.5,97.5],axis=0)
-    summary=dict(images=count,samples=args.samples,seed=args.seed,unit=f"AP points, L minus {baseline}",
-                 method="paired original-image percentile bootstrap",metrics={})
-    for j,m in enumerate(METRICS):
-        summary["metrics"][m]=dict(**{baseline:observed[baseline][j]},L=observed["L"][j],delta=delta[j],
-                                   ci95=[low[j],high[j]],valid_draws=int(np.isfinite(draws[:,j]).sum()))
-    output=args.run/f"bootstrap_{baseline}L.json"
-    tmp=output.with_suffix(".tmp")
-    tmp.write_text(json.dumps(summary,indent=2,allow_nan=False))
-    tmp.replace(output)
-    print(output, json.dumps(summary,indent=2))
+        counts = np.bincount(rng.integers(count, size=count), minlength=count)
+        for group in groups:
+            draws[group][i] = eval_metrics(blocks[group], counts)
+        if (i+1)%10 == 0:
+            print("bootstrap", i+1, "/", args.samples, flush=True)
+
+    for group, baseline in comparisons:
+        summary = dict(images=count, samples=args.samples, seed=args.seed, unit=f"AP points, {group} minus {baseline}",
+                       method="paired original-image percentile bootstrap", metrics={})
+        for j,m in enumerate(METRICS):
+            delta = (draws[group] - draws[baseline])[:, j]
+            finite = delta[np.isfinite(delta)]
+            a, b = observed[baseline][j], observed[group][j]
+            summary["metrics"][m] = {
+                baseline: float(a) if np.isfinite(a) else None,
+                group: float(b) if np.isfinite(b) else None,
+                "delta": float(b-a) if np.isfinite(b-a) else None,
+                "ci95": np.percentile(finite, [2.5, 97.5]).tolist() if len(finite) else None,
+                "valid_draws": len(finite),
+            }
+        stem = f"{baseline}{group}" if args.compare is None else f"{group}_vs_{baseline}"
+        write_json(args.run/f"bootstrap_{stem}.json", summary)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

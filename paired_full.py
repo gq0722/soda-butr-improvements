@@ -10,6 +10,7 @@ from torchvision.ops import box_iou
 
 SETTINGS = json.loads((Path(__file__).resolve().parent / "configs" / "paired_full.json").read_text())
 GROUPS = ("A", "L", "Q", "LQ")
+SWEEP_GROUPS = ("A", "M", "V", "V2", "V4", "S", "P")
 
 
 def prepare_pairs(groups, coords):
@@ -96,26 +97,49 @@ class PairHeads(nn.Module):
         return box,moved,score(box),score(moved)
 
 
-def geometry_controls(rows, pairs, width, height):
-    """Prefer the unclipped view independently for each of the four edges."""
-    boxes = [rows[pairs[:, i], :4] for i in (0, 1)]
-    flags = []
-    for box, origin in zip(boxes, (pairs[:, 2:4], pairs[:, 4:6])):
+def cross_tile_edges(rows, pairs, width, height):
+    """Return each prediction with its distances and internal boundary mask."""
+    for view in range(2):
+        box = rows[pairs[:, view], :4]
+        origin = pairs[:, 2 + 2*view:4 + 2*view]
         end = origin + 800
         internal = torch.cat((origin > 0, end < end.new_tensor([width, height])), 1)
         distance = torch.cat((box[:, :2] - origin, end - box[:, 2:]), 1)
-        flags.append(internal & (distance <= 1))
-    mean = (boxes[0] + boxes[1]) / 2
-    visible = torch.where(flags[0] & ~flags[1], boxes[1], mean)
-    visible = torch.where(flags[1] & ~flags[0], boxes[0], visible)
-    valid = (visible[:, 2:] > visible[:, :2]).all(1, keepdim=True)
-    return mean, torch.where(valid, visible, mean)
+        yield box, distance, internal
 
 
-def geometry_diagnostics(rows, pairs, boxes, gt, labels, width, height):
+def geometry_controls(rows, pairs, width, height, sweep=False):
+    (first, d1, internal1), (second, d2, internal2) = cross_tile_edges(rows, pairs, width, height)
+    mean = (first + second) / 2
+
+    def hard_rule(tolerance, fallback):
+        near_first = internal1 & (d1 <= tolerance)
+        near_second = internal2 & (d2 <= tolerance)
+        moved = torch.where(near_first & ~near_second, second, fallback)
+        moved = torch.where(near_second & ~near_first, first, moved)
+        valid = (moved[:, 2:] > moved[:, :2]).all(1, keepdim=True)
+        return torch.where(valid, moved, fallback)
+
+    boxes = {"A": first, "M": mean, "V": hard_rule(1, mean)}
+    if sweep:
+        relative_margin = size(mean) / 2
+        w1 = torch.where(internal1, (d1 / relative_margin).clamp(0, 1), 1)
+        w2 = torch.where(internal2, (d2 / relative_margin).clamp(0, 1), 1)
+        total = w1 + w2
+        soft = torch.where(total > 0, (w1*first + w2*second) / total.clamp_min(1e-6), mean)
+        valid = (soft[:, 2:] > soft[:, :2]).all(1, keepdim=True)
+        boxes.update(V2=hard_rule(2, mean), V4=hard_rule(4, mean),
+                     S=torch.where(valid, soft, mean), P=hard_rule(1, first))
+    return boxes
+
+
+def geometry_diagnostics(rows, pairs, boxes, gt, labels, width, height, edge_details=False):
     """Post-prediction diagnostic. Attribute both views to the same annotated object."""
     small = ((gt[:, 2:] - gt[:, :2]).prod(1) <= 144)
     result = {"es_gt": int(small.sum()), "paired_es_gt": 0, "strata": {}}
+    if edge_details:
+        result["paired_clipped_es_gt"] = 0
+        result["clipped_edges"] = {"counts": [0]*4, "sum_error_px": {}}
     if not len(gt) or not len(pairs):
         return result
     first, second = rows[pairs[:, 0]], rows[pairs[:, 1]]
@@ -124,11 +148,22 @@ def geometry_diagnostics(rows, pairs, boxes, gt, labels, width, height):
     matched = (q1 >= 0.5) & (q2 >= 0.5) & (id1 == id2)
     result["paired_es_gt"] = len(id1[matched & small[id1]].unique())
     target = gt[id1]
-    clipped = torch.zeros(len(pairs), dtype=torch.bool)
+    clipped_edges = torch.zeros_like(target, dtype=torch.bool)
     for origin in (pairs[:, 2:4], pairs[:, 4:6]):
         end = origin + 800
-        clipped |= ((target[:, :2] < origin) & (origin > 0)).any(1)
-        clipped |= ((target[:, 2:] > end) & (end < end.new_tensor([width, height]))).any(1)
+        clipped_edges[:, :2] |= (target[:, :2] < origin) & (origin > 0)
+        clipped_edges[:, 2:] |= (target[:, 2:] > end) & (end < end.new_tensor([width, height]))
+    clipped = clipped_edges.any(1)
+    if edge_details:
+        result["paired_clipped_es_gt"] = len(id1[matched & clipped & small[id1]].unique())
+        edge_mask = clipped_edges & matched[:, None]
+        result["clipped_edges"] = {
+            "counts": edge_mask.sum(0).tolist(),
+            "sum_error_px": {
+                group: (box - target).abs().masked_fill(~edge_mask, 0).sum(0).tolist()
+                for group, box in boxes.items()
+            },
+        }
     for name, mask in (("clipped", matched & clipped), ("visible", matched & ~clipped)):
         truth = target[mask]
         stats = {"pairs": len(truth)}
@@ -176,12 +211,14 @@ def save(obj,path):
 
 
 def run(args,train,val,work,read,axis,detect,merge,measure,classes):
-    head=PairHeads()
-    opt=torch.optim.AdamW(head.parameters(),lr=SETTINGS["learning_rate"])
+    sweep = getattr(args, "geometry_sweep", False)
     manifest=dict(seed=args.seed,checkpoint=hashlib.sha256(Path(args.checkpoint).read_bytes()).hexdigest(),
                   train=len(train),val=len(val),version=1, settings=SETTINGS)
     reference = args.geometry_reference
     groups_to_score = ("A", "M", "V", "L") if reference else GROUPS
+    if sweep:
+        groups_to_score = SWEEP_GROUPS
+        manifest.update(geometry_sweep_version=1, geometry_groups=list(groups_to_score))
     if reference:
         if reference.resolve() == work.resolve():
             raise ValueError("Choose a separate geometry output directory")
@@ -196,13 +233,16 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
     runfile.write_text(json.dumps(manifest,indent=2))
     ckpt=work/"pair_heads.pt"
     offset=seen=0
+    head = PairHeads() if not sweep else None
+    if not sweep and not reference:
+        opt = torch.optim.AdamW(head.parameters(), lr=SETTINGS["learning_rate"])
     if reference:
         ck = torch.load(head_file, map_location="cpu", weights_only=True)
         head.load_state_dict(ck["head"])
         offset, seen = ck["offset"], ck["pairs"]
         if offset != len(train):
             raise ValueError("Reference head training is incomplete")
-    elif ckpt.exists():
+    elif not sweep and ckpt.exists():
         ck=torch.load(ckpt,weights_only=True)
         head.load_state_dict(ck["head"])
         opt.load_state_dict(ck["optimizer"])
@@ -214,16 +254,17 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
             groups=[detect(im,xy) for xy in coords]
         return torch.cat(groups), prepare_pairs(groups,coords)
 
-    for i in range(offset,len(train)):
+    for i in range(offset, 0 if sweep else len(train)):
         im,gt,labels=read("train",train[i])
         rows,pairs=forward_image(im)
         seen+=update(head,opt,rows,pairs,gt,labels)
         if (i+1)%SETTINGS["checkpoint_interval_images"]==0 or i+1==len(train):
             save(dict(head=head.state_dict(),optimizer=opt.state_dict(),offset=i+1,pairs=seen),ckpt)
             print("train originals",i+1,len(train),"paired examples",seen,flush=True)
-    if seen==0:
+    if not sweep and seen==0:
         raise ValueError("No matched training detections")
-    head.eval()
+    if head is not None:
+        head.eval()
     pred=work/"predictions"
     pred.mkdir(exist_ok=True)
     gtdata=dict(info={},images=[],annotations=[],categories=[dict(id=i+1,name=c) for i,c in enumerate(classes)])
@@ -239,24 +280,23 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
                 continue
             rows,pairs=forward_image(im)
             record=dict(image=name,pairs=len(pairs))
+            boxes = {}
             if len(pairs):
-                base,moved,score0,score1=head(rows,pairs)
-                moved[:,0::2].clamp_(0,im.width)
-                moved[:,1::2].clamp_(0,im.height)
-                if reference:
-                    mean, visible = geometry_controls(rows, pairs, im.width, im.height)
+                if reference or sweep:
+                    boxes = geometry_controls(rows, pairs, im.width, im.height, sweep=sweep)
+                if head is not None:
+                    _, moved, score0, score1 = head(rows, pairs)
+                    moved[:, 0::2].clamp_(0, im.width)
+                    moved[:, 1::2].clamp_(0, im.height)
+                    boxes.update(L=moved, LQ=moved)
             for group in groups_to_score:
-                det=rows.clone()
+                det = rows.clone()
                 if len(pairs):
-                    ids=pairs[:,0]
-                    if group == "M":
-                        det[ids,:4] = mean
-                    if group == "V":
-                        det[ids,:4] = visible
-                    if "L" in group:
-                        det[ids,:4]=moved
+                    ids = pairs[:, 0]
+                    if group in boxes and group != "A":
+                        det[ids, :4] = boxes[group]
                     if "Q" in group:
-                        det[ids,4]=score1 if group=="LQ" else score0
+                        det[ids, 4] = score1 if group == "LQ" else score0
                 kept=merge([det])
                 result=[]
                 for c in range(len(classes)):
@@ -264,9 +304,11 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
                     for l,t,r,b,s,_ in subset.tolist():
                         result.append(dict(image_id=int(name),category_id=c+1,bbox=[l,t,r-l,b-t],score=s))
                 record[group]=result
-            if reference:
-                boxes = dict(A=base, M=mean, V=visible, L=moved) if len(pairs) else {}
-                record["diagnostics"] = geometry_diagnostics(rows, pairs, boxes, gt, labels, im.width, im.height)
+            if reference or sweep:
+                evaluated = {group: boxes[group] for group in groups_to_score if group in boxes}
+                record["diagnostics"] = geometry_diagnostics(
+                    rows, pairs, evaluated, gt, labels, im.width, im.height, edge_details=sweep
+                )
             tmp=path.with_suffix(".tmp")
             tmp.write_text(json.dumps(record,separators=(",",":")))
             tmp.replace(path)
@@ -274,7 +316,7 @@ def run(args,train,val,work,read,axis,detect,merge,measure,classes):
                 print("validation originals",i+1,len(val),flush=True)
     assert len(list(pred.glob("*.json")))==len(val)
     scores={g:measure(gtdata,g) for g in groups_to_score}
-    interaction={} if reference else {m:scores["LQ"][m]-scores["L"][m]-scores["Q"][m]+scores["A"][m]
+    interaction={} if reference or sweep else {m:scores["LQ"][m]-scores["L"][m]-scores["Q"][m]+scores["A"][m]
                  for m in ("AP","AP50","AP75","APeS") if all(scores[g].get(m) is not None for g in GROUPS)}
     report=dict(**manifest,paired_training_examples=seen,classes=classes,groups=scores,
                 interaction_points=interaction,protocol="converted SODA-D validation; no official ignore regions")

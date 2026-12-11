@@ -14,6 +14,7 @@ parser=argparse.ArgumentParser(description="Frozen BUTR-S cross-tile experiments
 parser.add_argument("--images",default="Images.zip")
 parser.add_argument("--checkpoint",default="snapshot.pt")
 mode=parser.add_mutually_exclusive_group()
+mode.add_argument("--geometry-sweep", action="store_true", help="Evaluate seven training-free geometry controls")
 mode.add_argument("--geometry-reference", type=Path, help="Evaluate A/M/V/L with a completed paired-full run")
 mode.add_argument("--paired-full", action="store_true", help="Full-data paired localization and quality factorial")
 parser.add_argument("--train-images",type=int,default=None)
@@ -23,7 +24,7 @@ parser.add_argument("--seed",type=int,default=41)
 parser.add_argument("--out",default="results")
 args=parser.parse_args()
 if args.train_images is None:
-    args.train_images=0 if args.paired_full or args.geometry_reference else 512
+    args.train_images=0 if args.paired_full or args.geometry_reference or args.geometry_sweep else 512
 assert args.train_images>=0 and args.val_images>=0
 torch.set_num_threads(2)
 torch.manual_seed(args.seed)
@@ -47,6 +48,8 @@ def names(split,limit):
     return ids[:limit] if limit else ids
 train=names("train",args.train_images)
 val=names("val",args.val_images)
+if args.geometry_sweep:
+    train = []
 assert not set(train)&set(val)
 work=Path(args.out)
 work.mkdir(parents=True,exist_ok=True)
@@ -179,18 +182,23 @@ def measure(gtdata,group):
     for path in sorted((work/"predictions").glob("*.json")):
         data=json.loads(path.read_text())
         dets.extend(data[group])
-    if not dets:return dict(AP=0,AP50=0,AP75=0)
-    ev=COCOeval(coco,coco.loadRes(dets),"bbox")
+    if dets:
+        predictions = coco.loadRes(dets)
+    else:
+        predictions = COCO()
+        predictions.dataset = dict(gtdata, annotations=[])
+        predictions.createIndex()
+    ev=COCOeval(coco,predictions,"bbox")
     ev.params.areaRng.append([0,144]);ev.params.areaRngLbl.append("extremely_small")
     ev.evaluate();ev.accumulate();ev.summarize()
     p=ev.eval["precision"]
     def mean(x):
         v=x[x>=0]
         return float(v.mean()*100) if len(v) else None
-    return dict(AP=mean(p[:,:,:,0,-1]),AP50=mean(p[0,:,:,0,-1]),AP75=mean(p[5,:,:,0,-1]),APeS=mean(p[:,:,:,4,-1]),class_AP=[mean(p[:,:,i,0,-1]) for i in range(9)])
+    return dict(AP=mean(p[:,:,:,0,-1]),AP50=mean(p[0,:,:,0,-1]),AP75=mean(p[5,:,:,0,-1]),APeS=mean(p[:,:,:,4,-1]),class_AP=[mean(p[:,:,i,0,-1]) for i in range(p.shape[2])])
 
 classes=["people","rider","bicycle","motor","vehicle","traffic-sign","traffic-light","traffic-camera","warning-cone"]
-if args.paired_full or args.geometry_reference:
+if args.paired_full or args.geometry_reference or args.geometry_sweep:
     # Decode unmodified BUTR proposals; all four arms share exactly these rows.
     d._select_topk=original_select
     from paired_full import run

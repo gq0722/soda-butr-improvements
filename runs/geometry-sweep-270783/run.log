@@ -1,0 +1,318 @@
+validation originals 32 5017
+validation originals 64 5017
+validation originals 96 5017
+validation originals 128 5017
+validation originals 160 5017
+validation originals 192 5017
+validation originals 224 5017
+validation originals 256 5017
+validation originals 288 5017
+validation originals 320 5017
+validation originals 352 5017
+validation originals 384 5017
+validation originals 416 5017
+validation originals 448 5017
+validation originals 480 5017
+validation originals 512 5017
+validation originals 544 5017
+validation originals 576 5017
+validation originals 608 5017
+validation originals 640 5017
+validation originals 672 5017
+validation originals 704 5017
+validation originals 736 5017
+validation originals 768 5017
+validation originals 800 5017
+validation originals 832 5017
+validation originals 864 5017
+validation originals 896 5017
+validation originals 928 5017
+validation originals 960 5017
+validation originals 992 5017
+validation originals 1024 5017
+validation originals 1056 5017
+validation originals 1088 5017
+validation originals 1120 5017
+validation originals 1152 5017
+validation originals 1184 5017
+validation originals 1216 5017
+validation originals 1248 5017
+validation originals 1280 5017
+validation originals 1312 5017
+validation originals 1344 5017
+validation originals 1376 5017
+validation originals 1408 5017
+validation originals 1440 5017
+validation originals 1472 5017
+validation originals 1504 5017
+validation originals 1536 5017
+validation originals 1568 5017
+validation originals 1600 5017
+validation originals 1632 5017
+validation originals 1664 5017
+validation originals 1696 5017
+validation originals 1728 5017
+validation originals 1760 5017
+validation originals 1792 5017
+validation originals 1824 5017
+validation originals 1856 5017
+validation originals 1888 5017
+validation originals 1920 5017
+validation originals 1952 5017
+validation originals 1984 5017
+validation originals 2016 5017
+validation originals 2048 5017
+validation originals 2080 5017
+validation originals 2112 5017
+validation originals 2144 5017
+validation originals 2176 5017
+validation originals 2208 5017
+validation originals 2240 5017
+validation originals 2272 5017
+validation originals 2304 5017
+validation originals 2336 5017
+validation originals 2368 5017
+validation originals 2400 5017
+validation originals 2432 5017
+validation originals 2464 5017
+validation originals 2496 5017
+validation originals 2528 5017
+validation originals 2560 5017
+validation originals 2592 5017
+validation originals 2624 5017
+validation originals 2656 5017
+validation originals 2688 5017
+validation originals 2720 5017
+validation originals 2752 5017
+validation originals 2784 5017
+validation originals 2816 5017
+validation originals 2848 5017
+validation originals 2880 5017
+validation originals 2912 5017
+validation originals 2944 5017
+validation originals 2976 5017
+validation originals 3008 5017
+validation originals 3040 5017
+validation originals 3072 5017
+validation originals 3104 5017
+validation originals 3136 5017
+validation originals 3168 5017
+validation originals 3200 5017
+validation originals 3232 5017
+validation originals 3264 5017
+validation originals 3296 5017
+validation originals 3328 5017
+validation originals 3360 5017
+validation originals 3392 5017
+validation originals 3424 5017
+validation originals 3456 5017
+validation originals 3488 5017
+validation originals 3520 5017
+validation originals 3552 5017
+validation originals 3584 5017
+validation originals 3616 5017
+validation originals 3648 5017
+validation originals 3680 5017
+validation originals 3712 5017
+validation originals 3744 5017
+validation originals 3776 5017
+validation originals 3808 5017
+validation originals 3840 5017
+validation originals 3872 5017
+validation originals 3904 5017
+validation originals 3936 5017
+validation originals 3968 5017
+validation originals 4000 5017
+validation originals 4032 5017
+validation originals 4064 5017
+validation originals 4096 5017
+validation originals 4128 5017
+validation originals 4160 5017
+validation originals 4192 5017
+validation originals 4224 5017
+validation originals 4256 5017
+validation originals 4288 5017
+validation originals 4320 5017
+validation originals 4352 5017
+validation originals 4384 5017
+validation originals 4416 5017
+validation originals 4448 5017
+validation originals 4480 5017
+validation originals 4512 5017
+validation originals 4544 5017
+validation originals 4576 5017
+validation originals 4608 5017
+validation originals 4640 5017
+validation originals 4672 5017
+validation originals 4704 5017
+validation originals 4736 5017
+validation originals 4768 5017
+validation originals 4800 5017
+validation originals 4832 5017
+validation originals 4864 5017
+validation originals 4896 5017
+validation originals 4928 5017
+validation originals 4960 5017
+validation originals 4992 5017
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=8.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=107.78s).
+Accumulating evaluation results...
+DONE (t=26.98s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.202
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.430
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.165
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.183
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.260
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.129
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.338
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.403
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.530
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.18s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=110.58s).
+Accumulating evaluation results...
+DONE (t=27.67s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.202
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.430
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.165
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.183
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.259
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.129
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.338
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.402
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.354
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.528
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.31s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=105.87s).
+Accumulating evaluation results...
+DONE (t=30.09s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.203
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.431
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.167
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.184
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.261
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.130
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.340
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.404
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.356
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.532
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.30s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=107.17s).
+Accumulating evaluation results...
+DONE (t=26.88s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.203
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.431
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.167
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.184
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.261
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.130
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.340
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.404
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.356
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.532
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.19s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=105.46s).
+Accumulating evaluation results...
+DONE (t=30.06s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.203
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.431
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.167
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.184
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.261
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.130
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.340
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.404
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.356
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.532
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=108.72s).
+Accumulating evaluation results...
+DONE (t=26.82s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.203
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.431
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.167
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.184
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.261
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.130
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.340
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.404
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.356
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.532
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=7.41s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=105.65s).
+Accumulating evaluation results...
+DONE (t=27.28s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.203
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.431
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.166
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.184
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.261
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.130
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.339
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.404
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.532
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = -1.000
+Complete: /home/u22/kyz/gq/soda-butr-improvements/runs/geometry-sweep-270783/metrics.json

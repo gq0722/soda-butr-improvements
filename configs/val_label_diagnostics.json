@@ -1,0 +1,76 @@
+{
+  "split": "val",
+  "images": 5017,
+  "total_boxes": 56050,
+  "nominal_wh_for_tiling": [
+    3408,
+    1920
+  ],
+  "class_stats": {
+    "people": {
+      "boxes": 7117,
+      "box_share_pct": 12.7,
+      "images_with_class": 1919,
+      "image_freq_pct": 38.25
+    },
+    "rider": {
+      "boxes": 896,
+      "box_share_pct": 1.6,
+      "images_with_class": 562,
+      "image_freq_pct": 11.2
+    },
+    "bicycle": {
+      "boxes": 454,
+      "box_share_pct": 0.81,
+      "images_with_class": 308,
+      "image_freq_pct": 6.14
+    },
+    "motor": {
+      "boxes": 727,
+      "box_share_pct": 1.3,
+      "images_with_class": 452,
+      "image_freq_pct": 9.01
+    },
+    "vehicle": {
+      "boxes": 13947,
+      "box_share_pct": 24.88,
+      "images_with_class": 3075,
+      "image_freq_pct": 61.29
+    },
+    "traffic-sign": {
+      "boxes": 17828,
+      "box_share_pct": 31.81,
+      "images_with_class": 4170,
+      "image_freq_pct": 83.12
+    },
+    "traffic-light": {
+      "boxes": 12702,
+      "box_share_pct": 22.66,
+      "images_with_class": 2404,
+      "image_freq_pct": 47.92
+    },
+    "traffic-camera": {
+      "boxes": 1307,
+      "box_share_pct": 2.33,
+      "images_with_class": 706,
+      "image_freq_pct": 14.07
+    },
+    "warning-cone": {
+      "boxes": 1072,
+      "box_share_pct": 1.91,
+      "images_with_class": 296,
+      "image_freq_pct": 5.9
+    }
+  },
+  "tiling_geometry_all_boxes": {
+    "tiles_ge2_has_full_view": 30566,
+    "tiles_1_has_full_view": 17196,
+    "tiles_ge2_partial_clip": 8286,
+    "tiles_ge2_always_clipped": 2
+  },
+  "tiling_geometry_extremely_small_boxes": {
+    "tiles_ge2_has_full_view": 3957,
+    "tiles_1_has_full_view": 2254,
+    "tiles_ge2_partial_clip": 364
+  }
+}

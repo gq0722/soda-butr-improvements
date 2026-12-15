@@ -7,6 +7,13 @@ import torch
 from torch import nn
 from torchvision.ops import box_iou
 
+from cross_tile_geometry import (
+    box_size_xyxy,
+    cross_tile_edges,
+    geometry_controls as _shared_geometry_controls,
+    prepare_pairs as _shared_prepare_pairs,
+)
+
 
 SETTINGS = json.loads((Path(__file__).resolve().parent / "configs" / "paired_full.json").read_text())
 GROUPS = ("A", "L", "Q", "LQ")
@@ -15,49 +22,17 @@ SWEEP_GROUPS = ("A", "M", "V", "V2", "V4", "S", "P")
 
 def prepare_pairs(groups, coords):
     """Choose mutual class-compatible neighbours, preferring the best overlap globally."""
-    candidates = []
-    offsets = []
-    total = 0
-    for rows in groups:
-        offsets.append(total)
-        total += len(rows)
-    for i, (x, y) in enumerate(coords):
-        for j, (u, v) in enumerate(coords[:i]):
-            if abs(x-u) >= 800 or abs(y-v) >= 800:
-                continue
-            common = [max(x,u), max(y,v), min(x,u)+800, min(y,v)+800]
-            indices = []
-            for rows in (groups[i], groups[j]):
-                center = (rows[:, :2]+rows[:, 2:4])/2
-                valid = (center >= center.new_tensor(common[:2])).all(1)
-                valid &= (center <= center.new_tensor(common[2:])).all(1)
-                indices.append(torch.where(valid & (rows[:, 4] >= SETTINGS["min_score"]))[0])
-            a, b = indices
-            if not len(a) or not len(b):
-                continue
-            p, q = groups[i][a], groups[j][b]
-            overlap = box_iou(p[:, :4], q[:, :4]).nan_to_num()
-            overlap.masked_fill_(p[:, 5, None] != q[None, :, 5], 0)
-            quality, near = overlap.max(1)
-            mutual = overlap.argmax(0)[near] == torch.arange(len(a))
-            for k in torch.where(mutual & (quality >= SETTINGS["min_pair_iou"]))[0].tolist():
-                candidates.append((float(quality[k]), i, int(a[k]), j, int(b[near[k]])))
-    used = set()
-    pairs = []
-    for _, i, a, j, b in sorted(candidates, reverse=True):
-        left, right = offsets[i]+a, offsets[j]+b
-        if left in used or right in used:
-            continue
-        used.update([left, right])
-        if groups[j][b,4] > groups[i][a,4]:
-            left, right = right, left
-            i, j = j, i
-        pairs.append((left, right, *coords[i], *coords[j]))
-    return torch.tensor(pairs,dtype=torch.long).reshape(-1,6)
+    return _shared_prepare_pairs(
+        groups,
+        coords,
+        tile_size=800,
+        min_score=SETTINGS["min_score"],
+        min_pair_iou=SETTINGS["min_pair_iou"],
+    )
 
 
 def size(box):
-    return (box[:, 2:]-box[:, :2]).clamp_min(1).repeat(1,2)
+    return box_size_xyxy(box)
 
 
 def margins(box, origin):
@@ -97,40 +72,8 @@ class PairHeads(nn.Module):
         return box,moved,score(box),score(moved)
 
 
-def cross_tile_edges(rows, pairs, width, height):
-    """Return each prediction with its distances and internal boundary mask."""
-    for view in range(2):
-        box = rows[pairs[:, view], :4]
-        origin = pairs[:, 2 + 2*view:4 + 2*view]
-        end = origin + 800
-        internal = torch.cat((origin > 0, end < end.new_tensor([width, height])), 1)
-        distance = torch.cat((box[:, :2] - origin, end - box[:, 2:]), 1)
-        yield box, distance, internal
-
-
 def geometry_controls(rows, pairs, width, height, sweep=False):
-    (first, d1, internal1), (second, d2, internal2) = cross_tile_edges(rows, pairs, width, height)
-    mean = (first + second) / 2
-
-    def hard_rule(tolerance, fallback):
-        near_first = internal1 & (d1 <= tolerance)
-        near_second = internal2 & (d2 <= tolerance)
-        moved = torch.where(near_first & ~near_second, second, fallback)
-        moved = torch.where(near_second & ~near_first, first, moved)
-        valid = (moved[:, 2:] > moved[:, :2]).all(1, keepdim=True)
-        return torch.where(valid, moved, fallback)
-
-    boxes = {"A": first, "M": mean, "V": hard_rule(1, mean)}
-    if sweep:
-        relative_margin = size(mean) / 2
-        w1 = torch.where(internal1, (d1 / relative_margin).clamp(0, 1), 1)
-        w2 = torch.where(internal2, (d2 / relative_margin).clamp(0, 1), 1)
-        total = w1 + w2
-        soft = torch.where(total > 0, (w1*first + w2*second) / total.clamp_min(1e-6), mean)
-        valid = (soft[:, 2:] > soft[:, :2]).all(1, keepdim=True)
-        boxes.update(V2=hard_rule(2, mean), V4=hard_rule(4, mean),
-                     S=torch.where(valid, soft, mean), P=hard_rule(1, first))
-    return boxes
+    return _shared_geometry_controls(rows, pairs, width, height, sweep=sweep, tile_size=800)
 
 
 def geometry_diagnostics(rows, pairs, boxes, gt, labels, width, height, edge_details=False):

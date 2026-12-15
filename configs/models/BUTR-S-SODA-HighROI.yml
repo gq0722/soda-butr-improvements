@@ -1,0 +1,22 @@
+__include__: [
+  './BUTR-S-VisDrone.yml',
+]
+
+# High-ROI SODA-D configuration:
+# 1. Align tile scale to Faster R-CNN / CFINet (~1200px) using 1152 (divisible by 32).
+# 2. Enable inverse-area small-object regression weighting built into DomeCriterion.
+# 3. Expand query selection ceiling and safety factor to reduce missed small objects.
+eval_spatial_size: [1152, 1152]
+
+DomeCriterion:
+  scale_norm_bbox: True
+  sn_power: 0.25
+  sn_max_weight: 10.0
+  sn_apply_to_giou: True
+
+BUTRTransformer:
+  min_num_select: 300
+  max_num_select: 800
+  budget_train_safety: 1.5
+  budget_eval_safety: 1.5
+  budget_bins: [300, 500, 800]

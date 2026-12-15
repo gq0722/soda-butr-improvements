@@ -232,6 +232,27 @@ def diagnose_run_predictions(
     }
 
 
+def export_coco_predictions(run_dir: Path, groups: tuple[str, ...] = ("A", "V", "S")) -> list[Path]:
+    """Aggregate per-image prediction JSONs into flat COCO detection lists for official evaluation."""
+    pred_files = sorted((run_dir / "predictions").glob("*.json"))
+    if not pred_files:
+        raise FileNotFoundError(f"No prediction JSON files in {run_dir / 'predictions'}")
+    buckets: dict[str, list[dict]] = {g: [] for g in groups}
+    for pfile in pred_files:
+        rec = json.loads(pfile.read_text(encoding="utf-8"))
+        for g in groups:
+            rows = rec.get(g) if g in rec else rec.get("groups", {}).get(g, [])
+            if rows:
+                buckets[g].extend(rows)
+    written: list[Path] = []
+    for g, dets in buckets.items():
+        if dets:
+            out_path = run_dir / f"coco_predictions_{g}.json"
+            out_path.write_text(json.dumps(dets), encoding="utf-8")
+            written.append(out_path)
+    return written
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--labels", type=Path, default=Path("labels.zip"))
@@ -241,7 +262,11 @@ def main() -> None:
     p.add_argument("--base", default="A")
     p.add_argument("--cmp", default="V")
     p.add_argument("--out", type=Path, default=None)
+    p.add_argument("--export-coco", action="store_true")
     args = p.parse_args()
+
+    if args.run and args.export_coco:
+        export_coco_predictions(args.run)
 
     if args.run and args.images:
         report = diagnose_run_predictions(args.run, args.labels, args.images, args.split, args.base, args.cmp)

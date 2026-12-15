@@ -15,7 +15,7 @@ from cross_tile_geometry import (
     geometry_controls,
     prepare_pairs,
 )
-from diagnose_predictions import diagnose_run_predictions, gt_tile_visibility
+from diagnose_predictions import diagnose_run_predictions, export_coco_predictions, gt_tile_visibility
 from soda_rfs_recipe import clip_gt_with_visibility, visible_edge_l1_loss
 from yolo11_soda import build_train_list, clip_boxes_for_tile, evaluate_predictions_from_tiles
 
@@ -126,6 +126,8 @@ def test_diagnostics_end_to_end() -> None:
         assert report["strata"]["all"]["hit75_base"] == 0
         assert report["strata"]["all"]["hit75_cmp"] == 1
         assert report["per_class_recall"]["bicycle"]["hit50"] == 0
+        exported = export_coco_predictions(run_dir, groups=("A", "V"))
+        assert len(exported) == 2 and (run_dir / "coco_predictions_V.json").exists()
 
 
 def test_rfs_train_list() -> None:

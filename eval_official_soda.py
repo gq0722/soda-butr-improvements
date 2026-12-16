@@ -52,7 +52,7 @@ def run_official_eval(gt_dict: dict, dets: list[dict]) -> dict:
     ev.params.catIds = OFFICIAL_CAT_IDS
     ev.params.areaRng = OFFICIAL_AREA_RANGES
     ev.params.areaRngLbl = OFFICIAL_AREA_LABELS
-    ev.params.maxDets = [100, 300, 1000]
+    ev.params.maxDets = [100]
     ev.evaluate()
     ev.accumulate()
     p = ev.eval["precision"]  # [T, R, K, A, M]

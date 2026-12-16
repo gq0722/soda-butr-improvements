@@ -1,0 +1,132 @@
+{
+  "images": 5017,
+  "baseline_group": "A",
+  "compare_group": "V",
+  "strata": {
+    "all": {
+      "gt": 56050,
+      "hit50_base": 50055,
+      "hit75_base": 31046,
+      "hit50_cmp": 50047,
+      "hit75_cmp": 31176,
+      "recall50_base": 89.3,
+      "recall75_base": 55.39,
+      "recall75_cmp": 55.62
+    },
+    "es_le144": {
+      "gt": 5174,
+      "hit50_base": 3530,
+      "hit75_base": 1122,
+      "hit50_cmp": 3531,
+      "hit75_cmp": 1124,
+      "recall50_base": 68.23,
+      "recall75_base": 21.69,
+      "recall75_cmp": 21.72
+    },
+    "med_large": {
+      "gt": 15930,
+      "hit50_base": 14974,
+      "hit75_base": 11142,
+      "hit50_cmp": 14985,
+      "hit75_cmp": 11194,
+      "recall50_base": 94.0,
+      "recall75_base": 69.94,
+      "recall75_cmp": 70.27
+    },
+    "multi_tile_has_full_tile": {
+      "gt": 37346,
+      "hit50_base": 33669,
+      "hit75_base": 20769,
+      "hit50_cmp": 33660,
+      "hit75_cmp": 20899,
+      "recall50_base": 90.15,
+      "recall75_base": 55.61,
+      "recall75_cmp": 55.96
+    },
+    "single_tile_has_full_tile": {
+      "gt": 18704,
+      "hit50_base": 16386,
+      "hit75_base": 10277,
+      "hit50_cmp": 16387,
+      "hit75_cmp": 10277,
+      "recall50_base": 87.61,
+      "recall75_base": 54.95,
+      "recall75_cmp": 54.95
+    },
+    "small_le1024": {
+      "gt": 34946,
+      "hit50_base": 31551,
+      "hit75_base": 18782,
+      "hit50_cmp": 31531,
+      "hit75_cmp": 18858,
+      "recall50_base": 90.29,
+      "recall75_base": 53.75,
+      "recall75_cmp": 53.96
+    }
+  },
+  "per_class_recall": {
+    "vehicle": {
+      "gt": 13947,
+      "hit50": 12802,
+      "hit75": 8083,
+      "recall50": 91.79,
+      "recall75": 57.96
+    },
+    "traffic-sign": {
+      "gt": 17828,
+      "hit50": 16325,
+      "hit75": 11760,
+      "recall50": 91.57,
+      "recall75": 65.96
+    },
+    "traffic-camera": {
+      "gt": 1307,
+      "hit50": 1037,
+      "hit75": 501,
+      "recall50": 79.34,
+      "recall75": 38.33
+    },
+    "motor": {
+      "gt": 727,
+      "hit50": 617,
+      "hit75": 260,
+      "recall50": 84.87,
+      "recall75": 35.76
+    },
+    "rider": {
+      "gt": 896,
+      "hit50": 744,
+      "hit75": 231,
+      "recall50": 83.04,
+      "recall75": 25.78
+    },
+    "people": {
+      "gt": 7117,
+      "hit50": 6047,
+      "hit75": 2977,
+      "recall50": 84.97,
+      "recall75": 41.83
+    },
+    "bicycle": {
+      "gt": 454,
+      "hit50": 334,
+      "hit75": 100,
+      "recall50": 73.57,
+      "recall75": 22.03
+    },
+    "traffic-light": {
+      "gt": 12702,
+      "hit50": 11256,
+      "hit75": 6672,
+      "recall50": 88.62,
+      "recall75": 52.53
+    },
+    "warning-cone": {
+      "gt": 1072,
+      "hit50": 893,
+      "hit75": 462,
+      "recall50": 83.3,
+      "recall75": 43.1
+    }
+  }
+}

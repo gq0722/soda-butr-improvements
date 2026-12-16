@@ -1,0 +1,27 @@
+{
+  "seed": 41,
+  "checkpoint": "40f104e55022a8513714d41084ed5011257a49c6da0b69f7c437b6f85ba10484",
+  "train": 0,
+  "val": 5017,
+  "version": 1,
+  "settings": {
+    "min_score": 0.02,
+    "min_pair_iou": 0.35,
+    "train_positive_iou": 0.35,
+    "hidden_dim": 48,
+    "edge_delta_scale": 0.5,
+    "learning_rate": 0.001,
+    "smooth_l1_beta": 0.05,
+    "checkpoint_interval_images": 32
+  },
+  "geometry_sweep_version": 1,
+  "geometry_groups": [
+    "A",
+    "M",
+    "V",
+    "V2",
+    "V4",
+    "S",
+    "P"
+  ]
+}

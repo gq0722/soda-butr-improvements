@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import shutil
 import zipfile
 from pathlib import Path
 
@@ -143,6 +145,76 @@ def tile_split(
     return tile_paths
 
 
+def _link_or_copy_dir(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists() or dst.is_symlink():
+        return
+    try:
+        os.symlink(src.resolve(), dst, target_is_directory=True)
+    except OSError:
+        shutil.copytree(src, dst)
+
+
+def prepare_reusing_tiles(args: argparse.Namespace) -> dict[str, list[str]]:
+    """Reuse existing tile JPEGs & val split via symlinks; regenerate only train tile labels fast."""
+    src_cache = Path(args.reuse_images_from).resolve()
+    src_tiles = src_cache / "tiles"
+    if not (src_tiles / "train_meta.json").exists() or not (src_tiles / "val_meta.json").exists():
+        raise FileNotFoundError(f"Source cache missing train_meta.json/val_meta.json: {src_tiles}")
+
+    cache = Path(args.cache)
+    out = cache / "tiles"
+    out.mkdir(parents=True, exist_ok=True)
+    _link_or_copy_dir(src_tiles / "images" / "train", out / "images" / "train")
+    _link_or_copy_dir(src_tiles / "images" / "val", out / "images" / "val")
+    _link_or_copy_dir(src_tiles / "labels" / "val", out / "labels" / "val")
+    shutil.copy2(src_tiles / "val_meta.json", out / "val_meta.json")
+    shutil.copy2(src_tiles / "train_meta.json", out / "train_meta.json")
+
+    train_meta = json.loads((src_tiles / "train_meta.json").read_text(encoding="utf-8"))
+    dl_train = out / "labels" / "train"
+    dl_train.mkdir(parents=True, exist_ok=True)
+
+    # Remove stale Ultralytics label caches if rebuilding labels in an existing directory.
+    for stale in (out / "train.cache", out / "labels" / "train.cache"):
+        if stale.exists():
+            stale.unlink()
+
+    tile_paths: dict[str, list[str]] = {}
+    kept_boxes = 0
+    raw_boxes = 0
+    with zipfile.ZipFile(args.labels) as lz:
+        names = sorted(train_meta.keys())
+        if args.max_train:
+            names = names[: args.max_train]
+        for n in names:
+            info = train_meta[n]
+            boxes = xyxy_from_yolo(read_labels(lz, "train", n), info["width"], info["height"])
+            paths_for_img = []
+            for stem, x, y in info["tiles"]:
+                raw_lines = clip_boxes_for_tile(boxes, x, y, tile_size=TILE, min_retained_ratio=0.0, min_box_px=0.0)
+                lines = clip_boxes_for_tile(
+                    boxes,
+                    x,
+                    y,
+                    tile_size=TILE,
+                    min_retained_ratio=args.min_retained_ratio,
+                    min_box_px=args.min_box_px,
+                )
+                raw_boxes += len(raw_lines)
+                kept_boxes += len(lines)
+                (dl_train / f"{stem}.txt").write_text("\n".join(lines), encoding="utf-8")
+                paths_for_img.append(f"./images/train/{stem}.jpg")
+            tile_paths[n] = paths_for_img
+    print(
+        f"Reused tile JPEGs from {src_cache}: {len(tile_paths)} train imgs, "
+        f"kept {kept_boxes}/{raw_boxes} tile boxes "
+        f"(filtered {raw_boxes - kept_boxes} slivers).",
+        flush=True,
+    )
+    return tile_paths
+
+
 def build_train_list(
     tile_paths: dict[str, list[str]], rfs_json: Path | None, seed: int = 41
 ) -> list[str]:
@@ -163,12 +235,15 @@ def build_train_list(
 
 def prepare(args: argparse.Namespace) -> None:
     cache = Path(args.cache)
-    tr = extract(args.images, args.labels, cache, "train", args.max_train)
-    va = extract(args.images, args.labels, cache, "val", args.max_val)
-    tr_paths = tile_split(
-        cache, tr, "train", min_retained_ratio=args.min_retained_ratio, min_box_px=args.min_box_px
-    )
-    tile_split(cache, va, "val", min_retained_ratio=0.0, min_box_px=0.0)
+    if args.reuse_images_from:
+        tr_paths = prepare_reusing_tiles(args)
+    else:
+        tr = extract(args.images, args.labels, cache, "train", args.max_train)
+        va = extract(args.images, args.labels, cache, "val", args.max_val)
+        tr_paths = tile_split(
+            cache, tr, "train", min_retained_ratio=args.min_retained_ratio, min_box_px=args.min_box_px
+        )
+        tile_split(cache, va, "val", min_retained_ratio=0.0, min_box_px=0.0)
     rfs_path = Path(args.rfs_json) if args.rfs_json else None
     train_lines = build_train_list(tr_paths, rfs_path, seed=args.seed)
     train_list_file = cache / "tiles" / "train.txt"
@@ -179,6 +254,7 @@ def prepare(args: argparse.Namespace) -> None:
         f"nc: {len(CLASSES)}\nnames: {json.dumps(CLASSES)}\n",
         encoding="utf-8",
     )
+    print(f"Prepared {yaml_path} with {len(train_lines)} train tile entries.", flush=True)
 
 
 def evaluate_predictions_from_tiles(
@@ -213,29 +289,41 @@ def evaluate_predictions_from_tiles(
     }
 
 
+def normalize_eval_device(device: str) -> str:
+    """Ensure multi-GPU training device strings like '0,1' map to single GPU '0' for eval."""
+    return str(device).split(",")[0].strip()
+
+
 def evaluate(args: argparse.Namespace) -> None:
     from ultralytics import YOLO
 
     cache = Path(args.cache)
     meta = json.loads((cache / "tiles" / "val_meta.json").read_text(encoding="utf-8"))
     model = YOLO(args.weights)
+    eval_device = normalize_eval_device(args.device)
     out = Path(args.output)
     pred_dir = out / "predictions"
     pred_dir.mkdir(parents=True, exist_ok=True)
     records = []
-    for n, info in meta.items():
+    items = list(meta.items())
+    if args.max_val:
+        items = items[: args.max_val]
+
+    for idx, (n, info) in enumerate(items, 1):
+        tile_files = [str(cache / "tiles" / "images" / "val" / f"{stem}.jpg") for stem, _, _ in info["tiles"]]
+        coords = [(int(x), int(y)) for _, x, y in info["tiles"]]
+        results = model.predict(
+            tile_files,
+            imgsz=args.imgsz,
+            device=eval_device,
+            conf=args.conf,
+            iou=0.7,
+            max_det=300,
+            batch=args.eval_batch,
+            verbose=False,
+        )
         tile_groups = []
-        coords = []
-        for stem, x, y in info["tiles"]:
-            r = model.predict(
-                str(cache / "tiles" / "images" / "val" / f"{stem}.jpg"),
-                imgsz=args.imgsz,
-                device=args.device,
-                conf=args.conf,
-                iou=0.7,
-                max_det=300,
-                verbose=False,
-            )[0]
+        for r, (x, y) in zip(results, coords):
             if len(r.boxes):
                 b = r.boxes.xyxy.cpu() + torch.tensor([x, y, x, y], dtype=torch.float32)
                 b[:, 0::2].clamp_(0, info["width"])
@@ -245,7 +333,6 @@ def evaluate(args: argparse.Namespace) -> None:
                 tile_groups.append(torch.cat((b, s, k), dim=1).float())
             else:
                 tile_groups.append(torch.empty((0, 6), dtype=torch.float32))
-            coords.append((int(x), int(y)))
         grouped = evaluate_predictions_from_tiles(
             tile_groups,
             coords,
@@ -260,6 +347,8 @@ def evaluate(args: argparse.Namespace) -> None:
         rec = {"image": n, "groups": grouped}
         records.append(rec)
         (pred_dir / f"{n}.json").write_text(json.dumps(rec, separators=(",", ":")), encoding="utf-8")
+        if idx % 200 == 0 or idx == len(items):
+            print(f"evaluated {idx}/{len(items)} images", flush=True)
 
     result = compute_metrics(args, records)
     (out / "metrics.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
@@ -276,6 +365,7 @@ def compute_metrics(args: argparse.Namespace, records: list[dict]) -> dict:
 
     cache = Path(args.cache)
     meta = json.loads((cache / "tiles" / "val_meta.json").read_text(encoding="utf-8"))
+    eval_names = {r["image"] for r in records}
     data = {
         "images": [],
         "annotations": [],
@@ -285,6 +375,8 @@ def compute_metrics(args: argparse.Namespace, records: list[dict]) -> dict:
     aid = 1
     with zipfile.ZipFile(args.labels) as z:
         for n, info in meta.items():
+            if n not in eval_names:
+                continue
             data["images"].append({"id": int(n), "width": info["width"], "height": info["height"]})
             for l, t, r, d, k in xyxy_from_yolo(read_labels(z, "val", n), info["width"], info["height"]):
                 data["annotations"].append(
@@ -325,7 +417,8 @@ def compute_metrics(args: argparse.Namespace, records: list[dict]) -> dict:
             "class_AP": [mean(q[:, :, i, 0, -1]) for i in range(len(CLASSES))],
         }
     return {
-        "detector": "YOLO11s",
+        "detector": Path(args.model).stem,
+        "model_cfg": str(args.model),
         "weights": str(args.weights),
         "imgsz": int(args.imgsz),
         "tile": TILE,
@@ -338,7 +431,8 @@ def compute_metrics(args: argparse.Namespace, records: list[dict]) -> dict:
 def train(args: argparse.Namespace) -> None:
     from ultralytics import YOLO
 
-    YOLO(args.model).train(
+    model = YOLO(args.model)
+    train_kwargs = dict(
         data=str(Path(args.cache) / "tiles" / "soda_d.yaml"),
         imgsz=args.imgsz,
         epochs=args.epochs,
@@ -350,7 +444,12 @@ def train(args: argparse.Namespace) -> None:
         name=args.name,
         exist_ok=True,
         cache=False,
+        close_mosaic=args.close_mosaic,
     )
+    if args.model.endswith((".yaml", ".yml")) and args.pretrained:
+        model = model.load(args.pretrained)
+        train_kwargs["pretrained"] = args.pretrained
+    model.train(**train_kwargs)
 
 
 def main() -> None:
@@ -359,17 +458,21 @@ def main() -> None:
     p.add_argument("--images", default="Images.zip")
     p.add_argument("--labels", default="labels.zip")
     p.add_argument("--cache", default="yolo_soda_cache")
+    p.add_argument("--reuse-images-from", default="")
     p.add_argument("--weights", default="runs/yolo11s/seed41/weights/best.pt")
     p.add_argument("--model", default="yolo11s.pt")
+    p.add_argument("--pretrained", default="yolo11s.pt")
     p.add_argument("--output", default="runs/yolo11s-geometry/seed41")
     p.add_argument("--project", default="runs/yolo11s")
     p.add_argument("--name", default="seed41")
     p.add_argument("--device", default="0")
     p.add_argument("--imgsz", type=int, default=TILE)
-    p.add_argument("--epochs", type=int, default=300)
-    p.add_argument("--batch", type=int, default=8)
+    p.add_argument("--epochs", type=int, default=100)
+    p.add_argument("--batch", type=int, default=32)
+    p.add_argument("--eval-batch", type=int, default=16)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--seed", type=int, default=41)
+    p.add_argument("--close-mosaic", type=int, default=15)
     p.add_argument("--max-train", type=int, default=0)
     p.add_argument("--max-val", type=int, default=0)
     p.add_argument("--conf", type=float, default=0.001)

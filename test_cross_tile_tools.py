@@ -17,7 +17,13 @@ from cross_tile_geometry import (
 )
 from diagnose_predictions import diagnose_run_predictions, export_coco_predictions, gt_tile_visibility
 from soda_rfs_recipe import clip_gt_with_visibility, visible_edge_l1_loss
-from yolo11_soda import build_train_list, clip_boxes_for_tile, evaluate_predictions_from_tiles
+from yolo11_soda import (
+    build_train_list,
+    clip_boxes_for_tile,
+    evaluate_predictions_from_tiles,
+    normalize_eval_device,
+    prepare_reusing_tiles,
+)
 
 
 def test_pairing_common_region_and_mutual_best() -> None:
@@ -138,10 +144,55 @@ def test_rfs_train_list() -> None:
         assert len(lines) >= 2
 
 
+def test_p2_yaml_and_reuse_cache() -> None:
+    import argparse
+    import yaml
+
+    cfg = yaml.safe_load(Path("configs/models/yolo11s-p2-soda.yaml").read_text(encoding="utf-8"))
+    assert cfg["nc"] == 9
+    assert len(cfg["backbone"]) == 11
+    assert cfg["head"][-1] == [[19, 22, 25], 1, "Detect", ["nc"]]
+    assert normalize_eval_device("0,1") == "0"
+    assert normalize_eval_device("cuda:0") == "cuda:0"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        old_tiles = root / "old_cache" / "tiles"
+        for sub in ("images/train", "images/val", "labels/train", "labels/val"):
+            (old_tiles / sub).mkdir(parents=True)
+        Image.new("RGB", (800, 800)).save(old_tiles / "images" / "train" / "00001_0_0.jpg")
+        (old_tiles / "train_meta.json").write_text(
+            json.dumps({"00001": {"width": 1450, "height": 800, "tiles": [["00001_0_0", 0, 0]]}}),
+            encoding="utf-8",
+        )
+        (old_tiles / "val_meta.json").write_text(json.dumps({}), encoding="utf-8")
+        lbl_zip = root / "labels.zip"
+        with zipfile.ZipFile(lbl_zip, "w") as lz:
+            # 1 sliver (2px inside x=0..800 -> dropped) + 1 full box (kept)
+            lz.writestr(
+                "labels/train/00001.txt",
+                f"4 {818/1450} {120/800} {40/1450} {40/800}\n5 {200/1450} {200/800} {30/1450} {30/800}\n",
+            )
+        new_cache = root / "new_cache"
+        args = argparse.Namespace(
+            reuse_images_from=str(root / "old_cache"),
+            cache=str(new_cache),
+            labels=str(lbl_zip),
+            max_train=0,
+            min_retained_ratio=0.25,
+            min_box_px=2.0,
+        )
+        tr_paths = prepare_reusing_tiles(args)
+        assert tr_paths == {"00001": ["./images/train/00001_0_0.jpg"]}
+        lbl_lines = (new_cache / "tiles" / "labels" / "train" / "00001_0_0.txt").read_text().strip().splitlines()
+        assert len(lbl_lines) == 1 and lbl_lines[0].startswith("5 ")
+
+
 if __name__ == "__main__":
     test_pairing_common_region_and_mutual_best()
     test_per_class_100_cap_and_yolo_alignment()
     test_sliver_clipping_and_visible_edge_loss()
     test_diagnostics_end_to_end()
     test_rfs_train_list()
+    test_p2_yaml_and_reuse_cache()
     print("ALL TESTS PASSED")

@@ -1,0 +1,42 @@
+# FBRT-YOLO (AAAI 2025, galaxy-oss/FCM) adapted to 9-class SODA-D.
+# Uses official FCM_3 / FCM_2 / FCM_1 / FCM, Down (MKP), and Pzconv modules from third_party/FBRT-YOLO.
+
+nc: 9  # SODA-D classes
+scales:
+  # [depth, width, max_channels]
+  n: [0.33, 0.25, 1024]
+  s: [0.33, 0.50, 1024]
+  m: [0.67, 0.75, 768]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.25, 512]
+
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [-1, 1, FCM_3, [128]]
+  - [-1, 1, Down, [256]]
+  - [-1, 1, FCM_2, [256]]
+  - [-1, 1, Down, [512]]
+  - [-1, 1, FCM_1, [512]]
+  - [-1, 1, Pzconv, [512]]
+  - [-1, 1, FCM, [512]]
+  - [-1, 1, SPPF, [512, 5]]
+
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 3, C2f, [256]]
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 2], 1, Concat, [1]]
+  - [-1, 3, C2f, [128]]
+
+  - [-1, 1, Down, [256]]
+  - [[-1, 12], 1, Concat, [1]]
+  - [-1, 3, C2f, [256]]
+
+  - [-1, 1, Down, [512]]
+  - [[-1, 9], 1, Concat, [1]]
+  - [-1, 3, C2f, [512]]
+
+  - [[18, 21], 1, Detect, [nc]]

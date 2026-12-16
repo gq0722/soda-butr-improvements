@@ -188,6 +188,15 @@ def test_p2_yaml_and_reuse_cache() -> None:
         assert len(lbl_lines) == 1 and lbl_lines[0].startswith("5 ")
 
 
+def test_fbrt_yaml_schema() -> None:
+    import yaml
+
+    cfg = yaml.safe_load(Path("configs/models/fbrt_yolov8s_soda.yaml").read_text(encoding="utf-8"))
+    assert cfg["nc"] == 9
+    assert len(cfg["backbone"]) == 10
+    assert cfg["head"][-1] == [[18, 21], 1, "Detect", ["nc"]]
+
+
 if __name__ == "__main__":
     test_pairing_common_region_and_mutual_best()
     test_per_class_100_cap_and_yolo_alignment()
@@ -195,4 +204,5 @@ if __name__ == "__main__":
     test_diagnostics_end_to_end()
     test_rfs_train_list()
     test_p2_yaml_and_reuse_cache()
+    test_fbrt_yaml_schema()
     print("ALL TESTS PASSED")

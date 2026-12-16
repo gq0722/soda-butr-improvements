@@ -1,4 +1,8 @@
 venv/
+venv-fbrt/
+third_party/
+cache-*/
+yolo_soda_cache/
 runs/
 Images.zip*
 __pycache__/

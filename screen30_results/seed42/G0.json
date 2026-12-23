@@ -1,0 +1,33 @@
+{
+  "config": {
+    "mode": "G0",
+    "stage": "screen",
+    "seed": 42,
+    "train": 3344,
+    "tiles": 72760,
+    "effective": 16,
+    "total": 4548,
+    "manifest": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+    "code": "d88f42e7f49ba997355355955a357de234f19cbaee3795275b64e074aaf69d0b",
+    "torch": "2.8.0+cu128",
+    "pretraining": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b"
+  },
+  "eval": "fastdev512 / group A / converted labels / no official ignore regions",
+  "metrics": {
+    "AP": 14.003810720468973,
+    "AP50": 29.60323203362043,
+    "AP75": 11.687604244865044,
+    "APeS": 5.4850736139041105,
+    "classes": [
+      11.970566763556672,
+      4.312717696114355,
+      1.3470616194827023,
+      8.50753956999708,
+      28.473632209714307,
+      30.39798666234163,
+      25.564976431099005,
+      1.98218085905421,
+      13.477634672860821
+    ]
+  }
+}

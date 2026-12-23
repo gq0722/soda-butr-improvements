@@ -58,7 +58,11 @@ def _sample():
     if temp>=81:raise Pause('GPU temperature')
     processes=subprocess.check_output(['nvidia-smi','-i',GPU,'--query-compute-apps=pid,process_name',
                                        '--format=csv,noheader'],text=True,timeout=8)
-    other=[v for v in processes.splitlines() if v.strip() and v.split(',')[0].strip()!=str(os.getpid())]
+    # Desktop compositor holds a small persistent GPU context; not a training peer.
+    DESKTOP = frozenset({'gnome-remote-desktop-daemon', 'gnome-shell', 'Xorg', 'Xvfb'})
+    other=[v for v in processes.splitlines() if v.strip()
+           and v.split(',')[0].strip()!=str(os.getpid())
+           and v.split(',',1)[-1].strip().rsplit('/',1)[-1] not in DESKTOP]
     if len(other)>1 or (other and (not PEER_PREFIX or not VLOG or not other[0].split(',',1)[-1].strip().startswith(PEER_PREFIX))):
         raise Pause('new GPU workload')
     rows=entries() if other else []

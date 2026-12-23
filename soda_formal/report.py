@@ -8,10 +8,10 @@ import os
 MODES=('G0','G3v','G3o','H11')
 
 
-def export(work,dest,seed):
+def export(work,dest,seed,modes=MODES):
     exported=[]
     reference=None
-    for mode in MODES:
+    for mode in modes:
         source=work/'runs'/f'screen_{mode}_s{seed}'/'done.json'
         if not source.is_file():continue
         info=json.loads(source.read_text())

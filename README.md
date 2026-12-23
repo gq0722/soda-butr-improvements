@@ -1,3 +1,7 @@
+## 追加实验 G3m · 每张切片共享一个尺度权重
+
+[分支说明和启动方法](soda_formal/G3m.md)。在原服务器种子 42 的环境中使用 bash soda_formal/start.sh g3m。只追加一组，沿用首轮训练集、开发集、评测与训练预算。下方 run 命令用于原四组。
+
 ## 新服务器 · DETR 30% 结构筛选
 
 [运行与结果回传说明](soda_formal/README.md)。在 feat/detr-screen30 分支使用 bash soda_formal/start.sh run。新机依次运行 G0、G3v、G3o、H11，训练种子 42。旧机继续种子 41。首次启动会下载缺少的数据及权重，已有文件可通过环境变量指定。下文为此前各阶段的实验记录。

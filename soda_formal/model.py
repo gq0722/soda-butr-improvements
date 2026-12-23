@@ -6,7 +6,7 @@ from torch import nn
 from .routing import DetailRouter, center_labels, scale_loss
 from .base import make_base
 
-MODES = ('G0','G3v','G3o','H11','H11v','H00','H01','H10','K1')
+MODES = ('G0','G3v','G3o','G3m','H11','H11v','H00','H01','H10','K1')
 PRETRAIN_SHA='e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b'
 
 

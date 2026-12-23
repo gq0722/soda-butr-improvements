@@ -101,10 +101,17 @@ def launch(stage,mode):
 
 
 def main():
+    extra='--g3m' in sys.argv
     WORK.mkdir(parents=True,exist_ok=True)
     # Keep the repository as cwd for imports and relative paths.
     with (WORK/'queue.lock').open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if extra:
+            print('Waiting for the original seed42 queue lock',flush=True)
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            from .g3m import check_reference
+            check_reference(WORK,REPO/'screen30_results'/'seed42')
+        else:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         (WORK/'queue.pid').write_text(str(os.getpid()))
         try:
             halt()
@@ -132,12 +139,19 @@ def main():
                 except Pause as exc:
                     log('WAIT_RESOURCES',reason=str(exc))
                     time.sleep(30)
-            for stage,mode in PLAN:
+            plan=[('preflight','G3m'),('screen','G3m')] if extra else PLAN
+            for stage,mode in plan:
                 launch(stage,mode)
                 if stage=='screen':
                     from .report import export
-                    export(WORK,REPO/'screen30_results'/'seed42',42)
-            log('SCREEN_DONE_REVIEW_REQUIRED')
+                    dest=REPO/'screen30_results'/'seed42'
+                    if extra:
+                        from .g3m import compare
+                        export(WORK,dest,42,modes=('G3m',))
+                        compare(dest)
+                    else:
+                        export(WORK,dest,42)
+            log('G3M_DONE_REVIEW_REQUIRED' if extra else 'SCREEN_DONE_REVIEW_REQUIRED')
         except Exception as e:
             log('BLOCKED',reason=str(e))
             raise

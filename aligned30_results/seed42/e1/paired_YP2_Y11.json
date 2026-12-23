@@ -1,0 +1,39 @@
+{
+  "left": "YP2",
+  "right": "Y11",
+  "seed": 42,
+  "epoch": 1,
+  "images": 512,
+  "draws": 1000,
+  "method": "image frequency bootstrap, paired, fixed category support, score ties in input order",
+  "diagnostic": {
+    "YP2": {
+      "all_recall50_at_025": 20.849837954627297,
+      "fp_per_image_iou50_at_025": 1.169921875,
+      "tiny_recall50_at_025": 0.9803921568627451
+    },
+    "Y11": {
+      "all_recall50_at_025": 20.327691753691035,
+      "fp_per_image_iou50_at_025": 0.666015625,
+      "tiny_recall50_at_025": 0.39215686274509803
+    }
+  },
+  "AP": {
+    "delta": -1.6229691509339021,
+    "interval95": [
+      -2.1169299370516343,
+      -1.1398823076884588
+    ],
+    "valid": 1000,
+    "classes": 9
+  },
+  "APeS": {
+    "delta": -0.018824793271422502,
+    "interval95": [
+      -0.31898438830956044,
+      0.35711768511935676
+    ],
+    "valid": 966,
+    "classes": 8
+  }
+}

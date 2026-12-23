@@ -1,0 +1,39 @@
+{
+  "left": "H11",
+  "right": "G3o",
+  "seed": 42,
+  "epoch": 1,
+  "images": 512,
+  "draws": 1000,
+  "method": "image frequency bootstrap, paired, fixed category support, score ties in input order",
+  "diagnostic": {
+    "H11": {
+      "all_recall50_at_025": 60.767014764133954,
+      "fp_per_image_iou50_at_025": 18.84375,
+      "tiny_recall50_at_025": 28.03921568627451
+    },
+    "G3o": {
+      "all_recall50_at_025": 54.39323010442924,
+      "fp_per_image_iou50_at_025": 9.845703125,
+      "tiny_recall50_at_025": 21.372549019607842
+    }
+  },
+  "AP": {
+    "delta": -0.3397491527797758,
+    "interval95": [
+      -0.9898520056512368,
+      0.3406352491782692
+    ],
+    "valid": 1000,
+    "classes": 9
+  },
+  "APeS": {
+    "delta": -0.15890378651440162,
+    "interval95": [
+      -3.4207743072331476,
+      0.6077511673270087
+    ],
+    "valid": 966,
+    "classes": 8
+  }
+}

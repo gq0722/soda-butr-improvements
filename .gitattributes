@@ -2,3 +2,5 @@
 *.py text eol=lf
 *.pt binary
 *.zip binary
+soda_formal/frozen/* -text
+soda_formal/frozen/stats.json whitespace=cr-at-eol

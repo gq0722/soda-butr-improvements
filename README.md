@@ -1,3 +1,7 @@
+## 新服务器 · DETR 30% 结构筛选
+
+[运行与结果回传说明](soda_formal/README.md)。在 feat/detr-screen30 分支使用 bash soda_formal/start.sh run。新机依次运行 G0、G3v、G3o、H11，训练种子 42。旧机继续种子 41。首次启动会下载缺少的数据及权重，已有文件可通过环境变量指定。下文为此前各阶段的实验记录。
+
 # SODA-D 上的 BUTR-S 改进实验
 
 冻结随仓库提供的九类 BUTR-S 中间检查点（第 270,783 次更新），训练局部边界精修头并比较六组整图检测结果。模型代码来源为 [BUTR](https://github.com/zhangyi-magic/BUTR)，对应提交 1b74f1fe4a243b08da53cb928c315cc85a2c1ead，保留上游 LICENSE。

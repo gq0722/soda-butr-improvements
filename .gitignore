@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 *.log
 experiment.lock
+*.pth
+*.pth.part
+.soda-screen30/

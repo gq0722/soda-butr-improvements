@@ -1,3 +1,7 @@
+## 固定 30% 基线对照与单项消融
+
+[统一实验说明](aligned30/README.md) · [当前结果及逐项差值](aligned30_results/seed42/e1/README.md)。本分支优先运行 bash aligned30/start.sh first，同一数据盘下自动等待先前队列并复用已完成记录。以下为此前的独立实验。
+
 ## 追加实验 G3m · 每张切片共享一个尺度权重
 
 [分支说明和启动方法](soda_formal/G3m.md)。在原服务器种子 42 的环境中使用 bash soda_formal/start.sh g3m。只追加一组，沿用首轮训练集、开发集、评测与训练预算。下方 run 命令用于原四组。

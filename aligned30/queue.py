@@ -15,7 +15,7 @@ from soda_formal.adaptive import admissible,START_FREE
 from soda_formal.train import IMAGES,PRE,stamp,write_json
 from soda_formal.model import PRETRAIN_SHA
 from .models import YOLO,Y_SHA,Y_URL,Y_VERSION,MODES
-from .protocol import (ROOT,TORCH,EPOCHS,ORIGINAL,PLANS,code,data,legacy,read,check,
+from .protocol import (ROOT,TORCH,MILESTONES,ORIGINAL,PLANS,code,data,legacy,read,check,
                        directory,result,publish)
 from .worker import Y_PATH
 from .report import render
@@ -115,7 +115,7 @@ def main():
     parser.add_argument('plan',choices=tuple(PLANS)+('custom',))
     parser.add_argument('--modes',nargs='+',choices=MODES)
     parser.add_argument('--seed',choices=(41,42,43),type=int,default=42)
-    parser.add_argument('--through',type=int,choices=EPOCHS)
+    parser.add_argument('--through',type=int,choices=MILESTONES)
     a=parser.parse_args()
     if bool(a.modes)!=(a.plan=='custom'):parser.error('use --modes with custom only')
     modes=a.modes or PLANS[a.plan]
@@ -132,7 +132,7 @@ def main():
             if a.seed==42 and (WORK/'runs/screen_G3m_s42/done.json').exists():
                 endpoint('G3m',42,1,v)
                 render(42,1,v)
-            for epoch in EPOCHS:
+            for epoch in MILESTONES:
                 if epoch>end:break
                 for mode in modes:
                     endpoint(mode,a.seed,epoch,v)

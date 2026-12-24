@@ -17,7 +17,10 @@ SPLIT='45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13'
 LEGACY='d88f42e7f49ba997355355955a357de234f19cbaee3795275b64e074aaf69d0b'
 G3M='fbc8c6c1461c8366a4db0cbf6d36a0916f235c4ec1636e40cc05142323f2ca92'
 ORIGINAL=('G0','G3o','G3v','H11','G3m')
-EPOCHS=(1,3,5)
+# The previous worker used exactly this code hash. Read its artifacts only.
+PRIOR='adee23569fa5ce3f985bf1c9bc77035ba053c84a17df522e223374efcde45268'
+EPOCHS=(1,2,3,4,5)
+MILESTONES=(1,3,5)
 METRICS=('AP','AP50','AP75','APeS')
 FORMAT='screen30-1 / fastdev512 / A / 800:650 / integer / score.02 / nms.5 / max100 / ES<=144'
 TORCH='2.8.0+cu128'
@@ -41,7 +44,7 @@ def data():
 def code():
     files=[*sorted((REPO/'soda_formal').glob('*.py')),REPO/'cross_tile_geometry.py',
            REPO/'configs/models/yolo11s-p2-soda.yaml']
-    files.extend(REPO/'aligned30'/p for p in ('models.py','worker.py','protocol.py'))
+    files.extend(REPO/'aligned30'/p for p in ('models.py','worker.py','protocol.py','checkpoints.py'))
     files.extend(sorted((REPO/'src').rglob('*.py')))
     return hashlib.sha256(b''.join(p.read_bytes().replace(b'\r\n',b'\n') for p in files)).hexdigest()
 
@@ -51,7 +54,8 @@ def check(row,mode,seed,epoch,version):
     require(mode in MODES and epoch in EPOCHS and seed in (41,42,43),'invalid experiment')
     cfg=row['config']
     old=mode in ORIGINAL and epoch==1 and seed==42 and cfg['code']==(G3M if mode=='G3m' else LEGACY)
-    require(old or (cfg['code']==version and cfg.get('protocol')==FORMAT),'unmatched version')
+    previous=cfg['code']==PRIOR and epoch in MILESTONES
+    require(old or ((cfg['code']==version or previous) and cfg.get('protocol')==FORMAT),'unmatched version')
     require(row['eval']=='fastdev512 / group A / converted labels / no official ignore regions','evaluation')
     for key,value in dict(mode=mode,stage='screen',seed=seed,train=3344,tiles=72760,
                           effective=16,total=STEPS*epoch,manifest=SPLIT,torch=TORCH,

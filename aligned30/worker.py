@@ -17,6 +17,7 @@ from soda_formal.guard import Guard,Pause,WORK
 from soda_formal.model import PRETRAIN_SHA
 from soda_formal.train import (IMAGES,LABELS,PRE,stamp,save,restore,make_loader,optimize,write_json)
 from .models import build,training,YOLO,Y_SHA,MODES,Y_VERSION
+from .checkpoints import resume, snapshot
 from .protocol import (STEPS,TORCH,ORIGINAL,ROOT,EPOCHS,FORMAT,SPLIT,code,data,legacy,read,
                        directory,publish,result,pack,check)
 
@@ -51,15 +52,10 @@ def run(a):
                 validation=len(va),eval_tiles=len(val),manifest=SPLIT,torch=TORCH,code=version,
                 pretraining=Y_SHA if is_y else PRETRAIN_SHA,protocol=FORMAT,
                 ultralytics=Y_VERSION if is_y else None,parameter_count=sum(p.numel() for p in model.parameters()))
-    publish(out/'config.json',config)
-    last=out/'last.pt'
-    step=0
-    if last.exists():
-        step=restore(last,model,opt,config,'cuda')
-    elif seed==42 and mode in ORIGINAL:
-        folder,old,_=legacy(mode,version)
-        step=restore(folder/'last.pt',model,opt,old,'cuda')
-        require(step==STEPS,'wrong old checkpoint')
+    last=out/'checkpoints-v2'/'last.pt'
+    last.parent.mkdir(exist_ok=True)
+    publish(last.parent/'config.json',config)
+    step=resume(out,model,opt,config,'cuda')
     total=epoch*STEPS
     require(step<=total,'checkpoint beyond requested endpoint')
     print('TRAIN',mode,seed,'resume',step,'target',total,flush=True)
@@ -91,6 +87,7 @@ def run(a):
                       peak_MiB=int(torch.cuda.max_memory_reserved()/2**20))),flush=True)
             if step%50==0 or step%STEPS==0:
                 save(last,model,opt,config,step,'cuda')
+                if step%STEPS==0:snapshot(last,step//STEPS)
         require(step==(e+1)*STEPS,'incomplete epoch')
     require(step==total,'incomplete training')
     opt.zero_grad(set_to_none=True)

@@ -1,3 +1,7 @@
+## 种子 42 连续训练
+
+[新服务器启动说明](aligned30/BATCH.md) · [逐轮进度及同轮差值](aligned30_results/seed42/BATCH.md)。按原协议续跑 12 组，保留每轮权重和指标，统一比较第 3 和第 5 轮。
+
 ## 固定 30% 基线对照与单项消融
 
 [统一实验说明](aligned30/README.md) · [当前结果及逐项差值](aligned30_results/seed42/e1/README.md)。本分支优先运行 bash aligned30/start.sh first，同一数据盘下自动等待先前队列并复用已完成记录。以下为此前的独立实验。

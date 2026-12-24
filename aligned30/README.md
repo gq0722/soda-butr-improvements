@@ -1,3 +1,7 @@
+## 续训入口
+
+[按轮留存并自动同步的批量训练](BATCH.md) 使用 bash aligned30/start.sh batch --push，从首轮和第 3 轮的结果接续至第 5 轮。下文是已有对照协议和分阶段入口。当前版本的训练状态新增 checkpoints-v2 子目录，恢复时优先读取该目录，旧版 last.pt 保持原样。
+
 # 统一 30% 训练集 · 交通小目标检测对照协议
 
 [首轮实测表](../aligned30_results/seed42/e1/README.md)　·　[离线交互表](../aligned30_results/seed42/e1/comparison.html)　·　[首轮原始记录](../screen30_results/seed42/)

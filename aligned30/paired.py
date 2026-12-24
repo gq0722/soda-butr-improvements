@@ -129,7 +129,7 @@ def main():
     p.add_argument('left')
     p.add_argument('right')
     p.add_argument('--seed',type=int,choices=(41,42,43),default=42)
-    p.add_argument('--epoch',type=int,choices=(1,3,5),default=1)
+    p.add_argument('--epoch',type=int,choices=(1,2,3,4,5),default=1)
     p.add_argument('--draws',type=int,default=1000)
     a=p.parse_args()
     require(a.left!=a.right and a.left.isalnum() and a.right.isalnum() and a.draws>=100,'invalid pair')
@@ -154,7 +154,10 @@ def main():
     path=dest/f'paired_{a.left}_{a.right}.json'
     text=json.dumps(out,indent=2,allow_nan=False)
     if path.exists():require(path.read_text()==text,'conflicting paired report')
-    else:path.write_text(text)
+    else:
+        temp=path.with_suffix('.tmp')
+        temp.write_text(text)
+        os.replace(temp,path)
     print(text)
 
 

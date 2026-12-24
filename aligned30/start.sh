@@ -9,4 +9,8 @@ export YOLO_CONFIG_DIR="$SODA_HOME/ultralytics"
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES-0}" CUDA_DEVICE_ORDER=PCI_BUS_ID
 if [[ -z "$CUDA_VISIBLE_DEVICES" || "$CUDA_VISIBLE_DEVICES" == *,* ]];then echo 'Select one card'; exit 2;fi
 mkdir -p "$YOLO_CONFIG_DIR"
+if [[ "${1:-}" == batch ]]; then
+    shift
+    exec "${PYTHON:-python}" -B -u -m aligned30.batch "$@"
+fi
 exec "${PYTHON:-python}" -B -u -m aligned30.queue "$@"

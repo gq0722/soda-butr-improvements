@@ -1,0 +1,38 @@
+{
+  "config": {
+    "mode": "G2",
+    "seed": 42,
+    "stage": "screen",
+    "train": 3344,
+    "tiles": 72760,
+    "effective": 16,
+    "validation": 512,
+    "eval_tiles": 11136,
+    "manifest": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+    "torch": "2.8.0+cu128",
+    "code": "adee23569fa5ce3f985bf1c9bc77035ba053c84a17df522e223374efcde45268",
+    "pretraining": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+    "protocol": "screen30-1 / fastdev512 / A / 800:650 / integer / score.02 / nms.5 / max100 / ES<=144",
+    "ultralytics": null,
+    "parameter_count": 11705821,
+    "total": 4548
+  },
+  "eval": "fastdev512 / group A / converted labels / no official ignore regions",
+  "metrics": {
+    "AP": 14.346628166341812,
+    "AP50": 30.48163492275398,
+    "AP75": 11.577990603922961,
+    "APeS": 5.833577624232482,
+    "classes": [
+      12.17359165568201,
+      3.713994162730804,
+      1.8237089723027071,
+      13.158973235710233,
+      28.62063813046527,
+      31.51063246749481,
+      25.279377382405904,
+      1.7249531480690572,
+      11.113784342215526
+    ]
+  }
+}

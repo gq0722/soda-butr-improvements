@@ -1,6 +1,6 @@
 {
   "version": "c55d6b899e8c28466b3b989b15f7241e72dd751e32f9b151ab152d7af9da7bb2",
-  "phase": "SAVED_BUTR_14",
+  "phase": "SAVED_FUSION_14",
   "gpu": {
     "name": "NVIDIA GeForce RTX 5090",
     "total_MiB": 32101,
@@ -132,7 +132,7 @@
     }
   },
   "reserve": 7200,
-  "completed": 13,
+  "completed": 14,
   "runs": [
     {
       "arm": "BUTR",
@@ -349,6 +349,14 @@
       "updates": 5265,
       "step_s": 0.4904948754015101,
       "peak_MiB": 21799
+    },
+    {
+      "arm": "FUSION",
+      "epoch": 14,
+      "micro": 16,
+      "updates": 5265,
+      "step_s": 0.5243804303625844,
+      "peak_MiB": 23054
     }
   ],
   "scores": {},

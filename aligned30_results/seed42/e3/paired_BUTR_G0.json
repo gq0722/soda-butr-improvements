@@ -1,0 +1,39 @@
+{
+  "left": "BUTR",
+  "right": "G0",
+  "seed": 42,
+  "epoch": 3,
+  "images": 512,
+  "draws": 1000,
+  "method": "image frequency bootstrap, paired, fixed category support, score ties in input order",
+  "diagnostic": {
+    "BUTR": {
+      "all_recall50_at_025": 68.45516744688513,
+      "fp_per_image_iou50_at_025": 28.44921875,
+      "tiny_recall50_at_025": 43.333333333333336
+    },
+    "G0": {
+      "all_recall50_at_025": 67.23082463089665,
+      "fp_per_image_iou50_at_025": 24.5703125,
+      "tiny_recall50_at_025": 48.03921568627451
+    }
+  },
+  "AP": {
+    "delta": 0.06730974930949607,
+    "interval95": [
+      -1.1074810664545423,
+      1.3136025076248257
+    ],
+    "valid": 1000,
+    "classes": 9
+  },
+  "APeS": {
+    "delta": -1.8664013558731272,
+    "interval95": [
+      -4.542256908858204,
+      -0.6084919028383687
+    ],
+    "valid": 966,
+    "classes": 8
+  }
+}

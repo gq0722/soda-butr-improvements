@@ -80,7 +80,16 @@ class BatchTests(unittest.TestCase):
         self.root=self.tmp/'data'
         self.root.mkdir()
         repo=self.tmp/'code'
-        shutil.copytree(p.REPO/'aligned30_results',repo/'aligned30_results')
+        # Build only the pre-batch input fixture. Results branches also contain
+        # completed jobs, which must not be treated as local simulated outputs.
+        for m in batch.MODES:
+            for e in sorted({1,batch.starting_epoch(m)}):
+                src=p.result(42,e,m)
+                if not src.is_file():
+                    continue  # Original e1 summaries use screen30_results.
+                dest=repo/src.relative_to(p.REPO)
+                dest.parent.mkdir(exist_ok=True,parents=True)
+                shutil.copyfile(src,dest)
         for folder in ('soda_formal','aligned30','src'):
             shutil.copytree(p.REPO/folder,repo/folder,ignore=shutil.ignore_patterns('__pycache__','*.so','*.pyd'))
         for name in ('cross_tile_geometry.py','configs/models/yolo11s-p2-soda.yaml'):

@@ -1,6 +1,6 @@
 {
   "version": "5684292d07b784dc26c1c59ae4ae0609e3e937c048e6cbf377ce99b127cd2e84",
-  "phase": "P1_42-G1Q300-e2",
+  "phase": "P1_42-G1Q300-e3",
   "sources": [
     "8269706",
     "123a09e"
@@ -79,6 +79,44 @@
           26.96671245775037,
           2.892180080468588,
           13.506438550718913
+        ]
+      }
+    },
+    "42-G1Q300-e3": {
+      "config": {
+        "mode": "G1Q300",
+        "seed": 42,
+        "stage": "screen",
+        "train": 3344,
+        "tiles": 72760,
+        "effective": 16,
+        "validation": 512,
+        "eval_tiles": 11136,
+        "manifest": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "torch": "2.8.0+cu128",
+        "code": "5684292d07b784dc26c1c59ae4ae0609e3e937c048e6cbf377ce99b127cd2e84",
+        "pretraining": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "protocol": "screen30-1 / fastdev512 / A / 800:650 / integer / score.02 / nms.5 / max100 / ES<=144",
+        "ultralytics": null,
+        "parameter_count": 11705050,
+        "total": 13644
+      },
+      "eval": "fastdev512 / group A / converted labels / no official ignore regions",
+      "metrics": {
+        "AP": 14.78220143280039,
+        "AP50": 31.51943324427304,
+        "AP75": 12.64771597351543,
+        "APeS": 5.719391107418095,
+        "classes": [
+          13.075261602192114,
+          3.76376687783683,
+          3.106098792192953,
+          5.333386497670029,
+          27.240797827112456,
+          33.429436266037186,
+          28.452322774815837,
+          4.066221900713448,
+          14.57252035663264
         ]
       }
     }

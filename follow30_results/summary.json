@@ -1,6 +1,6 @@
 {
   "version": "5684292d07b784dc26c1c59ae4ae0609e3e937c048e6cbf377ce99b127cd2e84",
-  "phase": "P4_42-BUTRG1-e5",
+  "phase": "P4_42_BUTRG1_COMPLETE",
   "sources": [
     "8269706",
     "123a09e"
@@ -1329,6 +1329,34 @@
           2.1229070360645945
         ]
       }
+    },
+    "P4-42-BUTRG1 − BUTR": {
+      "stage": "P4",
+      "seed": 42,
+      "label": "BUTRG1 − BUTR",
+      "coefficients": {
+        "BUTRG1": 1,
+        "BUTR": -1
+      },
+      "images": 512,
+      "draws": 1000,
+      "rng": 20261223,
+      "AP": {
+        "delta": 0.00579207654043401,
+        "valid": 1000,
+        "interval95": [
+          -0.7556279207111182,
+          0.8529166875122269
+        ]
+      },
+      "APeS": {
+        "delta": -0.491671297474209,
+        "valid": 966,
+        "interval95": [
+          -1.7156012428972147,
+          3.0542535704642333
+        ]
+      }
     }
   },
   "references": {
@@ -1735,6 +1763,11 @@
       "all_recall50_at_025": 57.976233345336695,
       "fp_per_image_iou50_at_025": 7.654296875,
       "tiny_recall50_at_025": 34.11764705882353
+    },
+    "42-BUTRG1": {
+      "all_recall50_at_025": 53.90709398631617,
+      "fp_per_image_iou50_at_025": 5.8359375,
+      "tiny_recall50_at_025": 29.019607843137255
     }
   },
   "issues": [],

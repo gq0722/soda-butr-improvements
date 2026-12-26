@@ -1,3 +1,9 @@
+## 30% 训练集后续实验 P0 至 P5
+
+[启动命令、实验顺序及恢复说明](follow30/README.md)
+
+本分支从 8269706 接续，补入 123a09e 的三个第 5 轮参考指标。使用原服务器的 SODA_HOME 运行 bash follow30/start.sh --push，结果单独推送到 results/aligned30-followup。下文保留旧队列说明。
+
 ## 种子 42 连续训练
 
 [新服务器启动说明](aligned30/BATCH.md) · [逐轮进度及同轮差值](aligned30_results/seed42/BATCH.md)。按原协议续跑 12 组，保留每轮权重和指标，统一比较第 3 和第 5 轮。

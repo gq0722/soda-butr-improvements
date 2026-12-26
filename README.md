@@ -1,8 +1,14 @@
-## BUTR 全量对照实验
+## 当前分支 · BUTR 尺度感知与语义引导结构实验
+
+[分阶段方案与资源估算](pilot/README.md) · [服务器拉取、测速和断点续跑](pilot/SERVER.md)
+
+本分支使用 `bash pilot/start.sh check` 做合成样本检查，`bash pilot/start.sh probe` 单独测速。明确选择 `run` 后才正式训练。首轮在固定 30% 训练池上比较 BUTR、Guide、Scale、Fixed、Adapt，默认每组 3 轮。
+
+## 以前的 BUTR 全量对照实验
 
 [独占单卡启动与 35 小时预算说明](full35/README.md)
 
-使用本分支时从 full35/start.sh 启动。BUTR 和融合结构使用全部 12,383 张训练图、独立的 5,017 张验证图。两组按同一预算交替训练。结果分支为 results/butr-full35-seed42，原 30% 实验独立保留。
+历史全量实验的入口为 full35/start.sh。BUTR 和融合结构使用全部 12,383 张训练图、独立的 5,017 张验证图。两组按同一预算交替训练。结果分支为 results/butr-full35-seed42，原 30% 实验独立保留。
 
 ## 种子 42 连续训练
 

@@ -1,6 +1,6 @@
 {
   "version": "5684292d07b784dc26c1c59ae4ae0609e3e937c048e6cbf377ce99b127cd2e84",
-  "phase": "P4_42_BUTRG1_COMPLETE",
+  "phase": "P5_SELECTED",
   "sources": [
     "8269706",
     "123a09e"
@@ -1771,5 +1771,30 @@
     }
   },
   "issues": [],
-  "p0_verified": true
+  "p0_verified": true,
+  "selection": {
+    "candidate": "BUTRG1",
+    "parent": "BUTR",
+    "deltas": {
+      "G1Q300": {
+        "AP": -2.202702448952758,
+        "APeS": -0.5524954363110366
+      },
+      "G1Edge": {
+        "AP": -1.327435654139034,
+        "APeS": 0.6162542286122923
+      },
+      "G1Rank": {
+        "AP": -1.0366834635522686,
+        "APeS": -0.38471335655849614
+      },
+      "BUTRG1": {
+        "AP": 0.005792076540441116,
+        "APeS": -0.4916712974742099
+      }
+    },
+    "nonregressing": false,
+    "rule": "both nonnegative and at least one positive first, then delta AP, delta APeS, P1-P4 order",
+    "inputs": "ec7cda5ab0c3f783d57769b2ba9e233ee3dfba8cd037c147f1fcf6eaa98b4cfd"
+  }
 }

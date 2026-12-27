@@ -1,6 +1,6 @@
 {
   "version": "5684292d07b784dc26c1c59ae4ae0609e3e937c048e6cbf377ce99b127cd2e84",
-  "phase": "P5_41-BUTRG1-e3",
+  "phase": "P5_41-BUTRG1-e4",
   "sources": [
     "8269706",
     "123a09e"
@@ -1067,6 +1067,44 @@
           29.45685568327001,
           3.993618985056055,
           13.754750866506091
+        ]
+      }
+    },
+    "41-BUTRG1-e4": {
+      "config": {
+        "mode": "BUTRG1",
+        "seed": 41,
+        "stage": "screen",
+        "train": 3344,
+        "tiles": 72760,
+        "effective": 16,
+        "validation": 512,
+        "eval_tiles": 11136,
+        "manifest": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "torch": "2.8.0+cu128",
+        "code": "5684292d07b784dc26c1c59ae4ae0609e3e937c048e6cbf377ce99b127cd2e84",
+        "pretraining": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "protocol": "screen30-1 / fastdev512 / A / 800:650 / integer / score.02 / nms.5 / max100 / ES<=144",
+        "ultralytics": null,
+        "parameter_count": 11705050,
+        "total": 18192
+      },
+      "eval": "fastdev512 / group A / converted labels / no official ignore regions",
+      "metrics": {
+        "AP": 16.58688417100813,
+        "AP50": 34.34587120163861,
+        "AP75": 13.961860510915757,
+        "APeS": 6.238956568074575,
+        "classes": [
+          14.071249683721849,
+          7.623605515697683,
+          3.8816650695592205,
+          5.940028212728178,
+          30.032124704020525,
+          33.78594092938471,
+          29.69071858487771,
+          5.442915517119026,
+          18.813709321964257
         ]
       }
     }

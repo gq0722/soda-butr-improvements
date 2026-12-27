@@ -27,16 +27,17 @@ def box_xyxy_to_cxcywh(x: Tensor) -> Tensor:
 
 # modified from torchvision to also return the union
 def box_iou(boxes1: Tensor, boxes2: Tensor):
-    area1 = box_area(boxes1)
-    area2 = box_area(boxes2)
+    """Pairwise IoU for [..., N, 4] and [..., M, 4], preserving batch axes."""
+    # Older torchvision versions only accept [N, 4] in box_area.
+    area1 = box_area(boxes1.reshape(-1, 4)).view(boxes1.shape[:-1])
+    area2 = box_area(boxes2.reshape(-1, 4)).view(boxes2.shape[:-1])
 
-    lt = torch.max(boxes1[:, None, :2], boxes2[:, :2])  # [N,M,2]
-    rb = torch.min(boxes1[:, None, 2:], boxes2[:, 2:])  # [N,M,2]
+    lt = torch.max(boxes1[..., :, None, :2], boxes2[..., None, :, :2])
+    rb = torch.min(boxes1[..., :, None, 2:], boxes2[..., None, :, 2:])
 
-    wh = (rb - lt).clamp(min=0)  # [N,M,2]
-    inter = wh[:, :, 0] * wh[:, :, 1]  # [N,M]
-
-    union = area1[:, None] + area2 - inter
+    wh = (rb - lt).clamp(min=0)
+    inter = wh[..., 0] * wh[..., 1]
+    union = area1.unsqueeze(-1) + area2.unsqueeze(-2) - inter
 
     iou = inter / union
     return iou, union
@@ -48,21 +49,20 @@ def generalized_box_iou(boxes1, boxes2):
 
     The boxes should be in [x0, y0, x1, y1] format
 
-    Returns a [N, M] pairwise matrix, where N = len(boxes1)
-    and M = len(boxes2)
+    Returns [..., N, M] pairwise costs for [..., N, 4] and [..., M, 4].
     """
     # degenerate boxes gives inf / nan results
     # so do an early check
 
-    assert (boxes1[:, 2:] >= boxes1[:, :2]).all()
-    assert (boxes2[:, 2:] >= boxes2[:, :2]).all()
+    assert (boxes1[..., 2:] >= boxes1[..., :2]).all()
+    assert (boxes2[..., 2:] >= boxes2[..., :2]).all()
     iou, union = box_iou(boxes1, boxes2)
 
-    lt = torch.min(boxes1[:, None, :2], boxes2[:, :2])
-    rb = torch.max(boxes1[:, None, 2:], boxes2[:, 2:])
+    lt = torch.min(boxes1[..., :, None, :2], boxes2[..., None, :, :2])
+    rb = torch.max(boxes1[..., :, None, 2:], boxes2[..., None, :, 2:])
 
     wh = (rb - lt).clamp(min=0)  # [N,M,2]
-    area = wh[:, :, 0] * wh[:, :, 1]
+    area = wh[..., 0] * wh[..., 1]
 
     return iou - (area - union) / area
 

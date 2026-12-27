@@ -1,4 +1,8 @@
-## 当前分支 · BUTR 尺度感知与语义引导结构实验
+## BUTR 与 G1 的训练匹配优化
+
+[优化内容、回放数据与回归检查](matcher_checks/README.md)。本分支为 `feat/packed-matcher`，新实验请使用独立的结果目录。原实验继续使用原代码和断点。
+
+## BUTR 尺度感知与语义引导结构实验
 
 [分阶段方案与资源估算](pilot/README.md) · [服务器拉取、测速和断点续跑](pilot/SERVER.md)
 

@@ -10,14 +10,14 @@ Linux、Python 3.10 及以上、Bash、一张独占且支持 BF16 的 NVIDIA GPU
 
 ~~~bash
 set -e
-git fetch origin refs/heads/feat/scale-pilot
+git fetch origin refs/heads/feat/packed-matcher
 export SODA_HOME="$(realpath -m "${SODA_HOME:-$PWD/.soda-screen30}")"
 export SODA_IMAGES="$(realpath -m "${SODA_IMAGES:-$SODA_HOME/Images.zip}")"
 export SODA_WEIGHTS="$(realpath -m "${SODA_WEIGHTS:-$SODA_HOME/butr_s_visdrone.pth}")"
-export PILOT_OUT="$(realpath -m "${PILOT_OUT:-$SODA_HOME/pilot30}")"
+export PILOT_OUT="$(realpath -m "${PILOT_OUT:-$SODA_HOME/pilot30-packed}")"
 export CUDA_VISIBLE_DEVICES=0
-git worktree add --detach ../soda-scale-pilot FETCH_HEAD
-cd ../soda-scale-pilot
+git worktree add --detach ../soda-packed-matcher FETCH_HEAD
+cd ../soda-packed-matcher
 git rev-parse HEAD
 nvidia-smi
 df -h /dev/shm "$SODA_HOME"

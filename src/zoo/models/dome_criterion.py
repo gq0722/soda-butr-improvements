@@ -411,21 +411,22 @@ class DomeCriterion(nn.Module):
         outputs_without_aux = {k: v for k, v in outputs.items() if "aux" not in k}
         batch_queries_num = outputs.get("batch_queries_num")
 
-        # Retrieve the matching between the outputs of the last layer and the targets
-        indices = self.matcher(outputs_without_aux, targets)["indices"]
+        layers = [outputs_without_aux]
+        if "aux_outputs" in outputs:
+            layers.extend(outputs["aux_outputs"])
+            layers.append(outputs["pre_outputs"])
+            layers.extend(outputs["enc_aux_outputs"])
+        match_layers = getattr(self.matcher, "match_layers", None)
+        if callable(match_layers):
+            indices, *indices_aux_list = match_layers(layers, targets)
+        else:
+            indices, *indices_aux_list = [self.matcher(layer, targets)["indices"] for layer in layers]
         self._clear_cache()
 
-        # Get the matching union set across all decoder layers.
         if "aux_outputs" in outputs:
-            indices_aux_list, cached_indices, cached_indices_enc = [], [], []
-            for i, aux_outputs in enumerate(outputs["aux_outputs"] + [outputs["pre_outputs"]]):
-                indices_aux = self.matcher(aux_outputs, targets)["indices"]
-                cached_indices.append(indices_aux)
-                indices_aux_list.append(indices_aux)
-            for i, aux_outputs in enumerate(outputs["enc_aux_outputs"]):
-                indices_enc = self.matcher(aux_outputs, targets)["indices"]
-                cached_indices_enc.append(indices_enc)
-                indices_aux_list.append(indices_enc)
+            split = len(outputs["aux_outputs"]) + 1  # includes the initial box head
+            cached_indices = indices_aux_list[:split]
+            cached_indices_enc = indices_aux_list[split:]
             indices_go = self._get_go_indices(indices, indices_aux_list)
 
             num_boxes_go = sum(len(x[0]) for x in indices_go)

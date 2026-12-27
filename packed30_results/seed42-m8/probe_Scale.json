@@ -1,0 +1,37 @@
+{
+  "measured_steps": 30,
+  "warmup": 3,
+  "positive_rows": 439,
+  "max_batch_mean_queries": 500.0,
+  "seconds_per_update": 0.4769498183663624,
+  "seconds_per_tile": 0.00875035292707859,
+  "raw_epoch_minutes": 37.776861735436064,
+  "planning_minutes": [
+    46.44339099575147,
+    58.99876334283869
+  ],
+  "allocated_GiB": 12.088429927825928,
+  "reserved_GiB": 12.14453125,
+  "gpu_GiB": 23.6417236328125,
+  "headroom_ok": true,
+  "key": {
+    "code": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+    "seed": 42,
+    "micro": 8,
+    "effective": 16,
+    "train": 3344,
+    "tiles": 72760,
+    "validation": 512,
+    "val_tiles": 11136,
+    "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+    "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+    "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+    "torch": "2.8.0+cu128",
+    "tv": "0.23.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "protocol": "pilot30-v1; fixed-order pairs; 800/650; fastdev512 converted; no EMA",
+    "arm": "Scale",
+    "workers": 4,
+    "steps": 30
+  }
+}

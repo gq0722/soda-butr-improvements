@@ -1,0 +1,1 @@
+{"branch":"feat/packed-matcher","commit":"1eb7253","gpu":"NVIDIA GeForce RTX 4090","micro":8,"accumulation":2,"effective_batch":16,"workers":4,"seed":42,"through":3,"torch":"2.8.0+cu128","torchvision":"0.23.0+cu128","protocol":"pilot30-v1; fixed-order pairs; 800/650; fastdev512 converted; no EMA"}

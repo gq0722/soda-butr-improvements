@@ -1,0 +1,53 @@
+{
+  "draws": 1000,
+  "images": 512,
+  "diagnostics": {
+    "Adapt-A": {
+      "all_recall50_at_025": 65.5023406553835,
+      "fp_per_image_iou50_at_025": 20.10546875,
+      "tiny_recall50_at_025": 45.09803921568628
+    },
+    "BUTR-A": {
+      "all_recall50_at_025": 67.51890529348218,
+      "fp_per_image_iou50_at_025": 25.310546875,
+      "tiny_recall50_at_025": 45.68627450980392
+    }
+  },
+  "AP": {
+    "delta": 0.11472329340691445,
+    "classes": 9,
+    "valid": 1000,
+    "interval95": [
+      -0.8894084015995778,
+      1.124463133202465
+    ]
+  },
+  "APeS": {
+    "delta": -0.2886825981613317,
+    "classes": 8,
+    "valid": 966,
+    "interval95": [
+      -2.460620809632218,
+      1.6819538983228592
+    ]
+  },
+  "contrast": "Adapt-A minus BUTR-A",
+  "epoch": 3,
+  "config": {
+    "code": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+    "seed": 42,
+    "micro": 8,
+    "effective": 16,
+    "train": 3344,
+    "tiles": 72760,
+    "validation": 512,
+    "val_tiles": 11136,
+    "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+    "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+    "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+    "torch": "2.8.0+cu128",
+    "tv": "0.23.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "protocol": "pilot30-v1; fixed-order pairs; 800/650; fastdev512 converted; no EMA"
+  }
+}

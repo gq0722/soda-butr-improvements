@@ -1,12 +1,12 @@
 {
   "arm": "Guide",
   "epoch": 3,
-  "step": 13300,
-  "train_seconds": 1873.5641814899864,
-  "matched_rows": 26111,
-  "s_per_step": 0.4456622696217855,
-  "detect": 5.667521953582764,
-  "grad_norm": 10.428594589233398,
-  "links": 9,
+  "step": 13644,
+  "train_seconds": 2036.8850321490318,
+  "matched_rows": 28225,
+  "s_per_step": 0.4478639032869463,
+  "detect": 5.639533996582031,
+  "grad_norm": 17.732389450073242,
+  "links": 10,
   "mean_queries": 250.0
 }

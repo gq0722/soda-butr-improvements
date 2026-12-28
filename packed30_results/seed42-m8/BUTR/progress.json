@@ -1,12 +1,12 @@
 {
   "arm": "BUTR",
   "epoch": 2,
-  "step": 8100,
-  "train_seconds": 1464.2468039609957,
-  "matched_rows": 21465,
-  "s_per_step": 0.41223164525928935,
-  "detect": 6.148632526397705,
-  "grad_norm": 26.290607452392578,
+  "step": 8800,
+  "train_seconds": 1752.2980256919982,
+  "matched_rows": 26191,
+  "s_per_step": 0.4121114829943552,
+  "detect": 6.375370025634766,
+  "grad_norm": 22.96730613708496,
   "links": 4,
-  "mean_queries": 250.0
+  "mean_queries": 301.0
 }

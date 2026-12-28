@@ -1,15 +1,15 @@
 {
   "arm": "Scale",
   "epoch": 2,
-  "step": 8200,
-  "train_seconds": 1688.0616213090252,
-  "matched_rows": 22193,
-  "s_per_step": 0.46222935961364325,
-  "detect": 0.5492150783538818,
-  "center": 0.001501122722402215,
-  "local": 0.0,
-  "region": 0.0,
-  "grad_norm": 23.15477180480957,
-  "links": 0,
-  "mean_queries": 250.0
+  "step": 8800,
+  "train_seconds": 1965.441741349001,
+  "matched_rows": 26191,
+  "s_per_step": 0.4622393559146286,
+  "detect": 6.407956600189209,
+  "center": 0.028569810092449188,
+  "local": 0.012844567187130451,
+  "region": 0.03527914732694626,
+  "grad_norm": 22.718088150024414,
+  "links": 4,
+  "mean_queries": 262.0
 }

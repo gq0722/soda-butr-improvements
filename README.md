@@ -1,12 +1,16 @@
-## BUTR 与 G1 的训练匹配优化
+## 当前任务 · Adapt 第 5 轮免训练诊断
 
-[优化内容、回放数据与回归检查](matcher_checks/README.md)。本分支为 `feat/packed-matcher`，新实验请使用独立的结果目录。原实验继续使用原代码和断点。
+在 `feat/packed-e5-diagnostics` 分支使用 [诊断操作说明](diagnose/README.md)。运行 `bash diagnose/start.sh check` 检查环境和合成样本。用 `bash diagnose/start.sh run --source /原实验绝对路径/seed42-m8` 启动六组推理。仅评估冻结权重，保留原训练工作树与 e5 断点。不要使用下方历史训练入口启动本任务。
+
+## 前序工作 · BUTR 与 G1 的训练匹配优化
+
+[优化内容、回放数据与回归检查](matcher_checks/README.md)。原训练分支为 `feat/packed-matcher`，新实验请使用独立的结果目录。原实验继续使用原代码和断点。
 
 ## BUTR 尺度感知与语义引导结构实验
 
 [分阶段方案与资源估算](pilot/README.md) · [服务器拉取、测速和断点续跑](pilot/SERVER.md)
 
-本分支使用 `bash pilot/start.sh check` 做合成样本检查，`bash pilot/start.sh probe` 单独测速。明确选择 `run` 后才正式训练。首轮在固定 30% 训练池上比较 BUTR、Guide、Scale、Fixed、Adapt，默认每组 3 轮。
+原训练实验使用 `bash pilot/start.sh check` 做合成样本检查，`bash pilot/start.sh probe` 单独测速。明确选择 `run` 后才正式训练。首轮在固定 30% 训练池上比较 BUTR、Guide、Scale、Fixed、Adapt，默认每组 3 轮。
 
 ## 以前的 BUTR 全量对照实验
 

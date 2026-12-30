@@ -1,4 +1,8 @@
-## 当前任务 · Adapt 第 5 轮免训练诊断
+## 当前任务 · 四组尺度选择正式训练
+
+见 [四组训练与回传](choice/README.md)。在 `feat/scale-choice30` 独立工作树运行 `bash choice/start.sh all --diag "$DIAG" --pilot "$OLD" --out "$OUT" --push`。先读 e5 诊断缓存完成配对，再检查、测速、按轮次跑四组至 e5、统计与回传。旧训练和诊断代码保持原样。
+
+## 前序任务 · Adapt 第 5 轮免训练诊断
 
 在 `feat/packed-e5-diagnostics` 分支使用 [诊断操作说明](diagnose/README.md)。运行 `bash diagnose/start.sh check` 检查环境和合成样本。用 `bash diagnose/start.sh run --source /原实验绝对路径/seed42-m8` 启动六组推理。仅评估冻结权重，保留原训练工作树与 e5 断点。不要使用下方历史训练入口启动本任务。
 

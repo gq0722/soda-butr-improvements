@@ -2,6 +2,27 @@
 
 从 [原诊断结果 906e11b](https://github.com/gq0722/soda-butr-improvements/commit/906e11b9184fee4d8d87c37c5f4cea951a4dcfbb) 补算同一 Adapt e5 的 size − fixed12 区间。核验通过后，四个模型从相同预训练来源开始训练。原 e5 权重不作为本轮训练起点。
 
+## 可选的显存预取加速
+
+`feat/scale-choice30-prefetch` 从 502fcce 派生，保留原 all、probe、report 接口，新增 fast。训练仍将 16 张切片分成 8+8 两次前向和反向。fast 用单独的 CUDA 流提前传输下一批图像、边界标记和训练标注，匹配需要的两个 ID 字段留在 CPU。当前批和预取批合计 32 张输入，单批 16 张 800×800 RGB 的 uint8 图像约 29.3 MiB。实际占用还取决于暂存、缓存分配器和模型激活。这不会同时保留 32 张切片的反向传播激活。验证和原四组测速沿用原版加载器。
+
+仅在原 4090 下次空闲且没有同一任务进程时运行，使用相同 DIAG、OLD、OUT 和环境。若已进入最后几轮，优先查看剩余步数。低于 12,000 次更新时建议让原作业直接完成。已经在训练时，先在另一个目录准备代码，不做并发测速。确认看护进程不会重复拉起原任务后，按下文 STOP 约定暂停，检查退出码 75、最近一次 last.pt、progress.json 与显存释放情况。只移除自己为本次切换创建的 STOP。原实验已完成时无需启动 fast。
+
+~~~bash
+git fetch origin refs/heads/feat/scale-choice30-prefetch
+git worktree add --detach ../soda-choice-prefetch FETCH_HEAD
+cd ../soda-choice-prefetch
+git rev-parse HEAD
+# 确认原作业已安全退出，恢复原绝对路径和环境变量后再启动
+nohup bash choice/start.sh fast --diag "$DIAG" --pilot "$OLD" --out "$OUT" --push >>"$OUT/chain.log" 2>&1 </dev/null &
+echo "PID $!"
+~~~
+
+- fast 只在持有原 OUT 的排他锁、复核原配对统计及回归通过后测速。先核对两批输入和匹配一致性，再在相同切片序列上测 Size 原版→预取、SemGate 预取→原版。每次从相同预训练起点开始，5 步预热、40 步计时。测速不读写正式权重。正式续跑再经原入口核验配置和断点。训练代码指纹保持原值，预取模块单独记录文件指纹以及切换时各组步数。
+- 仅当两组都变快、合计每步耗时至少减少 3%、预计节约时间超过预取校验和测速成本加 60 秒、两次预取峰值预留低于总显存 70%、已分配低于 68%、测完至少剩余 3 GiB 时使用预取。剩余步数少、测速不达标或校准时 CUDA 显存不足会使用原版。发现校验异常或正式训练出错时停止排查，不降批量。短时测速不能保证整个训练窗口的速度。
+- 日志查 IO_TRIAL 和 IO_DECISION，详见 OUT/seed42-m8/prefetch.json。相同 fast 命令重启复用决定。最终 summary.json 的 input_transfer 记录校准信息。若正式启用预取后需要退回原加载器，先安全停机，在原 OUT 执行原 all 命令，向实验负责人另报切换步数，保留 prefetch.json。正式任务仍以 REMOTE_VERIFIED 和 CHOICE30_E5_DONE 为完成标志。
+- 开发测试使用 `python -B -m unittest -v choice.test_prefetch`，包括临界条件、恢复、合成数据的 GPU 输入和首步损失对照。BF16 GPU 上多步反向可能有数值波动，保留原切片顺序和训练配置不保证每步参数逐位相同。
+
 ## 在原 Linux 4090 服务器启动一次
 
 在原环境设置绝对路径。DIAG 是包含 size、legacy、fixed12 三个目录的 diagnostics-e5，通常位于上次诊断工作树的 .soda-screen30 下。OLD 是上次 pilot 的 seed42-m8，包含 Adapt/e5、Fixed/e5 等。OUT 是新的专用输出目录，不能放进 DIAG 或 OLD。SODA_IMAGES 指向 Images.zip，SODA_WEIGHTS 指向 butr_s_visdrone.pth。沿用 torch 2.8.0+cu128、torchvision 0.23.0+cu128、Python 3.10 以上及原有依赖。确认 GPU 没有其他计算任务，保留桌面进程。确认 origin 为 gq0722/soda-butr-improvements 且有写权限。

@@ -1,3 +1,7 @@
+## 可选加速 · 相同微批量下预取下一批切片
+
+在独立的 `feat/scale-choice30-prefetch` 工作树使用 [fast 操作说明](choice/README.md)。沿用 502fcce 的 OUT，待旧进程安全退出后才测速，依据实测选择加载方式。原 `all` 命令仍然可用。
+
 ## 当前任务 · 四组尺度选择正式训练
 
 见 [四组训练与回传](choice/README.md)。在 `feat/scale-choice30` 独立工作树运行 `bash choice/start.sh all --diag "$DIAG" --pilot "$OLD" --out "$OUT" --push`。先读 e5 诊断缓存完成配对，再检查、测速、按轮次跑四组至 e5、统计与回传。旧训练和诊断代码保持原样。

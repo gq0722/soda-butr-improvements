@@ -1,0 +1,3002 @@
+{
+  "config": {
+    "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+    "seed": 42,
+    "micro": 8,
+    "effective": 16,
+    "train": 3344,
+    "tiles": 72760,
+    "validation": 512,
+    "val_tiles": 11136,
+    "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+    "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+    "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+    "torch": "2.8.0+cu128",
+    "tv": "0.23.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+    "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+    "workers": 4
+  },
+  "prior": {
+    "left": "size",
+    "right": "fixed12",
+    "AP": {
+      "delta": 0.014588955566548378,
+      "ci95": [
+        -0.10512032826293768,
+        0.12095296857189813
+      ],
+      "valid": 1000
+    },
+    "APeS": {
+      "delta": 0.09919600430135844,
+      "ci95": [
+        -0.020599902374439205,
+        0.25194454735984917
+      ],
+      "valid": 966
+    },
+    "rule": "A",
+    "exploratory": true,
+    "source": "906e11b9184fee4d8d87c37c5f4cea951a4dcfbb",
+    "draws": 1000,
+    "old_contrasts_verified": 2
+  },
+  "probes": {
+    "Size": {
+      "measured_steps": 50,
+      "warmup": 3,
+      "positive_rows": 664,
+      "max_batch_mean_queries": 500.0,
+      "seconds_per_update": 0.4740485633199569,
+      "seconds_per_tile": 0.008720101716244244,
+      "raw_epoch_minutes": 37.55133197818767,
+      "planning_minutes": [
+        46.184031774915816,
+        58.69429817055336
+      ],
+      "allocated_GiB": 12.11130666732788,
+      "reserved_GiB": 12.166015625,
+      "gpu_GiB": 23.6417236328125,
+      "headroom_ok": true,
+      "key": {
+        "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+        "seed": 42,
+        "micro": 8,
+        "effective": 16,
+        "train": 3344,
+        "tiles": 72760,
+        "validation": 512,
+        "val_tiles": 11136,
+        "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+        "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "torch": "2.8.0+cu128",
+        "tv": "0.23.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+        "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+        "workers": 4,
+        "arm": "Size",
+        "steps": 50
+      }
+    },
+    "Half": {
+      "measured_steps": 50,
+      "warmup": 3,
+      "positive_rows": 664,
+      "max_batch_mean_queries": 500.0,
+      "seconds_per_update": 0.4743694164592307,
+      "seconds_per_tile": 0.008730935996209156,
+      "raw_epoch_minutes": 37.577663488506104,
+      "planning_minutes": [
+        46.21431301178202,
+        58.72984570948324
+      ],
+      "allocated_GiB": 12.11130666732788,
+      "reserved_GiB": 12.166015625,
+      "gpu_GiB": 23.6417236328125,
+      "headroom_ok": true,
+      "key": {
+        "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+        "seed": 42,
+        "micro": 8,
+        "effective": 16,
+        "train": 3344,
+        "tiles": 72760,
+        "validation": 512,
+        "val_tiles": 11136,
+        "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+        "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "torch": "2.8.0+cu128",
+        "tv": "0.23.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+        "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+        "workers": 4,
+        "arm": "Half",
+        "steps": 50
+      }
+    },
+    "LocalGate": {
+      "measured_steps": 50,
+      "warmup": 3,
+      "positive_rows": 664,
+      "max_batch_mean_queries": 500.0,
+      "seconds_per_update": 0.4762604148406535,
+      "seconds_per_tile": 0.00884241668129107,
+      "raw_epoch_minutes": 37.74169198096916,
+      "planning_minutes": [
+        46.40294577811453,
+        58.95128417430837
+      ],
+      "allocated_GiB": 12.150696754455566,
+      "reserved_GiB": 12.2265625,
+      "gpu_GiB": 23.6417236328125,
+      "headroom_ok": true,
+      "key": {
+        "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+        "seed": 42,
+        "micro": 8,
+        "effective": 16,
+        "train": 3344,
+        "tiles": 72760,
+        "validation": 512,
+        "val_tiles": 11136,
+        "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+        "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "torch": "2.8.0+cu128",
+        "tv": "0.23.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+        "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+        "workers": 4,
+        "arm": "LocalGate",
+        "steps": 50
+      }
+    },
+    "SemGate": {
+      "measured_steps": 50,
+      "warmup": 3,
+      "positive_rows": 664,
+      "max_batch_mean_queries": 500.0,
+      "seconds_per_update": 0.4774753513396718,
+      "seconds_per_tile": 0.008778723357536364,
+      "raw_epoch_minutes": 37.821962686705874,
+      "planning_minutes": [
+        46.49525708971175,
+        59.059649627052934
+      ],
+      "allocated_GiB": 12.14831256866455,
+      "reserved_GiB": 12.2265625,
+      "gpu_GiB": 23.6417236328125,
+      "headroom_ok": true,
+      "key": {
+        "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+        "seed": 42,
+        "micro": 8,
+        "effective": 16,
+        "train": 3344,
+        "tiles": 72760,
+        "validation": 512,
+        "val_tiles": 11136,
+        "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+        "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "torch": "2.8.0+cu128",
+        "tv": "0.23.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+        "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+        "workers": 4,
+        "arm": "SemGate",
+        "steps": 50
+      }
+    }
+  },
+  "epochs": {
+    "1": {
+      "Size": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 142120,
+        "metrics": {
+          "A": {
+            "AP": 13.084825759339127,
+            "AP50": 27.130571944470166,
+            "AP75": 10.960703260861507,
+            "APeS": 5.874615757065935,
+            "classes": [
+              10.657002559775943,
+              2.187031301324774,
+              3.3817564134460394,
+              6.508206676336052,
+              29.735558961006138,
+              30.53536942222423,
+              25.153637345492463,
+              0.8567746244148543,
+              8.748094530031675
+            ]
+          },
+          "S": {
+            "AP": 13.090488316968035,
+            "AP50": 26.977334674357508,
+            "AP75": 11.048082542536811,
+            "APeS": 6.182819747264195,
+            "classes": [
+              10.68074699125361,
+              2.217929926187239,
+              3.2145855506132333,
+              6.4530255424891925,
+              29.86101412593628,
+              30.55722047258243,
+              25.324852998362303,
+              0.8483471429275354,
+              8.656672102360504
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.329019695520401,
+          "fused_mae_log2": 0.328873872756958,
+          "uncertainty": 0.00867758970707655
+        },
+        "selection": {
+          "alpha_mean": 1.0,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 1.0,
+          "p2_residual_norm_ratio": 0.00015968181098691906
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Size"
+        },
+        "epoch": 1,
+        "step": 4548,
+        "eval_seconds": 105.59806281799683,
+        "train_seconds": 2118.2497354689986,
+        "peak_reserved_GiB": 12.23828125,
+        "params": 11734885,
+        "gradient_samples": {
+          "1": {
+            "alpha": 1.0,
+            "p2_ratio": 0.0
+          },
+          "10": {
+            "alpha": 1.0,
+            "p2_ratio": 8.953127079462905e-07
+          },
+          "100": {
+            "alpha": 1.0,
+            "p2_ratio": 4.8206797717540094e-05
+          },
+          "500": {
+            "alpha": 1.0,
+            "p2_ratio": 0.0002601716435251224
+          },
+          "4548": {
+            "alpha": 1.0,
+            "p2_ratio": 3.405058083949869e-05
+          }
+        },
+        "snapshot_sha256": "ab881e77f819045cd8cc1910967c2443313dab808f6a52936cefb99a7e677192",
+        "prediction_sha256": {
+          "A": "e1ba258967c801c4fab3a3e07972392fbd522a213795fb8ed6d902a4343e3a8e",
+          "S": "75aa740baefc4e6c54c4e5c4d423509cb6b5beb2da44b717c874a6226cf08228"
+        }
+      },
+      "Half": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 161645,
+        "metrics": {
+          "A": {
+            "AP": 13.646144434245036,
+            "AP50": 27.97377497696598,
+            "AP75": 11.877688814229474,
+            "APeS": 5.206198362972017,
+            "classes": [
+              11.828174583975228,
+              2.7351796824183703,
+              4.077553586458278,
+              5.71703940593847,
+              29.915192152881808,
+              31.257176328032116,
+              25.294627451976808,
+              1.4602274614287747,
+              10.530129255095474
+            ]
+          },
+          "S": {
+            "AP": 13.660072731599037,
+            "AP50": 27.960750436346082,
+            "AP75": 11.993049275903697,
+            "APeS": 5.221080483456383,
+            "classes": [
+              11.996682762821527,
+              2.704920624666097,
+              3.778056837139064,
+              5.8879502080872035,
+              29.919555601037324,
+              31.284617527434754,
+              25.471987931537495,
+              1.4455108114350552,
+              10.451372280232837
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.31915000081062317,
+          "fused_mae_log2": 0.31924954056739807,
+          "uncertainty": 0.007236512843519449
+        },
+        "selection": {
+          "alpha_mean": 0.5,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.0001325007681195191
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Half"
+        },
+        "epoch": 1,
+        "step": 4548,
+        "eval_seconds": 106.28682035201928,
+        "train_seconds": 2123.585131489963,
+        "peak_reserved_GiB": 12.23828125,
+        "params": 11734885,
+        "gradient_samples": {
+          "1": {
+            "alpha": 0.5,
+            "p2_ratio": 0.0
+          },
+          "10": {
+            "alpha": 0.5,
+            "p2_ratio": 7.791339931778866e-07
+          },
+          "100": {
+            "alpha": 0.5,
+            "p2_ratio": 3.492133850364843e-05
+          },
+          "500": {
+            "alpha": 0.5,
+            "p2_ratio": 0.00031476434437367626
+          },
+          "4548": {
+            "alpha": 0.5,
+            "p2_ratio": 2.289640848827063e-05
+          }
+        },
+        "snapshot_sha256": "4183ffd7490767045f13a41f5798f5f4ed7c04f6057634421b147df98f7eb6aa",
+        "prediction_sha256": {
+          "A": "0707d46b21c26daffc91ebbfccb1061078c187a3138818fd7f71d429c3c18186",
+          "S": "c96e6a726cb432f3bde82ad41b29863f44ef0fe48c7ec6048413d5d77b7e5950"
+        }
+      },
+      "LocalGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 137032,
+        "metrics": {
+          "A": {
+            "AP": 13.332461058494422,
+            "AP50": 28.64454447212666,
+            "AP75": 11.539274749795018,
+            "APeS": 5.981238260622206,
+            "classes": [
+              10.30022860525609,
+              2.9804375325164973,
+              3.56096722382983,
+              7.760924870783955,
+              29.5799272561695,
+              29.66472332553253,
+              22.933684492824604,
+              2.0720823233244534,
+              11.139173896212306
+            ]
+          },
+          "S": {
+            "AP": 13.355549134291774,
+            "AP50": 28.458449255471567,
+            "AP75": 11.630584178277621,
+            "APeS": 6.45257054470592,
+            "classes": [
+              10.337385832581496,
+              2.9405119019501127,
+              3.594172788475018,
+              8.061477539519123,
+              29.558347416005265,
+              29.67682824734871,
+              22.76883396143019,
+              2.1736145179567816,
+              11.088770003359304
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.3236253559589386,
+          "fused_mae_log2": 0.32401731610298157,
+          "uncertainty": 0.009980060160160065
+        },
+        "selection": {
+          "alpha_mean": 0.48271182455304024,
+          "alpha_std": 0.0023635187403550674,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.0002677348875128692
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "LocalGate"
+        },
+        "epoch": 1,
+        "step": 4548,
+        "eval_seconds": 107.49580344400601,
+        "train_seconds": 2171.7010985690285,
+        "peak_reserved_GiB": 12.259765625,
+        "params": 11737166,
+        "gradient_samples": {
+          "1": {
+            "selector_grad_norm": 0.0,
+            "context_grad_norm": 0.0,
+            "alpha": 0.5,
+            "p2_ratio": 0.0
+          },
+          "10": {
+            "selector_grad_norm": 3.1321345517199006e-10,
+            "context_grad_norm": 4.1844661086091876e-16,
+            "alpha": 0.5000002383910119,
+            "p2_ratio": 7.419197397591184e-07
+          },
+          "100": {
+            "selector_grad_norm": 2.2556909584636742e-07,
+            "context_grad_norm": 9.47102951620593e-10,
+            "alpha": 0.5003585808515548,
+            "p2_ratio": 3.825625591807455e-05
+          },
+          "500": {
+            "selector_grad_norm": 8.508066002832493e-07,
+            "context_grad_norm": 3.359741285180462e-08,
+            "alpha": 0.5047248683929443,
+            "p2_ratio": 0.0002266915495498123
+          },
+          "4548": {
+            "selector_grad_norm": 7.687507604714483e-06,
+            "context_grad_norm": 6.677324222437164e-07,
+            "alpha": 0.48287157287597654,
+            "p2_ratio": 5.023806807379475e-05
+          }
+        },
+        "snapshot_sha256": "c2a2f41d7493b77e567fc41d613ecbe4571beea506d5de54b578155861f50c4c",
+        "prediction_sha256": {
+          "A": "7f226d6711dadfe173d3f5f4cfb18a1cb2b9791e66b7af8d5bb223725789269c",
+          "S": "aaaaebb76c0036e669f220e0fbcd32f40aa4d54b8beb2ce22f52ec881d8e178f"
+        }
+      },
+      "SemGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 121245,
+        "metrics": {
+          "A": {
+            "AP": 12.91412782359427,
+            "AP50": 27.996613076134246,
+            "AP75": 10.465276264837273,
+            "APeS": 5.666001008084705,
+            "classes": [
+              10.467655151209868,
+              3.1619978073203083,
+              4.268429424005849,
+              3.803738492459982,
+              29.250644144461173,
+              30.551792938202997,
+              24.08675178622929,
+              0.7745475975323465,
+              9.861593070926622
+            ]
+          },
+          "S": {
+            "AP": 12.934559482034475,
+            "AP50": 27.886190850017904,
+            "AP75": 10.754201515758988,
+            "APeS": 5.650290972676582,
+            "classes": [
+              10.474436717026864,
+              3.0008132693626575,
+              4.281015909224518,
+              3.8827549012770213,
+              29.21411090777477,
+              30.547055096775278,
+              24.170425578958163,
+              0.7628388767389649,
+              10.077584081172033
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.31654301285743713,
+          "fused_mae_log2": 0.31690356135368347,
+          "uncertainty": 0.007243321277201176
+        },
+        "selection": {
+          "alpha_mean": 0.4690474549589486,
+          "alpha_std": 0.0029972140263452426,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 6.035774298574913e-05
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "SemGate"
+        },
+        "epoch": 1,
+        "step": 4548,
+        "eval_seconds": 106.2485795620014,
+        "train_seconds": 2194.2328684710083,
+        "peak_reserved_GiB": 12.28125,
+        "params": 11737166,
+        "gradient_samples": {
+          "1": {
+            "selector_grad_norm": 0.0,
+            "context_grad_norm": 0.0,
+            "alpha": 0.5,
+            "p2_ratio": 0.0
+          },
+          "10": {
+            "selector_grad_norm": 4.872886538720422e-10,
+            "context_grad_norm": 6.913312450108964e-16,
+            "alpha": 0.5000002342395484,
+            "p2_ratio": 7.640587310011315e-07
+          },
+          "100": {
+            "selector_grad_norm": 9.065093564686322e-08,
+            "context_grad_norm": 5.691610516223022e-10,
+            "alpha": 0.5003616062164307,
+            "p2_ratio": 3.3848236545328496e-05
+          },
+          "500": {
+            "selector_grad_norm": 1.2889989875475294e-06,
+            "context_grad_norm": 1.3981360780235264e-07,
+            "alpha": 0.49861707305908204,
+            "p2_ratio": 0.00021996858108620296
+          },
+          "4548": {
+            "selector_grad_norm": 1.8474261196388397e-06,
+            "context_grad_norm": 2.4356958761018177e-07,
+            "alpha": 0.4688485626220703,
+            "p2_ratio": 1.752801693852071e-05
+          }
+        },
+        "snapshot_sha256": "4c92da2ba97c6aafa6f74a58917a7e400b6d9a58f130b9452528e9aa89549b1f",
+        "prediction_sha256": {
+          "A": "3ce20c7b17de58124025cf177e478313089ba6f95e264470d7fc41e0ddfe7e93",
+          "S": "2f066762f6b4b444eac91a2f929c2faf66803b45010f8b23583bc21581e21d40"
+        }
+      }
+    },
+    "2": {
+      "Size": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 163345,
+        "metrics": {
+          "A": {
+            "AP": 15.256283673801487,
+            "AP50": 32.37147302345401,
+            "AP75": 13.06483715108992,
+            "APeS": 6.06426922376075,
+            "classes": [
+              13.634279909493891,
+              4.984091863663099,
+              4.591726893553213,
+              7.301085685891627,
+              29.272330491745947,
+              32.948222438594435,
+              27.90884586525814,
+              1.7673096968854483,
+              14.89866021912757
+            ]
+          },
+          "S": {
+            "AP": 15.286022060620198,
+            "AP50": 32.68648663213595,
+            "AP75": 13.131072407401401,
+            "APeS": 5.987870415157613,
+            "classes": [
+              13.757861205299132,
+              5.114584409207361,
+              4.428821465380336,
+              7.26310998834591,
+              29.49838453296229,
+              32.9361363572737,
+              27.885803236778557,
+              1.8443628734073094,
+              14.845134476927155
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.29818814992904663,
+          "fused_mae_log2": 0.2982955873012543,
+          "uncertainty": 0.0010785049526020885
+        },
+        "selection": {
+          "alpha_mean": 1.0,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 1.0,
+          "p2_residual_norm_ratio": 0.00023675483702259635
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Size"
+        },
+        "epoch": 2,
+        "step": 9096,
+        "eval_seconds": 124.51025187200867,
+        "train_seconds": 2621.390034053009,
+        "peak_reserved_GiB": 12.16015625,
+        "params": 11734885,
+        "gradient_samples": {
+          "9096": {
+            "alpha": 1.0,
+            "p2_ratio": 0.0005717872302804179
+          }
+        },
+        "snapshot_sha256": "aa4168f010ac3cb9c01727381b04137fa6116265112439824809d724c7ab3e70",
+        "prediction_sha256": {
+          "A": "e4cbdf8be5f4a05752f7e8c1d2e28cc8aa5f7d33420d5744af98e5fb87f25746",
+          "S": "7b2c78f6fafd8925b274d095ff27c89bfea2fd8fb9e8ae4634f09204b34c6c2c"
+        }
+      },
+      "Half": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 159179,
+        "metrics": {
+          "A": {
+            "AP": 15.182227803861245,
+            "AP50": 32.05551223442926,
+            "AP75": 13.460402273338001,
+            "APeS": 6.018653266266226,
+            "classes": [
+              15.120297347445971,
+              5.612470501210481,
+              3.3339647516389808,
+              6.496788857343631,
+              28.138950966992894,
+              32.320415000574975,
+              27.896169876043537,
+              2.6333806805176265,
+              15.08761225298311
+            ]
+          },
+          "S": {
+            "AP": 15.287840435198083,
+            "AP50": 32.25847679021074,
+            "AP75": 13.739277440000247,
+            "APeS": 6.097212769117593,
+            "classes": [
+              15.220636250335035,
+              5.931082714872113,
+              3.2782281683249934,
+              6.6094043431417004,
+              28.286537893020313,
+              32.43517458887506,
+              27.980114572279764,
+              2.6169966000260128,
+              15.232388785907741
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.3032815754413605,
+          "fused_mae_log2": 0.30334916710853577,
+          "uncertainty": 0.0011244929628446698
+        },
+        "selection": {
+          "alpha_mean": 0.5,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.00032902263500951675
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Half"
+        },
+        "epoch": 2,
+        "step": 9096,
+        "eval_seconds": 108.38332102698041,
+        "train_seconds": 2664.5557346630376,
+        "peak_reserved_GiB": 12.21875,
+        "params": 11734885,
+        "gradient_samples": {
+          "9096": {
+            "alpha": 0.5,
+            "p2_ratio": 0.0007904089491834964
+          }
+        },
+        "snapshot_sha256": "a1bab5c2690ad371684e5411a28e43fcdff43e4d049c5f61e7aa662ae6d44e1b",
+        "prediction_sha256": {
+          "A": "4a4185d4fcc9cf5d6a6b4bcdbc141db4fa4f61bf8c4ecd7e3649ff4dd1e2b953",
+          "S": "d6152d9506fa74c71f3a53d8f67741a66e01e32c8a42e672f441d875ea2dd8c3"
+        }
+      },
+      "LocalGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 154197,
+        "metrics": {
+          "A": {
+            "AP": 15.011880331667845,
+            "AP50": 31.615478733919712,
+            "AP75": 12.736133654518575,
+            "APeS": 6.839669592412731,
+            "classes": [
+              14.59481027912981,
+              7.077843184533589,
+              2.641497235151936,
+              6.971764429755137,
+              30.18974204534607,
+              31.235146191784324,
+              28.248142508310426,
+              1.999287722240601,
+              12.148689388758722
+            ]
+          },
+          "S": {
+            "AP": 15.004977629077871,
+            "AP50": 31.695397251234837,
+            "AP75": 12.697418601127138,
+            "APeS": 6.8148026037263385,
+            "classes": [
+              14.643103760040258,
+              6.974056866448083,
+              2.618623676750507,
+              7.009772340095546,
+              30.299537657834495,
+              31.299740701810286,
+              28.10409345015917,
+              1.995802303777755,
+              12.100067904784723
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.292977899312973,
+          "fused_mae_log2": 0.29303932189941406,
+          "uncertainty": 0.0009687314741313457
+        },
+        "selection": {
+          "alpha_mean": 0.47052443068383754,
+          "alpha_std": 0.005220466433388865,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.0002982965724197
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "LocalGate"
+        },
+        "epoch": 2,
+        "step": 9096,
+        "eval_seconds": 107.69271832396043,
+        "train_seconds": 2173.9130993399885,
+        "peak_reserved_GiB": 12.279296875,
+        "params": 11737166,
+        "gradient_samples": {
+          "9096": {
+            "selector_grad_norm": 4.202551735943416e-06,
+            "context_grad_norm": 8.1753955782915e-07,
+            "alpha": 0.47202645874023436,
+            "p2_ratio": 0.0007849764381611119
+          }
+        },
+        "snapshot_sha256": "05e80789ad5582491a71a7340d189dd302b6fd6c8935bbafc2ca371e97152fc0",
+        "prediction_sha256": {
+          "A": "29cee6a54a2316c74c7445578fa366b428ce71610761c0372dfcf176889a012a",
+          "S": "ff5ad60db6897a58f4e1607629849133511f04696afac5af943081d1c5c10516"
+        }
+      },
+      "SemGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 153828,
+        "metrics": {
+          "A": {
+            "AP": 14.657388471383904,
+            "AP50": 30.92105008337796,
+            "AP75": 12.812440557415297,
+            "APeS": 5.3010445597907445,
+            "classes": [
+              13.56995488343357,
+              4.510511392786033,
+              3.359630822889556,
+              9.250665612734318,
+              27.94633350761967,
+              30.852406284896627,
+              26.750707584331714,
+              3.234081694401387,
+              12.442204459362252
+            ]
+          },
+          "S": {
+            "AP": 14.669029416819921,
+            "AP50": 31.046954024683913,
+            "AP75": 12.581575454257385,
+            "APeS": 5.424331957669366,
+            "classes": [
+              13.61287015231278,
+              4.59232861116141,
+              3.1493190795899193,
+              9.13923755190578,
+              28.028505119317725,
+              31.042089965022047,
+              26.75614792304562,
+              3.2780841137672128,
+              12.422682235256811
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.3074999153614044,
+          "fused_mae_log2": 0.30755218863487244,
+          "uncertainty": 0.0010467558167874813
+        },
+        "selection": {
+          "alpha_mean": 0.47196695675027783,
+          "alpha_std": 0.003608377806436292,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.00018582892903748737
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "SemGate"
+        },
+        "epoch": 2,
+        "step": 9096,
+        "eval_seconds": 108.10984468500828,
+        "train_seconds": 2205.4662928159814,
+        "peak_reserved_GiB": 12.005859375,
+        "params": 11737166,
+        "gradient_samples": {
+          "9096": {
+            "selector_grad_norm": 1.956957930815406e-06,
+            "context_grad_norm": 4.218005358325172e-07,
+            "alpha": 0.4752670074462891,
+            "p2_ratio": 0.00034167899203100513
+          }
+        },
+        "snapshot_sha256": "17229bbaf85a7f7618eee1a3d139e70a9c8ab1cce437d305eb64a5f6a8ccf980",
+        "prediction_sha256": {
+          "A": "c2176cd7f538c7f630bf2a329f0e399316e3085c9ac63081f8719f99361ac4f8",
+          "S": "64f6dd729db1d3ddfd6ca03a548b78a01c996f0fb97d42c9fdf5a417d324fe57"
+        }
+      }
+    },
+    "3": {
+      "Size": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 120280,
+        "metrics": {
+          "A": {
+            "AP": 16.916394438083113,
+            "AP50": 35.7791148633388,
+            "AP75": 14.419931131305614,
+            "APeS": 8.053683504319887,
+            "classes": [
+              15.105503876338707,
+              4.215838312105932,
+              6.66693210975855,
+              11.520405532584329,
+              31.91883243706137,
+              35.215987142819884,
+              28.09280071301289,
+              4.977381096254676,
+              14.533868722811693
+            ]
+          },
+          "S": {
+            "AP": 16.91869666947128,
+            "AP50": 35.719506168336466,
+            "AP75": 14.510941808587322,
+            "APeS": 8.02196549660079,
+            "classes": [
+              15.168346936117011,
+              4.256319573847735,
+              6.543306236721841,
+              11.08426791960287,
+              32.059899903029844,
+              35.4673708573449,
+              28.18620062728452,
+              4.840604242198335,
+              14.661953729094437
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.29008951783180237,
+          "fused_mae_log2": 0.29015234112739563,
+          "uncertainty": 0.0005744645604863763
+        },
+        "selection": {
+          "alpha_mean": 1.0,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 1.0,
+          "p2_residual_norm_ratio": 0.0008398190286830822
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Size"
+        },
+        "epoch": 3,
+        "step": 13644,
+        "eval_seconds": 104.64489349798532,
+        "train_seconds": 2200.9638421359705,
+        "peak_reserved_GiB": 11.966796875,
+        "params": 11734885,
+        "gradient_samples": {
+          "13644": {
+            "alpha": 1.0,
+            "p2_ratio": 0.0009897895857392909
+          }
+        },
+        "snapshot_sha256": "8b60b5b7f5b66a672ea8656a97d9a7349d766e165708cd48fa2112b9494b910c",
+        "prediction_sha256": {
+          "A": "116070817a4422b31552ed7b3c934de5d208c9c84a17d6fdcf4dfa1c6a7f0676",
+          "S": "22b786e724674ee3f8e1173a139a1bcc66279d8af668412f45419a17baff8bf9"
+        }
+      },
+      "Half": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 128717,
+        "metrics": {
+          "A": {
+            "AP": 16.519995614300925,
+            "AP50": 35.098430691363156,
+            "AP75": 13.594061046510081,
+            "APeS": 7.720354205538972,
+            "classes": [
+              14.981955058899338,
+              5.152719251650627,
+              6.064911250738932,
+              8.377372146355988,
+              32.1330459995154,
+              34.439020078378306,
+              28.92439722031947,
+              4.63091665398061,
+              13.975622868869669
+            ]
+          },
+          "S": {
+            "AP": 16.548550291711877,
+            "AP50": 35.11089391966637,
+            "AP75": 13.670578044241918,
+            "APeS": 7.3361880801516355,
+            "classes": [
+              14.92514541577124,
+              4.990280137996636,
+              6.41776161172754,
+              8.238754186590054,
+              32.20936583564431,
+              34.59068249135536,
+              29.090954499276258,
+              4.5601304143302235,
+              13.913878032715257
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.2880972623825073,
+          "fused_mae_log2": 0.2881019711494446,
+          "uncertainty": 0.0004735068650916219
+        },
+        "selection": {
+          "alpha_mean": 0.5,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.0008936365617604664
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Half"
+        },
+        "epoch": 3,
+        "step": 13644,
+        "eval_seconds": 106.01291681500152,
+        "train_seconds": 2188.3325446049566,
+        "peak_reserved_GiB": 12.103515625,
+        "params": 11734885,
+        "gradient_samples": {
+          "13644": {
+            "alpha": 0.5,
+            "p2_ratio": 0.0011686447496954261
+          }
+        },
+        "snapshot_sha256": "4ec62c66e5be612e315bdb635b398be7bb1aa9dba630c8c4d3b0581e4cb5a91f",
+        "prediction_sha256": {
+          "A": "de46ea9869684426b1ace80eb65ddc46ae2c76a18eb5e2584bccbd6d2fecad8c",
+          "S": "1c55754d1838b8df31eb8cd2bcfc56c0e14f04983709a8a841525c41e30abfff"
+        }
+      },
+      "LocalGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 107372,
+        "metrics": {
+          "A": {
+            "AP": 16.821521028944968,
+            "AP50": 35.10090191844012,
+            "AP75": 14.191167688195016,
+            "APeS": 7.646138916287364,
+            "classes": [
+              14.133470871866782,
+              5.732088941788129,
+              7.900333420971411,
+              11.076455223863796,
+              32.23558360120607,
+              35.5781088474615,
+              28.13542440077093,
+              4.156363887164917,
+              12.44586006541116
+            ]
+          },
+          "S": {
+            "AP": 16.738062326632658,
+            "AP50": 35.01627255930047,
+            "AP75": 14.4176039185799,
+            "APeS": 7.641328679405736,
+            "classes": [
+              14.089184873433885,
+              5.777559488928347,
+              7.66714483247512,
+              11.107309978600698,
+              32.13793022959307,
+              35.664461016453174,
+              28.288466861945754,
+              3.646153886312542,
+              12.264349771951355
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.2927379906177521,
+          "fused_mae_log2": 0.2927912771701813,
+          "uncertainty": 0.0006075850105844438
+        },
+        "selection": {
+          "alpha_mean": 0.4217876155634036,
+          "alpha_std": 0.016077408292147176,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.0006727957401473142
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "LocalGate"
+        },
+        "epoch": 3,
+        "step": 13644,
+        "eval_seconds": 105.9316649690154,
+        "train_seconds": 2185.8209082279936,
+        "peak_reserved_GiB": 11.986328125,
+        "params": 11737166,
+        "gradient_samples": {
+          "13644": {
+            "selector_grad_norm": 6.568988465005532e-05,
+            "context_grad_norm": 1.9247265299782157e-05,
+            "alpha": 0.4291599609375,
+            "p2_ratio": 0.000953565832994706
+          }
+        },
+        "snapshot_sha256": "50655cf4559e892c84d3ada7c8ac6f1165a3349ba7d1be4b23b3346fcd00599c",
+        "prediction_sha256": {
+          "A": "a63cdb0a80193243d783c801c9d04cebdd36a223b4cca61cd0791390e78c4bed",
+          "S": "1bd449b3332002a13881f9e59c815e729e132d61a00b86b373b16bbefede9afb"
+        }
+      },
+      "SemGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 106788,
+        "metrics": {
+          "A": {
+            "AP": 16.81114886936877,
+            "AP50": 35.53170213622888,
+            "AP75": 14.086363120627102,
+            "APeS": 7.853304589491995,
+            "classes": [
+              14.57639434655476,
+              4.639869573879381,
+              6.948087817795804,
+              12.02893736455149,
+              31.77813972891516,
+              35.01111492404124,
+              27.3025161065724,
+              5.178515582982671,
+              13.836764379025995
+            ]
+          },
+          "S": {
+            "AP": 16.75552246713091,
+            "AP50": 35.48721400015153,
+            "AP75": 13.663329210730657,
+            "APeS": 7.825369886437265,
+            "classes": [
+              14.552100580216221,
+              4.892840957173653,
+              6.884213685632097,
+              11.31105159158586,
+              32.025093978047785,
+              35.14173591166023,
+              27.470081351183012,
+              5.0459696721995915,
+              13.476614476479742
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.28577637672424316,
+          "fused_mae_log2": 0.28582602739334106,
+          "uncertainty": 0.00044727473868988454
+        },
+        "selection": {
+          "alpha_mean": 0.47236932391901126,
+          "alpha_std": 0.004227507103771164,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.00039057468810676626
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "SemGate"
+        },
+        "epoch": 3,
+        "step": 13644,
+        "eval_seconds": 105.79258424299769,
+        "train_seconds": 2197.2487260519993,
+        "peak_reserved_GiB": 12.10546875,
+        "params": 11737166,
+        "gradient_samples": {
+          "13644": {
+            "selector_grad_norm": 3.1497295367444167e-06,
+            "context_grad_norm": 1.374139742438274e-06,
+            "alpha": 0.473303125,
+            "p2_ratio": 0.0005109236262766482
+          }
+        },
+        "snapshot_sha256": "db720d4b4996fea2a601d0f8a871cebcbf155dba2998e4499fb5cf4bbd2b0569",
+        "prediction_sha256": {
+          "A": "d0c43f3def7ad1845a110fe4f8e910b7877aaecfa5dda27533140269edae8861",
+          "S": "e2c443025842dc388a3863ba75431f9d3d2cd92c06caa8b111b50e131bc3bcba"
+        }
+      }
+    },
+    "4": {
+      "Size": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 91134,
+        "metrics": {
+          "A": {
+            "AP": 16.980893720706163,
+            "AP50": 35.86965731362891,
+            "AP75": 13.806101701927082,
+            "APeS": 6.569487115821339,
+            "classes": [
+              11.998807662604628,
+              7.87448277926322,
+              6.631988251756788,
+              10.050385589324735,
+              33.83601840832372,
+              34.46512726774477,
+              28.639713852195598,
+              4.679033236732487,
+              14.652486438409564
+            ]
+          },
+          "S": {
+            "AP": 16.993280132359576,
+            "AP50": 35.79265901192199,
+            "AP75": 13.937790210072562,
+            "APeS": 6.95704389352317,
+            "classes": [
+              12.072133914913767,
+              7.821307954410411,
+              6.647292206415348,
+              10.129150200401686,
+              33.84328326639315,
+              34.51423401708286,
+              28.688457972094728,
+              4.638043113169055,
+              14.585618546355168
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.28116488456726074,
+          "fused_mae_log2": 0.2812088131904602,
+          "uncertainty": 0.0003081272298004478
+        },
+        "selection": {
+          "alpha_mean": 1.0,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 1.0,
+          "p2_residual_norm_ratio": 0.000563876487334971
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Size"
+        },
+        "epoch": 4,
+        "step": 18192,
+        "eval_seconds": 104.26826810697094,
+        "train_seconds": 2148.830722379964,
+        "peak_reserved_GiB": 11.890625,
+        "params": 11734885,
+        "gradient_samples": {
+          "18192": {
+            "alpha": 1.0,
+            "p2_ratio": 0.0007599549542202489
+          }
+        },
+        "snapshot_sha256": "3d32b0303ad9a49eb118a1f85f06e357ae8e19aa9c80f5e3d9c21e5dffc4c1a3",
+        "prediction_sha256": {
+          "A": "68f3ac7705e94a7cd36b1c5bfc40286ac1f4045747865f1fec8cea4bedcfd35d",
+          "S": "8eae9d9862686d8ac242ab793faa9132a79684eab7a2cb2ad21cbf2fe62b0d2c"
+        }
+      },
+      "Half": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 91404,
+        "metrics": {
+          "A": {
+            "AP": 17.743725909471813,
+            "AP50": 37.700061638472285,
+            "AP75": 14.82294868925074,
+            "APeS": 7.567564526975066,
+            "classes": [
+              14.21721611596034,
+              8.359084743745122,
+              5.0753975990045,
+              14.325488590453354,
+              33.813399180514175,
+              35.300453449036965,
+              29.547709132966578,
+              3.227566540264257,
+              15.827217833301061
+            ]
+          },
+          "S": {
+            "AP": 17.70382146463067,
+            "AP50": 37.725204102082586,
+            "AP75": 14.457786125234131,
+            "APeS": 7.459374737700869,
+            "classes": [
+              14.139177170573516,
+              8.107387033744793,
+              5.225432782263322,
+              14.043580256721969,
+              34.145798933631646,
+              35.47266062133739,
+              29.49554592010268,
+              3.225569500111082,
+              15.47924096318968
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.2779025137424469,
+          "fused_mae_log2": 0.2779342830181122,
+          "uncertainty": 0.0002545667521189898
+        },
+        "selection": {
+          "alpha_mean": 0.5,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.000571356653574241
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Half"
+        },
+        "epoch": 4,
+        "step": 18192,
+        "eval_seconds": 104.18253472598735,
+        "train_seconds": 2113.9842578240205,
+        "peak_reserved_GiB": 11.94921875,
+        "params": 11734885,
+        "gradient_samples": {
+          "18192": {
+            "alpha": 0.5,
+            "p2_ratio": 0.0006458017582290173
+          }
+        },
+        "snapshot_sha256": "d7a995dc01683eb3607f6ae89fe1c513b7a15ccf25311c65806011d565e96b5e",
+        "prediction_sha256": {
+          "A": "98f8713d604f8987131eb83684522c05027dd07d7fd85f385b8b8820e5d2eb4b",
+          "S": "89f584bc4260231f7ea83bd640f7b389d68bf831794bd2bdd064f744b439f804"
+        }
+      },
+      "LocalGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 88185,
+        "metrics": {
+          "A": {
+            "AP": 16.76845016183944,
+            "AP50": 36.31975295512302,
+            "AP75": 13.955544516085224,
+            "APeS": 6.3892478500134,
+            "classes": [
+              14.888843838982716,
+              6.155307901109004,
+              5.881184315090985,
+              14.362702340529163,
+              32.4945395883782,
+              34.06693552372205,
+              27.01392502400044,
+              3.843829483870409,
+              12.208783440871981
+            ]
+          },
+          "S": {
+            "AP": 16.786100146281747,
+            "AP50": 36.39671409620127,
+            "AP75": 14.001814941989299,
+            "APeS": 6.69199018448135,
+            "classes": [
+              14.695929940713711,
+              5.772832729568609,
+              6.158056811750031,
+              14.526435387895004,
+              32.6472833247309,
+              34.24069489046791,
+              27.023128555188958,
+              3.7443071602651763,
+              12.26623251595543
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.2771480083465576,
+          "fused_mae_log2": 0.2771667242050171,
+          "uncertainty": 0.00012913046521134675
+        },
+        "selection": {
+          "alpha_mean": 0.43255144077607954,
+          "alpha_std": 0.013452390084162671,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.0006031388019261638
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "LocalGate"
+        },
+        "epoch": 4,
+        "step": 18192,
+        "eval_seconds": 104.66316502197878,
+        "train_seconds": 2112.3900530060055,
+        "peak_reserved_GiB": 12.02734375,
+        "params": 11737166,
+        "gradient_samples": {
+          "18192": {
+            "selector_grad_norm": 1.5007492038421333e-05,
+            "context_grad_norm": 2.12089616979938e-06,
+            "alpha": 0.42856019287109376,
+            "p2_ratio": 0.0009436126013513445
+          }
+        },
+        "snapshot_sha256": "806b7a4b1068274062a25da912278fb1da95d3c4ffd3a9c3cc6f7cb05faf2f72",
+        "prediction_sha256": {
+          "A": "b4d25f26b9eb05db8cddc8e53fe9b0f7d72217e7eb5dfe180c5f82102136e7ec",
+          "S": "5d2b627f8f49fb1131ebf87fdfbcdce33bb965fa11f8fd0aa024e9014f69739c"
+        }
+      },
+      "SemGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 88521,
+        "metrics": {
+          "A": {
+            "AP": 16.678379219342503,
+            "AP50": 34.99331899975023,
+            "AP75": 14.740864913868904,
+            "APeS": 7.034287959757088,
+            "classes": [
+              14.324289349708968,
+              4.217218920657671,
+              3.4494873180377716,
+              10.139070099747254,
+              35.23870349172698,
+              35.066025483083685,
+              28.755584064938787,
+              4.249283055237837,
+              14.665751190943578
+            ]
+          },
+          "S": {
+            "AP": 16.652213214079087,
+            "AP50": 35.11585407214923,
+            "AP75": 14.698872747851008,
+            "APeS": 6.930153712052578,
+            "classes": [
+              14.597395574593447,
+              4.108595978497565,
+              3.207307866998902,
+              9.918811874910789,
+              35.12004766797499,
+              35.074287226393665,
+              28.943955311786993,
+              4.269754394956938,
+              14.629763030598491
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.2797396779060364,
+          "fused_mae_log2": 0.27977919578552246,
+          "uncertainty": 0.00019763337331824005
+        },
+        "selection": {
+          "alpha_mean": 0.45983266646286536,
+          "alpha_std": 0.005702702136967137,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.00021380049283357196
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "SemGate"
+        },
+        "epoch": 4,
+        "step": 18192,
+        "eval_seconds": 104.59044156700838,
+        "train_seconds": 2115.565152494004,
+        "peak_reserved_GiB": 12.046875,
+        "params": 11737166,
+        "gradient_samples": {
+          "18192": {
+            "selector_grad_norm": 5.713625910175324e-07,
+            "context_grad_norm": 1.573909287344577e-07,
+            "alpha": 0.4626015869140625,
+            "p2_ratio": 0.00033842411101445776
+          }
+        },
+        "snapshot_sha256": "0a99a6da9ad89ad37998561dc8d94cc4e29179b5794cac6a0c745ca5d029e5b8",
+        "prediction_sha256": {
+          "A": "f3b8ef695ad0522c39e4cc167772508f8c7bbb7107bcee75dca1000a7188e829",
+          "S": "54cc8e58551aa6418c6d824169e854b03997de3a18bb17e1433bf164f5b50de1"
+        }
+      }
+    },
+    "5": {
+      "Size": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 82667,
+        "metrics": {
+          "A": {
+            "AP": 17.496179031198103,
+            "AP50": 37.25362855401884,
+            "AP75": 15.073178592916031,
+            "APeS": 8.152567431000625,
+            "classes": [
+              17.194922303811992,
+              8.251431988546088,
+              5.108684884477337,
+              7.522447541654934,
+              34.086162824567786,
+              36.6540944839295,
+              30.30951339537985,
+              3.7815799979615483,
+              14.556773860453893
+            ]
+          },
+          "S": {
+            "AP": 17.48944387082752,
+            "AP50": 37.12106288589897,
+            "AP75": 15.25919601143008,
+            "APeS": 8.092955605713238,
+            "classes": [
+              17.217035985515693,
+              8.156882348900417,
+              5.117503666631911,
+              7.608607195305588,
+              33.967673316328266,
+              36.69719762662828,
+              30.268845750799358,
+              3.778792407879451,
+              14.592456539458718
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.2720082104206085,
+          "fused_mae_log2": 0.2720312178134918,
+          "uncertainty": 0.00014560570707544684
+        },
+        "selection": {
+          "alpha_mean": 1.0,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 1.0,
+          "p2_residual_norm_ratio": 0.0004641549911002272
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Size"
+        },
+        "epoch": 5,
+        "step": 22740,
+        "eval_seconds": 103.90727892599534,
+        "train_seconds": 2105.2943859919906,
+        "peak_reserved_GiB": 11.927734375,
+        "params": 11734885,
+        "gradient_samples": {
+          "22740": {
+            "alpha": 1.0,
+            "p2_ratio": 0.0001480822673128612
+          }
+        },
+        "snapshot_sha256": "6f8936487f5d91b4c2935f9e3b79ee21a483d1d6c7d74639c82637a686ec0f9e",
+        "prediction_sha256": {
+          "A": "1252c76c9887e81ceb0cfa270684b3e60f3c8a25749edbed859ba5061cdf65cf",
+          "S": "f11c30a3e16512f8e085d7f31d67acab96447781f6dd290dbf812522e7a4760b"
+        }
+      },
+      "Half": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 95385,
+        "metrics": {
+          "A": {
+            "AP": 18.894793792067457,
+            "AP50": 40.54999743933739,
+            "AP75": 16.07421196233712,
+            "APeS": 7.911097565031172,
+            "classes": [
+              16.98042379933958,
+              9.16227038189529,
+              9.398187923856149,
+              11.841666775484535,
+              34.62690621870686,
+              36.029808548008006,
+              30.27476806519271,
+              5.672167471224631,
+              16.0669449448994
+            ]
+          },
+          "S": {
+            "AP": 18.946652302301043,
+            "AP50": 40.67407319593491,
+            "AP75": 16.326730266612717,
+            "APeS": 7.903405504455878,
+            "classes": [
+              17.072486748784797,
+              9.067825639900631,
+              9.443303632248568,
+              11.641034628085647,
+              34.8277177536555,
+              36.28456887680386,
+              30.334713471683727,
+              5.633074440970472,
+              16.215145528576144
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.2714719772338867,
+          "fused_mae_log2": 0.2714747190475464,
+          "uncertainty": 7.481213833671063e-05
+        },
+        "selection": {
+          "alpha_mean": 0.5,
+          "alpha_std": 0.0,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.001401877573221615
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "Half"
+        },
+        "epoch": 5,
+        "step": 22740,
+        "eval_seconds": 104.57521484600147,
+        "train_seconds": 2112.864554881002,
+        "peak_reserved_GiB": 11.92578125,
+        "params": 11734885,
+        "gradient_samples": {
+          "22740": {
+            "alpha": 0.5,
+            "p2_ratio": 0.0009774987973993983
+          }
+        },
+        "snapshot_sha256": "02933c9c771cfe4eff90fa0994b1e93a42c7c664faf89453a5a805e1ba1b7330",
+        "prediction_sha256": {
+          "A": "303efe81d046d21edfbba510cea1ab8ecd4c3e19a67215627aecc89821269482",
+          "S": "05082db7dfdb06f644872008dee9566b953509989e53fc0860fa2ea2fbe117f0"
+        }
+      },
+      "LocalGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 95702,
+        "metrics": {
+          "A": {
+            "AP": 18.164117266632715,
+            "AP50": 39.63798082162093,
+            "AP75": 14.640025287298194,
+            "APeS": 9.298627841456549,
+            "classes": [
+              16.533546219272385,
+              5.776374434517617,
+              6.721217694714254,
+              13.13467531037696,
+              34.0330730089374,
+              35.533606428951124,
+              30.002660734900736,
+              5.172361050160805,
+              16.56954051786317
+            ]
+          },
+          "S": {
+            "AP": 18.181250962322885,
+            "AP50": 39.535014672907614,
+            "AP75": 14.76348712833129,
+            "APeS": 9.094444236509732,
+            "classes": [
+              16.54168799075798,
+              5.71775847912948,
+              6.779740188092996,
+              12.886960885830081,
+              34.1213839298774,
+              35.694737929758205,
+              30.063317958808188,
+              5.075890640196935,
+              16.749780658454725
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.27537283301353455,
+          "fused_mae_log2": 0.27538609504699707,
+          "uncertainty": 9.258185309590772e-05
+        },
+        "selection": {
+          "alpha_mean": 0.4340051126545873,
+          "alpha_std": 0.010903471377821387,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.000662377255282041
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "LocalGate"
+        },
+        "epoch": 5,
+        "step": 22740,
+        "eval_seconds": 105.92892836697865,
+        "train_seconds": 2116.577555293974,
+        "peak_reserved_GiB": 12.02734375,
+        "params": 11737166,
+        "gradient_samples": {
+          "22740": {
+            "selector_grad_norm": 8.545951459382195e-06,
+            "context_grad_norm": 1.6437069234598312e-06,
+            "alpha": 0.43447486572265626,
+            "p2_ratio": 0.0003120785904620705
+          }
+        },
+        "snapshot_sha256": "a14b2fdeb78c01f86a0d822c416338d1ff83db94c75e6a0b454f74e33b9da278",
+        "prediction_sha256": {
+          "A": "ed8249852d8d8b84d41eab28f6f5621eb0e5c1cff4c49751396b2cf256d9d20f",
+          "S": "f5608c36d50de4a2071cad3724bb5d02dd2e8661a607fcbad51914b9c0838bfd"
+        }
+      },
+      "SemGate": {
+        "images": 512,
+        "tiles": 11136,
+        "pairs": 93902,
+        "metrics": {
+          "A": {
+            "AP": 17.168305000910582,
+            "AP50": 36.83101058472628,
+            "AP75": 14.268992231395043,
+            "APeS": 8.308508102695903,
+            "classes": [
+              16.61179521936691,
+              5.01137872996492,
+              2.9885493014831837,
+              10.089683679233625,
+              33.94649493867865,
+              35.53119432673817,
+              30.169681846729667,
+              3.8392447523084994,
+              16.326722213691617
+            ]
+          },
+          "S": {
+            "AP": 17.240889484847134,
+            "AP50": 36.721745968827186,
+            "AP75": 14.507817353412692,
+            "APeS": 8.294475369297789,
+            "classes": [
+              16.728506097029385,
+              4.696484309478708,
+              3.0695519583443294,
+              10.601675429836654,
+              33.870126284533605,
+              35.54175898520482,
+              30.424706982238288,
+              3.775546684503841,
+              16.4596486324546
+            ]
+          }
+        },
+        "scale_per_visible_instance": {
+          "local_mae_log2": 0.2737762928009033,
+          "fused_mae_log2": 0.2737893760204315,
+          "uncertainty": 9.398819383932278e-05
+        },
+        "selection": {
+          "alpha_mean": 0.46624227544850316,
+          "alpha_std": 0.007603352311593178,
+          "below_01": 0.0,
+          "above_09": 0.0,
+          "p2_residual_norm_ratio": 0.000694324983029813
+        },
+        "config": {
+          "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+          "seed": 42,
+          "micro": 8,
+          "effective": 16,
+          "train": 3344,
+          "tiles": 72760,
+          "validation": 512,
+          "val_tiles": 11136,
+          "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+          "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+          "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+          "torch": "2.8.0+cu128",
+          "tv": "0.23.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+          "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+          "workers": 4,
+          "arm": "SemGate"
+        },
+        "epoch": 5,
+        "step": 22740,
+        "eval_seconds": 104.68626686895732,
+        "train_seconds": 2122.8127936439123,
+        "peak_reserved_GiB": 11.94921875,
+        "params": 11737166,
+        "gradient_samples": {
+          "22740": {
+            "selector_grad_norm": 3.0807434541202383e-06,
+            "context_grad_norm": 8.654924386064522e-07,
+            "alpha": 0.46767816162109377,
+            "p2_ratio": 0.0003981646156914159
+          }
+        },
+        "snapshot_sha256": "1845abcdd769caa04c0c063ac85d80430e565f42357318de32fd7eef226c2219",
+        "prediction_sha256": {
+          "A": "835196a806165657162099ceaf3a2c34d99d36ca46b421b5bb0ef2b38810745e",
+          "S": "322e3553fde380b43115d1cbd09a2142445d94300dbbcdb8031a9ba589d48361"
+        }
+      }
+    }
+  },
+  "stats": {
+    "3": {
+      "curves": {
+        "Size": {
+          "10": {
+            "threshold": 0.3354596793651581,
+            "fp_per_image": 9.962890625,
+            "recall": 58.19229384227584,
+            "tiny_recall": 37.05882352941177
+          },
+          "20": {
+            "threshold": 0.2583259642124176,
+            "fp_per_image": 19.88671875,
+            "recall": 65.57436082102988,
+            "tiny_recall": 45.490196078431374
+          },
+          "25": {
+            "threshold": 0.2351083904504776,
+            "fp_per_image": 24.904296875,
+            "recall": 67.66294562477493,
+            "tiny_recall": 47.64705882352941
+          }
+        },
+        "Half": {
+          "10": {
+            "threshold": 0.378459095954895,
+            "fp_per_image": 9.927734375,
+            "recall": 57.00396110911055,
+            "tiny_recall": 39.01960784313726
+          },
+          "20": {
+            "threshold": 0.29178744554519653,
+            "fp_per_image": 19.962890625,
+            "recall": 64.16996759092545,
+            "tiny_recall": 50.19607843137255
+          },
+          "25": {
+            "threshold": 0.26740819215774536,
+            "fp_per_image": 24.759765625,
+            "recall": 66.3125675189053,
+            "tiny_recall": 53.333333333333336
+          }
+        },
+        "LocalGate": {
+          "10": {
+            "threshold": 0.3319854736328125,
+            "fp_per_image": 9.974609375,
+            "recall": 58.82247029168167,
+            "tiny_recall": 37.254901960784316
+          },
+          "20": {
+            "threshold": 0.2523840367794037,
+            "fp_per_image": 19.634765625,
+            "recall": 65.59236586244148,
+            "tiny_recall": 45.294117647058826
+          },
+          "25": {
+            "threshold": 0.2267836332321167,
+            "fp_per_image": 24.875,
+            "recall": 67.87900612171408,
+            "tiny_recall": 48.627450980392155
+          }
+        },
+        "SemGate": {
+          "10": {
+            "threshold": 0.3354596793651581,
+            "fp_per_image": 9.986328125,
+            "recall": 57.41807706157724,
+            "tiny_recall": 33.13725490196079
+          },
+          "20": {
+            "threshold": 0.2523840367794037,
+            "fp_per_image": 19.703125,
+            "recall": 64.85415916456608,
+            "tiny_recall": 43.92156862745098
+          },
+          "25": {
+            "threshold": 0.2267836332321167,
+            "fp_per_image": 24.916015625,
+            "recall": 67.08678429960389,
+            "tiny_recall": 46.27450980392157
+          }
+        }
+      },
+      "fixed_threshold": {
+        "Size": {
+          "all_recall50_at_025": 66.45660785019805,
+          "fp_per_image_iou50_at_025": 21.484375,
+          "tiny_recall50_at_025": 46.86274509803921
+        },
+        "Half": {
+          "all_recall50_at_025": 67.64494058336334,
+          "fp_per_image_iou50_at_025": 29.0390625,
+          "tiny_recall50_at_025": 55.09803921568628
+        },
+        "LocalGate": {
+          "all_recall50_at_025": 65.82643140079222,
+          "fp_per_image_iou50_at_025": 20.041015625,
+          "tiny_recall50_at_025": 45.68627450980392
+        },
+        "SemGate": {
+          "all_recall50_at_025": 65.01620453727044,
+          "fp_per_image_iou50_at_025": 20.08203125,
+          "tiny_recall50_at_025": 43.92156862745098
+        }
+      },
+      "pairs": [
+        {
+          "left": "SemGate",
+          "right": "LocalGate",
+          "AP": {
+            "delta": -0.010372159576199635,
+            "ci95": [
+              -0.8929120605172274,
+              0.835774666332651
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": 0.20716567320463142,
+            "ci95": [
+              -1.5489362850685353,
+              2.322894443008948
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "SemGate",
+          "right": "Half",
+          "AP": {
+            "delta": 0.29115325506784373,
+            "ci95": [
+              -0.49807660534095427,
+              1.092898964615777
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": 0.13295038395302328,
+            "ci95": [
+              -1.2723307098623715,
+              1.19084227178245
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "SemGate",
+          "right": "Size",
+          "AP": {
+            "delta": -0.10524556871434498,
+            "ci95": [
+              -0.9254045562096941,
+              0.8123269606241978
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.20037891482789139,
+            "ci95": [
+              -1.7530198680781575,
+              3.740373898802233
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "LocalGate",
+          "right": "Half",
+          "AP": {
+            "delta": 0.30152541464404337,
+            "ci95": [
+              -0.5353824353575014,
+              1.2490627451684495
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.07421528925160814,
+            "ci95": [
+              -2.9489805909702986,
+              1.726628982611197
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "LocalGate",
+          "right": "Size",
+          "AP": {
+            "delta": -0.09487340913814535,
+            "ci95": [
+              -0.9258448169912182,
+              0.9479427222044036
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.4075445880325228,
+            "ci95": [
+              -1.9880242511232675,
+              2.0188888982723463
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "Half",
+          "right": "Size",
+          "AP": {
+            "delta": -0.3963988237821887,
+            "ci95": [
+              -1.2390631938076295,
+              0.5297664927261617
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.33332929878091466,
+            "ci95": [
+              -1.553649571996465,
+              3.512701460146876
+            ],
+            "valid": 966
+          }
+        }
+      ]
+    },
+    "5": {
+      "curves": {
+        "Size": {
+          "10": {
+            "threshold": 0.30321571230888367,
+            "fp_per_image": 9.9765625,
+            "recall": 62.855599567879004,
+            "tiny_recall": 40.78431372549019
+          },
+          "20": {
+            "threshold": 0.2267836332321167,
+            "fp_per_image": 19.640625,
+            "recall": 69.24738926899532,
+            "tiny_recall": 49.21568627450981
+          },
+          "25": {
+            "threshold": 0.2030746340751648,
+            "fp_per_image": 24.818359375,
+            "recall": 71.02988836874324,
+            "tiny_recall": 51.96078431372549
+          }
+        },
+        "Half": {
+          "10": {
+            "threshold": 0.38676342368125916,
+            "fp_per_image": 9.962890625,
+            "recall": 63.683831472812386,
+            "tiny_recall": 40.588235294117645
+          },
+          "20": {
+            "threshold": 0.29178744554519653,
+            "fp_per_image": 19.884765625,
+            "recall": 70.0756211739287,
+            "tiny_recall": 50.3921568627451
+          },
+          "25": {
+            "threshold": 0.2628418207168579,
+            "fp_per_image": 24.8984375,
+            "recall": 71.85812027367663,
+            "tiny_recall": 53.333333333333336
+          }
+        },
+        "LocalGate": {
+          "10": {
+            "threshold": 0.3821414113044739,
+            "fp_per_image": 9.97265625,
+            "recall": 62.747569319409436,
+            "tiny_recall": 41.76470588235294
+          },
+          "20": {
+            "threshold": 0.2885690927505493,
+            "fp_per_image": 19.87109375,
+            "recall": 69.49945984875765,
+            "tiny_recall": 52.549019607843135
+          },
+          "25": {
+            "threshold": 0.2613309323787689,
+            "fp_per_image": 24.755859375,
+            "recall": 71.01188332733166,
+            "tiny_recall": 54.509803921568626
+          }
+        },
+        "SemGate": {
+          "10": {
+            "threshold": 0.36840569972991943,
+            "fp_per_image": 9.935546875,
+            "recall": 62.207418077061575,
+            "tiny_recall": 40.0
+          },
+          "20": {
+            "threshold": 0.27904197573661804,
+            "fp_per_image": 19.869140625,
+            "recall": 69.6975153042852,
+            "tiny_recall": 50.0
+          },
+          "25": {
+            "threshold": 0.2538610100746155,
+            "fp_per_image": 24.927734375,
+            "recall": 71.29996398991717,
+            "tiny_recall": 51.96078431372549
+          }
+        },
+        "Adapt": {
+          "10": {
+            "threshold": 0.38029852509498596,
+            "fp_per_image": 9.998046875,
+            "recall": 62.15340295282679,
+            "tiny_recall": 38.8235294117647
+          },
+          "20": {
+            "threshold": 0.28616926074028015,
+            "fp_per_image": 19.94921875,
+            "recall": 69.06733885487937,
+            "tiny_recall": 47.64705882352941
+          },
+          "25": {
+            "threshold": 0.2583259642124176,
+            "fp_per_image": 24.904296875,
+            "recall": 70.97587324450846,
+            "tiny_recall": 50.19607843137255
+          }
+        },
+        "BUTR": {
+          "10": {
+            "threshold": 0.378459095954895,
+            "fp_per_image": 9.998046875,
+            "recall": 62.44148361541232,
+            "tiny_recall": 37.450980392156865
+          },
+          "20": {
+            "threshold": 0.28219619393348694,
+            "fp_per_image": 19.92578125,
+            "recall": 68.99531868923299,
+            "tiny_recall": 45.294117647058826
+          },
+          "25": {
+            "threshold": 0.2538610100746155,
+            "fp_per_image": 24.94140625,
+            "recall": 71.01188332733166,
+            "tiny_recall": 49.411764705882355
+          }
+        },
+        "Guide": {
+          "10": {
+            "threshold": 0.328529417514801,
+            "fp_per_image": 9.958984375,
+            "recall": 62.58552394670508,
+            "tiny_recall": 41.568627450980394
+          },
+          "20": {
+            "threshold": 0.2422056347131729,
+            "fp_per_image": 19.861328125,
+            "recall": 69.13935902052575,
+            "tiny_recall": 49.21568627450981
+          },
+          "25": {
+            "threshold": 0.21601155400276184,
+            "fp_per_image": 24.94140625,
+            "recall": 71.11991357580122,
+            "tiny_recall": 51.76470588235294
+          }
+        },
+        "Fixed": {
+          "10": {
+            "threshold": 0.38029852509498596,
+            "fp_per_image": 9.986328125,
+            "recall": 62.1353979114152,
+            "tiny_recall": 39.411764705882355
+          },
+          "20": {
+            "threshold": 0.2901756167411804,
+            "fp_per_image": 19.876953125,
+            "recall": 69.21137918617212,
+            "tiny_recall": 49.6078431372549
+          },
+          "25": {
+            "threshold": 0.2628418207168579,
+            "fp_per_image": 24.998046875,
+            "recall": 71.10190853438962,
+            "tiny_recall": 51.96078431372549
+          }
+        }
+      },
+      "fixed_threshold": {
+        "Size": {
+          "all_recall50_at_025": 67.30284479654303,
+          "fp_per_image_iou50_at_025": 15.751953125,
+          "tiny_recall50_at_025": 47.05882352941177
+        },
+        "Half": {
+          "all_recall50_at_025": 72.45228664025927,
+          "fp_per_image_iou50_at_025": 27.3515625,
+          "tiny_recall50_at_025": 54.90196078431372
+        },
+        "LocalGate": {
+          "all_recall50_at_025": 71.76809506661866,
+          "fp_per_image_iou50_at_025": 27.201171875,
+          "tiny_recall50_at_025": 55.68627450980392
+        },
+        "SemGate": {
+          "all_recall50_at_025": 71.5880446525027,
+          "fp_per_image_iou50_at_025": 25.60546875,
+          "tiny_recall50_at_025": 52.35294117647059
+        },
+        "Adapt": {
+          "all_recall50_at_025": 71.35397911415197,
+          "fp_per_image_iou50_at_025": 26.671875,
+          "tiny_recall50_at_025": 50.588235294117645
+        },
+        "BUTR": {
+          "all_recall50_at_025": 71.31796903132877,
+          "fp_per_image_iou50_at_025": 25.56640625,
+          "tiny_recall50_at_025": 49.80392156862745
+        },
+        "Guide": {
+          "all_recall50_at_025": 68.49117752970832,
+          "fp_per_image_iou50_at_025": 18.435546875,
+          "tiny_recall50_at_025": 49.01960784313726
+        },
+        "Fixed": {
+          "all_recall50_at_025": 71.93014043932301,
+          "fp_per_image_iou50_at_025": 27.6953125,
+          "tiny_recall50_at_025": 52.94117647058823
+        }
+      },
+      "pairs": [
+        {
+          "left": "SemGate",
+          "right": "LocalGate",
+          "AP": {
+            "delta": -0.9958122657221331,
+            "ci95": [
+              -2.0011397189802764,
+              -0.06636806052333927
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.9901197387606455,
+            "ci95": [
+              -2.2334607643897475,
+              1.4560281024113066
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "SemGate",
+          "right": "Half",
+          "AP": {
+            "delta": -1.726488791156875,
+            "ci95": [
+              -2.9251408269237316,
+              -0.6837218224412929
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": 0.3974105376647312,
+            "ci95": [
+              -1.24324515987527,
+              2.0562674136298478
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "SemGate",
+          "right": "Size",
+          "AP": {
+            "delta": -0.3278740302875214,
+            "ci95": [
+              -1.3845125576262087,
+              0.5765810583700705
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": 0.15594067169527825,
+            "ci95": [
+              -0.9903279686697881,
+              2.135665932040523
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "LocalGate",
+          "right": "Half",
+          "AP": {
+            "delta": -0.7306765254347418,
+            "ci95": [
+              -1.9222773455615334,
+              0.48204129347719704
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": 1.3875302764253767,
+            "ci95": [
+              -1.2105988096869895,
+              2.325169177715474
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "LocalGate",
+          "right": "Size",
+          "AP": {
+            "delta": 0.6679382354346117,
+            "ci95": [
+              -0.2981455966867926,
+              1.7078267132274343
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": 1.1460604104559238,
+            "ci95": [
+              -0.9896466726350733,
+              2.301749848380987
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "Half",
+          "right": "Size",
+          "AP": {
+            "delta": 1.3986147608693535,
+            "ci95": [
+              0.47441215493994154,
+              2.3599945843008125
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.24146986596945297,
+            "ci95": [
+              -1.4804003996816468,
+              1.5896484562358313
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "SemGate",
+          "right": "Adapt",
+          "AP": {
+            "delta": -0.21057968884717937,
+            "ci95": [
+              -1.2055075893832163,
+              0.6145059303164704
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.038346505759433214,
+            "ci95": [
+              -2.3899135261475806,
+              1.504851067923842
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "Size",
+          "right": "Adapt",
+          "AP": {
+            "delta": 0.11729434144034201,
+            "ci95": [
+              -0.9627775174740217,
+              1.0845778862921338
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.19428717745471147,
+            "ci95": [
+              -3.164108419285075,
+              1.3917835698091023
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "SemGate",
+          "right": "BUTR",
+          "AP": {
+            "delta": -1.0783895954788143,
+            "ci95": [
+              -2.269578680233542,
+              0.007027831777498417
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": 0.2866659900416906,
+            "ci95": [
+              -2.7683291645779384,
+              2.082769896336545
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "SemGate",
+          "right": "Guide",
+          "AP": {
+            "delta": -0.5290299731447234,
+            "ci95": [
+              -1.5719809983493642,
+              0.2625244981507424
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": -0.2953985407193809,
+            "ci95": [
+              -1.8019174784111192,
+              1.6589174832789766
+            ],
+            "valid": 966
+          }
+        },
+        {
+          "left": "SemGate",
+          "right": "Fixed",
+          "AP": {
+            "delta": -0.7140228454984516,
+            "ci95": [
+              -1.8537931477666227,
+              0.08415106810098505
+            ],
+            "valid": 1000
+          },
+          "APeS": {
+            "delta": 0.1861676516392965,
+            "ci95": [
+              -1.6595005253414268,
+              2.306489387968334
+            ],
+            "valid": 966
+          }
+        }
+      ]
+    }
+  },
+  "missing_old_pairs": [],
+  "historical": {
+    "Adapt": {
+      "A": {
+        "AP": 17.37888468975776,
+        "AP50": 36.18145575141263,
+        "AP75": 14.956464796862152,
+        "APeS": 8.346854608455336,
+        "classes": [
+          15.176311956742584,
+          5.694940809925832,
+          3.0240831203649674,
+          11.775638456743527,
+          33.74520399449698,
+          35.76019672948647,
+          28.561460384071452,
+          5.630222721253164,
+          17.041904034734863
+        ]
+      },
+      "S": {
+        "AP": 17.43435956521961,
+        "AP50": 36.34854741030219,
+        "AP75": 14.857261469300532,
+        "APeS": 8.204298678556977,
+        "classes": [
+          15.179695907801264,
+          5.817890628265965,
+          2.5437445340934626,
+          12.194230746427683,
+          33.98806034354313,
+          35.88203286169354,
+          28.82894724161297,
+          5.6010702356710835,
+          16.873563587867395
+        ]
+      }
+    },
+    "BUTR": {
+      "A": {
+        "AP": 18.246694596389396,
+        "AP50": 38.58291212195693,
+        "AP75": 15.38606946844196,
+        "APeS": 8.021842112654213,
+        "classes": [
+          17.53341975158414,
+          8.619451360883582,
+          6.223353146640644,
+          11.349248749907972,
+          33.86272878023301,
+          35.270995107506096,
+          29.82778392543554,
+          3.388481813123814,
+          18.14478873218975
+        ]
+      },
+      "S": {
+        "AP": 18.239981467319897,
+        "AP50": 38.59055652872111,
+        "AP75": 15.099545666610606,
+        "APeS": 8.209680060419675,
+        "classes": [
+          17.630245466412216,
+          8.111973514700212,
+          6.1674639921530865,
+          11.762334754035106,
+          34.0620937318401,
+          35.38980654267473,
+          29.821239514580512,
+          3.5491760147658376,
+          17.665499674717275
+        ]
+      }
+    },
+    "Guide": {
+      "A": {
+        "AP": 17.697334974055305,
+        "AP50": 38.138502498178376,
+        "AP75": 15.130060506601561,
+        "APeS": 8.603906643415284,
+        "classes": [
+          15.885810870558812,
+          7.1111546627401685,
+          6.224409089387048,
+          10.26720217109716,
+          34.04549345812341,
+          35.1962321411062,
+          28.90403649450885,
+          4.876153498348815,
+          16.765522380627278
+        ]
+      },
+      "S": {
+        "AP": 17.674131334166805,
+        "AP50": 38.00376818469298,
+        "AP75": 14.780505323513044,
+        "APeS": 8.476505293339768,
+        "classes": [
+          15.992688370225135,
+          6.803120281113599,
+          6.434308375944179,
+          10.052399003179376,
+          34.145198358641885,
+          35.24017123094026,
+          29.005697365435196,
+          4.63010942155252,
+          16.76348960046912
+        ]
+      }
+    },
+    "Fixed": {
+      "A": {
+        "AP": 17.882327846409034,
+        "AP50": 37.9464831000547,
+        "AP75": 15.147489263456215,
+        "APeS": 8.122340451056607,
+        "classes": [
+          16.04068834678443,
+          7.674282724644507,
+          6.1746073669643975,
+          10.697439322248814,
+          34.35046935194305,
+          35.46834786959055,
+          29.530188729496498,
+          3.1976161408583765,
+          17.807310765150643
+        ]
+      },
+      "S": {
+        "AP": 17.86715606100049,
+        "AP50": 38.10306914826741,
+        "AP75": 15.025088874701142,
+        "APeS": 7.958839405685839,
+        "classes": [
+          16.038303869723087,
+          7.602178138768786,
+          5.913652701195255,
+          10.776310007705469,
+          34.434472860059245,
+          35.56060239563842,
+          29.588358603896943,
+          3.176013642781307,
+          17.71451232923589
+        ]
+      }
+    }
+  },
+  "historical_commit": "33b741c35e2d3a2d267dae49b2159d3e57234022",
+  "draws": 1000,
+  "input_transfer": {
+    "key": {
+      "adapter": "6589352b9d4246bd7492b59b9fed2a518ff08060cab5aff3672e6e3f6fd88e83",
+      "config": {
+        "code": "e7d1f3d65c2262211d22feef0f7c95c1836a80a37992033719b2470df01f1148",
+        "seed": 42,
+        "micro": 8,
+        "effective": 16,
+        "train": 3344,
+        "tiles": 72760,
+        "validation": 512,
+        "val_tiles": 11136,
+        "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+        "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "torch": "2.8.0+cu128",
+        "tv": "0.23.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "protocol": "choice30-v1 / pilot30-v1 / fastdev512 converted / no EMA",
+        "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+        "workers": 4
+      }
+    },
+    "initial_steps": {
+      "Size": 4548,
+      "Half": 4548,
+      "LocalGate": 1270,
+      "SemGate": 0
+    },
+    "remaining_updates": 80594,
+    "enabled": false,
+    "trials": [
+      {
+        "arm": "Size",
+        "prefetch": false,
+        "seconds": 0.4744435981992865,
+        "tiles_per_second": 33.72371354725145,
+        "mean_queries": 500.0,
+        "allocated": 12.11130666732788,
+        "reserved": 12.2265625,
+        "final_free": 9.87347412109375,
+        "total": 23.6417236328125
+      },
+      {
+        "arm": "Size",
+        "prefetch": true,
+        "seconds": 0.4680481165254605,
+        "tiles_per_second": 34.184519571995,
+        "mean_queries": 500.0,
+        "allocated": 12.168544292449951,
+        "reserved": 12.265625,
+        "final_free": 9.83441162109375,
+        "total": 23.6417236328125
+      },
+      {
+        "arm": "SemGate",
+        "prefetch": true,
+        "seconds": 0.4693964109988883,
+        "tiles_per_second": 34.08632794177434,
+        "mean_queries": 500.0,
+        "allocated": 12.205550193786621,
+        "reserved": 12.306640625,
+        "final_free": 9.79339599609375,
+        "total": 23.6417236328125
+      },
+      {
+        "arm": "SemGate",
+        "prefetch": false,
+        "seconds": 0.47637752414884743,
+        "tiles_per_second": 33.586807078246395,
+        "mean_queries": 500.0,
+        "allocated": 12.14831256866455,
+        "reserved": 12.2265625,
+        "final_free": 9.87347412109375,
+        "total": 23.6417236328125
+      }
+    ],
+    "gain": 0.014068466201876628,
+    "projected_seconds_saved": 539.0366416140711,
+    "both_faster": true,
+    "headroom": true,
+    "elapsed_seconds": 106.06703470397042
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "left": "size",
+  "right": "fixed12",
+  "AP": {
+    "delta": 0.014588955566548378,
+    "ci95": [
+      -0.10512032826293768,
+      0.12095296857189813
+    ],
+    "valid": 1000
+  },
+  "APeS": {
+    "delta": 0.09919600430135844,
+    "ci95": [
+      -0.020599902374439205,
+      0.25194454735984917
+    ],
+    "valid": 966
+  },
+  "rule": "A",
+  "exploratory": true,
+  "source": "906e11b9184fee4d8d87c37c5f4cea951a4dcfbb",
+  "draws": 1000,
+  "old_contrasts_verified": 2
+}

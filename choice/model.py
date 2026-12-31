@@ -24,6 +24,18 @@ class ScaleChoice(nn.Module):
             nn.init.zeros_(self.selector[-1].weight)
             nn.init.zeros_(self.selector[-1].bias)
 
+    def context_map(self, a, b, d, index, unique):
+        # Original LocalGate and SemGate contexts on a common grid.
+        ctx = (
+            d.detach()
+            if self.mode == "semantic_gate"
+            else F.adaptive_avg_pool2d(a.detach(), d.shape[-2:])
+        )
+        return up(self.context(ctx), b).float()
+
+    def adjust_alpha(self, alpha, f):
+        return alpha
+
     def read(self, feats, f):
         a, b, _, d = feats
         n, _, h, w = b.shape
@@ -47,17 +59,13 @@ class ScaleChoice(nn.Module):
         else:
             # Both controls use 256 input channels at the same spatial resolution.
             # Only the selector context changes. Original G1 and P5 residual gate remain.
-            ctx = (
-                d.detach()
-                if self.mode == "semantic_gate"
-                else F.adaptive_avg_pool2d(a.detach(), d.shape[-2:])
-            )
-            ctx = up(self.context(ctx), b).float()
+            ctx = self.context_map(a, b, d, index, unique)
             two = per_cell.topk(2, dim=1).values
             margin = two[:, :1] - two[:, 1:]
             alpha = self.selector(torch.cat((ctx, peak, margin, logwh), 1)).float().sigmoid()
         # Detection gradient can reach the selector through grid_sample. It does
         # not alter center scores or width estimates through this route.
+        alpha = self.adjust_alpha(alpha, f)
         return p, peak, 12.0 * torch.exp2(alpha * logwh), alpha
 
     def forward(self, feats, f, tile):

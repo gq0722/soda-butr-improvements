@@ -37,12 +37,17 @@ from .protocol import (
 )
 
 
-def build(arm, weights=PRE, device="cuda"):
+def build(arm, weights=PRE, device="cuda", *, seed=SEED, interaction=None):
     # Attach the new interaction before constructing AdamW. The pre-existing
     # weights and the data/denoising RNG are identical across arms.
-    torch.manual_seed(SEED)
-    model = Pilot("Adapt", weights)
-    model.interact = ScaleChoice(model.interact, MODES[arm])
+    torch.manual_seed(seed)
+    model = Pilot("BUTR" if arm == "BUTR" else "Adapt", weights)
+    if arm != "BUTR":
+        model.interact = (
+            ScaleChoice(model.interact, MODES[arm])
+            if interaction is None
+            else interaction(model.interact)
+        )
     model.to(device)
     training(model)
     groups = [
@@ -54,7 +59,7 @@ def build(arm, weights=PRE, device="cuda"):
         weight_decay=0.000065,
         fused=device == "cuda",
     )
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)
     return model, criterion().to(device), opt
 
 
@@ -98,6 +103,8 @@ def telemetry(block):
 
 
 def validate(model, val, dest):
+    if not hasattr(model, "interact"):
+        return evaluate(model, val, MICRO, WORKERS, dest)
     block = model.interact
     sums = []
 
@@ -124,7 +131,7 @@ def validate(model, val, dest):
         block.last_stats = None
 
 
-def epoch_run(root, arm, epoch, cfg, train, val, order):
+def epoch_run(root, arm, epoch, cfg, train, val, order, *, factory=None):
     dest = root / arm / f"e{epoch}"
     dest.mkdir(parents=True, exist_ok=True)
     if (dest / "done.json").exists():
@@ -139,7 +146,7 @@ def epoch_run(root, arm, epoch, cfg, train, val, order):
     snap = folder / f"epoch-{epoch:02d}.pt"
     src = next((p for p in (snap, last, folder / f"epoch-{epoch - 1:02d}.pt") if p.is_file()), None)
     key = dict(cfg, arm=arm)
-    state = build(arm)
+    state = (factory or build)(arm)
     model, _, opt = state
     step = restore(src, model, opt, key, "cuda") if src else 0
     first, end = (epoch - 1) * STEPS, epoch * STEPS
@@ -155,11 +162,12 @@ def epoch_run(root, arm, epoch, cfg, train, val, order):
     tic = time.monotonic()
     if step < end:
         for batch in make_loader(train, order[(step - first) * 16 :], WORKERS, 16):
-            block = model.interact
-            block.observe = step + 1 in (1, 10, 100, 500, end)
+            block = getattr(model, "interact", None)
+            if block is not None:
+                block.observe = step + 1 in (1, 10, 100, 500, end)
             record = update(state, batch, train.sizes, MICRO, step)
             step += 1
-            if block.observe:
+            if block is not None and block.observe:
                 diagnostics[str(step)] = telemetry(block)
                 block.observe = False
                 block.last_stats = None
@@ -200,7 +208,7 @@ def epoch_run(root, arm, epoch, cfg, train, val, order):
         prediction_sha256={g: digest(dest / f"predictions_{g}.json") for g in ("A", "S")},
     )
     write_json(dest / "done.json", report)
-    print("EVAL_DONE", arm, epoch, report["metrics"]["A"], report["selection"])
+    print("EVAL_DONE", arm, epoch, report["metrics"]["A"], report.get("selection"))
 
 
 def release():

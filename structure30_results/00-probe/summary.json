@@ -1,0 +1,232 @@
+{
+  "stage": "00-probe",
+  "source_sha": "6db7f470eddb0835ed2547e3f4456b6afa5440f0",
+  "config": {
+    "code": "06d6916dba8ae291d0a3836925e6e79e6e80467a1ff8392ea8b928d8ba3fd3e5",
+    "seed": 44,
+    "micro": 8,
+    "effective": 16,
+    "train": 3344,
+    "tiles": 72760,
+    "validation": 512,
+    "val_tiles": 11136,
+    "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+    "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+    "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+    "torch": "2.8.0+cu128",
+    "tv": "0.23.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "protocol": "struct30-v1 / eight spatial neighbors incl self / no EMA / converted labels",
+    "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+    "workers": 4,
+    "study": "20fe3b15b3ddc817338ecd9bd2f51bdd183f6eb2cd69ddba4a506c0affe0c554",
+    "train_order": "reverse 2x2 scan; shuffle fixed groups of 8; all tiles + 8 pad",
+    "train_layout": "62ea01fd47fea235a7d60f4537bb02295a7cd17f64078eecd48c65f24ab08be3",
+    "dev_layout": "3d54612c75dc454b63ad75c61f152e65eab57ec520724ffa4e1fe274da5650c8",
+    "tile": 800,
+    "stride": 650,
+    "lr": [
+      2e-05,
+      0.0002
+    ],
+    "steps_per_epoch": 4548,
+    "metrics": "A primary, S separate / 1000 image pairs"
+  },
+  "seeds": [
+    44,
+    45
+  ],
+  "primary": "ABC minus R at e5, original-image NMS AP. APeS secondary. Converted labels.",
+  "coverage": {
+    "train": {
+      "images": 3344,
+      "tiles": 72760,
+      "empty": 57328,
+      "all_instances": 72814,
+      "tiny_views": 6678,
+      "paired_tiny_views": 4142,
+      "cut_tiny_views": 271,
+      "paired_cut_tiny_views": 203,
+      "paired_center_visible": 4089,
+      "tiny_boxes": 3340,
+      "center_visible_boxes": 1674
+    },
+    "dev": {
+      "images": 512,
+      "tiles": 11136,
+      "empty": 8828,
+      "all_instances": 10958,
+      "tiny_views": 1067,
+      "paired_tiny_views": 723,
+      "cut_tiny_views": 40,
+      "paired_cut_tiny_views": 34,
+      "paired_center_visible": 713,
+      "tiny_boxes": 510,
+      "center_visible_boxes": 287
+    }
+  },
+  "probes": {
+    "R": {
+      "measured_steps": 50,
+      "warmup": 3,
+      "positive_rows": 804,
+      "max_batch_mean_queries": 500.0,
+      "seconds_per_update": 0.4292532648006454,
+      "seconds_per_tile": 0.007909363579965429,
+      "raw_epoch_minutes": 34.0053753523305,
+      "planning_minutes": [
+        42.10618165518007,
+        53.907256725646185
+      ],
+      "allocated_GiB": 11.331578731536865,
+      "reserved_GiB": 11.6171875,
+      "gpu_GiB": 23.6417236328125,
+      "headroom_ok": true,
+      "key": {
+        "code": "06d6916dba8ae291d0a3836925e6e79e6e80467a1ff8392ea8b928d8ba3fd3e5",
+        "seed": 44,
+        "micro": 8,
+        "effective": 16,
+        "train": 3344,
+        "tiles": 72760,
+        "validation": 512,
+        "val_tiles": 11136,
+        "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+        "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "torch": "2.8.0+cu128",
+        "tv": "0.23.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "protocol": "struct30-v1 / eight spatial neighbors incl self / no EMA / converted labels",
+        "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+        "workers": 4,
+        "study": "20fe3b15b3ddc817338ecd9bd2f51bdd183f6eb2cd69ddba4a506c0affe0c554",
+        "train_order": "reverse 2x2 scan; shuffle fixed groups of 8; all tiles + 8 pad",
+        "train_layout": "62ea01fd47fea235a7d60f4537bb02295a7cd17f64078eecd48c65f24ab08be3",
+        "dev_layout": "3d54612c75dc454b63ad75c61f152e65eab57ec520724ffa4e1fe274da5650c8",
+        "tile": 800,
+        "stride": 650,
+        "lr": [
+          2e-05,
+          0.0002
+        ],
+        "steps_per_epoch": 4548,
+        "metrics": "A primary, S separate / 1000 image pairs",
+        "arm": "R",
+        "steps": 50
+      }
+    },
+    "ABC": {
+      "measured_steps": 50,
+      "warmup": 3,
+      "positive_rows": 804,
+      "max_batch_mean_queries": 500.0,
+      "seconds_per_update": 0.47298316505970434,
+      "seconds_per_tile": 0.008694774453761055,
+      "raw_epoch_minutes": 37.46587405014364,
+      "planning_minutes": [
+        46.08575515766518,
+        58.57892996769392
+      ],
+      "allocated_GiB": 12.339567184448242,
+      "reserved_GiB": 12.603515625,
+      "gpu_GiB": 23.6417236328125,
+      "headroom_ok": true,
+      "key": {
+        "code": "06d6916dba8ae291d0a3836925e6e79e6e80467a1ff8392ea8b928d8ba3fd3e5",
+        "seed": 44,
+        "micro": 8,
+        "effective": 16,
+        "train": 3344,
+        "tiles": 72760,
+        "validation": 512,
+        "val_tiles": 11136,
+        "split": "45abe5fd9ee1fa6ee0278b33368fa4114e8612d6cef17d1e258bdf7ee6e09d13",
+        "images": "3d4f55284fc6edc4e13bf30d3f92f42c8fd93be818856c6aa2dbdfbbe827201d",
+        "pretrained": "e7300227f028890700dbcf5cc05bbad2247f9745986e3c418a80ec3a33a3de7b",
+        "torch": "2.8.0+cu128",
+        "tv": "0.23.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "protocol": "struct30-v1 / eight spatial neighbors incl self / no EMA / converted labels",
+        "parent": "c85f453c8113b788fcb04492522bb409c8dfd03cd0c534b48ecd12e79bb0a51a",
+        "workers": 4,
+        "study": "20fe3b15b3ddc817338ecd9bd2f51bdd183f6eb2cd69ddba4a506c0affe0c554",
+        "train_order": "reverse 2x2 scan; shuffle fixed groups of 8; all tiles + 8 pad",
+        "train_layout": "62ea01fd47fea235a7d60f4537bb02295a7cd17f64078eecd48c65f24ab08be3",
+        "dev_layout": "3d54612c75dc454b63ad75c61f152e65eab57ec520724ffa4e1fe274da5650c8",
+        "tile": 800,
+        "stride": 650,
+        "lr": [
+          2e-05,
+          0.0002
+        ],
+        "steps_per_epoch": 4548,
+        "metrics": "A primary, S separate / 1000 image pairs",
+        "arm": "ABC",
+        "steps": 50
+      }
+    }
+  },
+  "forecast_hours": {
+    "00-probe": [
+      0.0,
+      0.0
+    ],
+    "01-first": [
+      1.47,
+      1.87
+    ],
+    "02-trend": [
+      4.41,
+      5.62
+    ],
+    "03-pair44": [
+      7.48,
+      9.71
+    ],
+    "04-pair45": [
+      14.97,
+      19.41
+    ],
+    "04b-valpair": [
+      16.29,
+      21.82
+    ],
+    "05-single44": [
+      28.11,
+      37.17
+    ],
+    "06-single45": [
+      39.93,
+      52.51
+    ],
+    "07-aux": [
+      47.65,
+      62.41
+    ],
+    "08-val5017": [
+      51.77,
+      69.84
+    ],
+    "09-double44": [
+      63.34,
+      84.68
+    ],
+    "10-double45": [
+      74.91,
+      99.53
+    ],
+    "11-long44": [
+      82.26,
+      108.9
+    ],
+    "12-long45": [
+      89.61,
+      118.27
+    ]
+  },
+  "epochs_completed": 0,
+  "records": [],
+  "elapsed_hours": 0.0644992403851615,
+  "validation_summary": null
+}

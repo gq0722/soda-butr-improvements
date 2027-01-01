@@ -25,7 +25,17 @@ def publish(root, repo=HERE.parent, *, experiment=None):
         RESULT_FILES,
         "Report scale-choice30 seed42 four-arm e5 and paired diagnostics",
     )
-    if experiment is not None:
+    if experiment is not None and experiment.startswith("struct30-"):
+        from structure30.plan import FILES, STAGES
+
+        stage = experiment.removeprefix("struct30-")
+        require(stage in STAGES, "unexpected structure30 stage")
+        branch = "refs/heads/results/" + experiment
+        dest = "structure30_results/" + stage + "/"
+        archive = experiment + ".zip"
+        files = FILES
+        title = "Report structure30 " + stage + " matched training and controls"
+    elif experiment is not None:
         require(
             experiment
             in (
@@ -72,6 +82,7 @@ def publish(root, repo=HERE.parent, *, experiment=None):
                 "--",
                 "choice",
                 "replication",
+                "structure30",
                 "pilot",
                 "diagnose",
                 "src",

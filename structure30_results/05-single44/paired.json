@@ -1,0 +1,2632 @@
+{
+  "fastdev": {
+    "44": {
+      "1": {
+        "arms": {
+          "R": {
+            "curves": {
+              "10": {
+                "threshold": 0.2958398759365082,
+                "fp_per_image": 9.947265625,
+                "recall": 55.63557796182931,
+                "tiny_recall": 33.72549019607843
+              },
+              "20": {
+                "threshold": 0.2240554392337799,
+                "fp_per_image": 19.61328125,
+                "recall": 62.36946344976594,
+                "tiny_recall": 41.96078431372549
+              },
+              "25": {
+                "threshold": 0.2030746340751648,
+                "fp_per_image": 24.564453125,
+                "recall": 64.09794742527907,
+                "tiny_recall": 43.92156862745098
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 59.92077781778898,
+              "fp_per_image_iou50_at_025": 15.142578125,
+              "tiny_recall50_at_025": 39.411764705882355
+            }
+          },
+          "ABC": {
+            "curves": {
+              "10": {
+                "threshold": 0.28937169909477234,
+                "fp_per_image": 9.98828125,
+                "recall": 57.364061937342456,
+                "tiny_recall": 34.31372549019608
+              },
+              "20": {
+                "threshold": 0.2186693549156189,
+                "fp_per_image": 19.951171875,
+                "recall": 64.58408354339215,
+                "tiny_recall": 42.15686274509804
+              },
+              "25": {
+                "threshold": 0.19930799305438995,
+                "fp_per_image": 24.83203125,
+                "recall": 66.52862801584443,
+                "tiny_recall": 46.27450980392157
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 61.613251710478934,
+              "fp_per_image_iou50_at_025": 14.392578125,
+              "tiny_recall50_at_025": 38.431372549019606
+            }
+          }
+        },
+        "pairs": [
+          {
+            "left": "ABC",
+            "right": "R",
+            "AP": {
+              "delta": 0.6255786084625754,
+              "ci95": [
+                0.1402500349612926,
+                1.3653711976749452
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 0.6157687037317103,
+              "ci95": [
+                -0.5559210336945543,
+                1.8561571260153085
+              ],
+              "valid": 966
+            }
+          }
+        ],
+        "factorial": {}
+      },
+      "3": {
+        "arms": {
+          "R": {
+            "curves": {
+              "10": {
+                "threshold": 0.29098087549209595,
+                "fp_per_image": 9.98828125,
+                "recall": 62.76557436082103,
+                "tiny_recall": 38.8235294117647
+              },
+              "20": {
+                "threshold": 0.21601155400276184,
+                "fp_per_image": 19.91796875,
+                "recall": 70.02160604969391,
+                "tiny_recall": 48.431372549019606
+              },
+              "25": {
+                "threshold": 0.19436779618263245,
+                "fp_per_image": 24.978515625,
+                "recall": 71.91213539791141,
+                "tiny_recall": 49.80392156862745
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 66.43860280878646,
+              "fp_per_image_iou50_at_025": 14.33203125,
+              "tiny_recall50_at_025": 43.72549019607843
+            }
+          },
+          "ABC": {
+            "curves": {
+              "10": {
+                "threshold": 0.28537195920944214,
+                "fp_per_image": 9.9453125,
+                "recall": 62.38746849117753,
+                "tiny_recall": 41.372549019607845
+              },
+              "20": {
+                "threshold": 0.2107662856578827,
+                "fp_per_image": 19.740234375,
+                "recall": 70.12963629816349,
+                "tiny_recall": 51.1764705882353
+              },
+              "25": {
+                "threshold": 0.19072403013706207,
+                "fp_per_image": 24.5703125,
+                "recall": 72.12819589485056,
+                "tiny_recall": 53.529411764705884
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 66.00648181490817,
+              "fp_per_image_iou50_at_025": 13.486328125,
+              "tiny_recall50_at_025": 45.68627450980392
+            }
+          }
+        },
+        "pairs": [
+          {
+            "left": "ABC",
+            "right": "R",
+            "AP": {
+              "delta": -0.9905065900047099,
+              "ci95": [
+                -1.9384438725763724,
+                -0.06131899444383615
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": -0.7479959024664646,
+              "ci95": [
+                -2.244011853318206,
+                0.38477926524046746
+              ],
+              "valid": 966
+            }
+          }
+        ],
+        "factorial": {}
+      },
+      "5": {
+        "arms": {
+          "R": {
+            "curves": {
+              "10": {
+                "threshold": 0.3259495198726654,
+                "fp_per_image": 9.9765625,
+                "recall": 63.395750810226865,
+                "tiny_recall": 39.01960784313726
+              },
+              "20": {
+                "threshold": 0.23792988061904907,
+                "fp_per_image": 19.951171875,
+                "recall": 69.51746489016925,
+                "tiny_recall": 49.01960784313726
+              },
+              "25": {
+                "threshold": 0.2133771777153015,
+                "fp_per_image": 24.796875,
+                "recall": 71.17392870003602,
+                "tiny_recall": 50.588235294117645
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 68.9413035649982,
+              "fp_per_image_iou50_at_025": 18.048828125,
+              "tiny_recall50_at_025": 48.23529411764706
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 2.5145083179351877
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 1.9180931185860066
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 5.957515311595897
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 12.015276559394456
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 15.41869856352766
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 14.77362713863338
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 3.0750313262241424
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 2.5277251989904874
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 141
+              },
+              "other": {
+                "n": 223,
+                "hit": 109
+              }
+            }
+          },
+          "ABC": {
+            "curves": {
+              "10": {
+                "threshold": 0.30985841155052185,
+                "fp_per_image": 9.98046875,
+                "recall": 63.6478213899892,
+                "tiny_recall": 40.19607843137255
+              },
+              "20": {
+                "threshold": 0.22953522205352783,
+                "fp_per_image": 19.841796875,
+                "recall": 69.93158084263594,
+                "tiny_recall": 47.05882352941177
+              },
+              "25": {
+                "threshold": 0.20689405500888824,
+                "fp_per_image": 24.955078125,
+                "recall": 71.66006481814908,
+                "tiny_recall": 49.21568627450981
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 68.1850918257112,
+              "fp_per_image_iou50_at_025": 16.36328125,
+              "tiny_recall50_at_025": 44.11764705882353
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 5.486185747240415
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 4.438274596690437
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 12.507527629276249
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 13.57318494740244
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 16.315154115029
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 17.322115749117938
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 5.766425241242023
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 1.705170517051705
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 145
+              },
+              "other": {
+                "n": 223,
+                "hit": 95
+              }
+            }
+          },
+          "ABC_off": {
+            "curves": {
+              "10": {
+                "threshold": 0.31742626428604126,
+                "fp_per_image": 9.99609375,
+                "recall": 63.665826431400795,
+                "tiny_recall": 39.01960784313726
+              },
+              "20": {
+                "threshold": 0.23651622235774994,
+                "fp_per_image": 19.955078125,
+                "recall": 70.00360100828232,
+                "tiny_recall": 46.470588235294116
+              },
+              "25": {
+                "threshold": 0.2133771777153015,
+                "fp_per_image": 24.849609375,
+                "recall": 71.6060496939143,
+                "tiny_recall": 48.8235294117647
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 68.9413035649982,
+              "fp_per_image_iou50_at_025": 17.505859375,
+              "tiny_recall50_at_025": 45.294117647058826
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 4.834120980293204
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 4.449695423262834
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 11.068406840684071
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 13.444397373856289
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 16.647783176866234
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 17.26813779547838
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 5.178431585443815
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 1.8745874587458744
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 144
+              },
+              "other": {
+                "n": 223,
+                "hit": 93
+              }
+            }
+          },
+          "ABC_self": {
+            "curves": {
+              "10": {
+                "threshold": 0.3199707269668579,
+                "fp_per_image": 9.98828125,
+                "recall": 63.737846597047174,
+                "tiny_recall": 39.6078431372549
+              },
+              "20": {
+                "threshold": 0.23792988061904907,
+                "fp_per_image": 19.896484375,
+                "recall": 69.98559596687072,
+                "tiny_recall": 46.666666666666664
+              },
+              "25": {
+                "threshold": 0.21601155400276184,
+                "fp_per_image": 24.607421875,
+                "recall": 71.6060496939143,
+                "tiny_recall": 49.411764705882355
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 69.08534389629096,
+              "fp_per_image_iou50_at_025": 17.81640625,
+              "tiny_recall50_at_025": 45.490196078431374
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 5.751042415174373
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 4.2203280478423775
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 11.484655608417984
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 14.014889972630613
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 16.672133452127177
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 17.269918406023397
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 5.071234529904636
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 1.8745874587458744
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 146
+              },
+              "other": {
+                "n": 223,
+                "hit": 92
+              }
+            }
+          },
+          "A": {
+            "curves": {
+              "10": {
+                "threshold": 0.2766905128955841,
+                "fp_per_image": 9.994140625,
+                "recall": 63.971912135397915,
+                "tiny_recall": 44.11764705882353
+              },
+              "20": {
+                "threshold": 0.20055769383907318,
+                "fp_per_image": 19.93359375,
+                "recall": 70.4537270435722,
+                "tiny_recall": 54.90196078431372
+              },
+              "25": {
+                "threshold": 0.18010666966438293,
+                "fp_per_image": 24.861328125,
+                "recall": 72.27223622614332,
+                "tiny_recall": 57.64705882352941
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 66.06049693914296,
+              "fp_per_image_iou50_at_025": 12.490234375,
+              "tiny_recall50_at_025": 47.64705882352941
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 1.9962937377501722
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 8.01980198019802
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 14.444837340876944
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 11.198336574906124
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 14.88111267005445
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 16.51030276832941
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 3.5937398942560654
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 3.571899473750528
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 163
+              },
+              "other": {
+                "n": 223,
+                "hit": 117
+              }
+            }
+          },
+          "A_flat": {
+            "curves": {
+              "10": {
+                "threshold": 0.27904197573661804,
+                "fp_per_image": 9.943359375,
+                "recall": 63.93590205257472,
+                "tiny_recall": 44.11764705882353
+              },
+              "20": {
+                "threshold": 0.20434190332889557,
+                "fp_per_image": 19.94140625,
+                "recall": 70.57976233345337,
+                "tiny_recall": 55.294117647058826
+              },
+              "25": {
+                "threshold": 0.18359363079071045,
+                "fp_per_image": 24.630859375,
+                "recall": 72.07418077061577,
+                "tiny_recall": 57.84313725490196
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 66.3305725603169,
+              "fp_per_image_iou50_at_025": 12.806640625,
+              "tiny_recall50_at_025": 48.627450980392155
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 1.9914123669914428
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 7.574257425742574
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 13.253835273637256
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 11.159613031279946
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 15.193416186993565
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 16.51088027364542
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 4.15013755430949
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 3.693411624965649
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 162
+              },
+              "other": {
+                "n": 223,
+                "hit": 120
+              }
+            }
+          },
+          "A_uniform": {
+            "curves": {
+              "10": {
+                "threshold": 0.2759094536304474,
+                "fp_per_image": 9.97265625,
+                "recall": 64.0439323010443,
+                "tiny_recall": 44.11764705882353
+              },
+              "20": {
+                "threshold": 0.20055769383907318,
+                "fp_per_image": 19.81640625,
+                "recall": 70.4717320849838,
+                "tiny_recall": 55.09803921568628
+              },
+              "25": {
+                "threshold": 0.17895588278770447,
+                "fp_per_image": 24.83203125,
+                "recall": 72.3982715160245,
+                "tiny_recall": 58.431372549019606
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 65.95246669067339,
+              "fp_per_image_iou50_at_025": 12.3984375,
+              "tiny_recall50_at_025": 47.254901960784316
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 1.9101653263153613
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 7.574257425742574
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 14.083082221265604
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 11.193045303576831
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 14.799514440133834
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 16.714575379033096
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 3.640346367710528
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 3.4177121128261896
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 163
+              },
+              "other": {
+                "n": 223,
+                "hit": 118
+              }
+            }
+          },
+          "B": {
+            "curves": {
+              "10": {
+                "threshold": 0.2958398759365082,
+                "fp_per_image": 9.96484375,
+                "recall": 62.62153402952827,
+                "tiny_recall": 43.333333333333336
+              },
+              "20": {
+                "threshold": 0.22135066986083984,
+                "fp_per_image": 19.6953125,
+                "recall": 68.77925819229384,
+                "tiny_recall": 50.78431372549019
+              },
+              "25": {
+                "threshold": 0.1980641782283783,
+                "fp_per_image": 24.962890625,
+                "recall": 70.50774216780698,
+                "tiny_recall": 52.549019607843135
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 66.51062297443283,
+              "fp_per_image_iou50_at_025": 15.060546875,
+              "tiny_recall50_at_025": 47.84313725490196
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 2.5792477997496963
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 6.435643564356436
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 20.905469118340406
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 13.754555875090308
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 17.192512815682527
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 17.53844037951436
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 1.5589234821083418
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 7.890371996383312
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 150
+              },
+              "other": {
+                "n": 223,
+                "hit": 109
+              }
+            }
+          },
+          "B_noside": {
+            "curves": {
+              "10": {
+                "threshold": 0.29421496391296387,
+                "fp_per_image": 9.94140625,
+                "recall": 62.71155923658625,
+                "tiny_recall": 43.72549019607843
+              },
+              "20": {
+                "threshold": 0.22000710666179657,
+                "fp_per_image": 19.921875,
+                "recall": 68.83327331652863,
+                "tiny_recall": 50.78431372549019
+              },
+              "25": {
+                "threshold": 0.1980641782283783,
+                "fp_per_image": 24.6015625,
+                "recall": 70.417716960749,
+                "tiny_recall": 52.94117647058823
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 66.45660785019805,
+              "fp_per_image_iou50_at_025": 14.859375,
+              "tiny_recall50_at_025": 48.03921568627451
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 1.6316392840198257
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 7.128712871287129
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 20.603993626661683
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 13.394681014958422
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 17.425838851122336
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 17.518391136740917
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 1.6978448942917228
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 5.13036303630363
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 149
+              },
+              "other": {
+                "n": 223,
+                "hit": 110
+              }
+            }
+          },
+          "C": {
+            "curves": {
+              "10": {
+                "threshold": 0.3065270483493805,
+                "fp_per_image": 9.93359375,
+                "recall": 62.71155923658625,
+                "tiny_recall": 39.01960784313726
+              },
+              "20": {
+                "threshold": 0.2240554392337799,
+                "fp_per_image": 19.955078125,
+                "recall": 68.9413035649982,
+                "tiny_recall": 47.84313725490196
+              },
+              "25": {
+                "threshold": 0.20055769383907318,
+                "fp_per_image": 24.9453125,
+                "recall": 70.74180770615773,
+                "tiny_recall": 50.3921568627451
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 66.70867842996039,
+              "fp_per_image_iou50_at_025": 15.814453125,
+              "tiny_recall50_at_025": 45.490196078431374
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 0.6915155346885988
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 5.841584158415841
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 12.778984350047907
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 11.09828704898881
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 13.242707823428336
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 16.77152252832669
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 4.28839901959987
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 4.957989060056619
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 135
+              },
+              "other": {
+                "n": 223,
+                "hit": 109
+              }
+            }
+          },
+          "C_off": {
+            "curves": {
+              "10": {
+                "threshold": 0.308190256357193,
+                "fp_per_image": 9.94140625,
+                "recall": 62.801584443644224,
+                "tiny_recall": 39.21568627450981
+              },
+              "20": {
+                "threshold": 0.22815649211406708,
+                "fp_per_image": 19.892578125,
+                "recall": 68.83327331652863,
+                "tiny_recall": 47.84313725490196
+              },
+              "25": {
+                "threshold": 0.20434190332889557,
+                "fp_per_image": 24.884765625,
+                "recall": 70.79582283039251,
+                "tiny_recall": 50.19607843137255
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 67.15880446525027,
+              "fp_per_image_iou50_at_025": 16.2421875,
+              "tiny_recall50_at_025": 45.490196078431374
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 0.7865765566963151
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 5.841584158415841
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 12.943724807263335
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 12.035867718377428
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 14.718325701381106
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 17.428800994348002
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 4.204934294817815
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 3.2134495500832134
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 135
+              },
+              "other": {
+                "n": 223,
+                "hit": 109
+              }
+            }
+          },
+          "C_self": {
+            "curves": {
+              "10": {
+                "threshold": 0.31153160333633423,
+                "fp_per_image": 9.986328125,
+                "recall": 62.89160965070219,
+                "tiny_recall": 39.01960784313726
+              },
+              "20": {
+                "threshold": 0.22953522205352783,
+                "fp_per_image": 19.935546875,
+                "recall": 68.83327331652863,
+                "tiny_recall": 47.84313725490196
+              },
+              "25": {
+                "threshold": 0.20561504364013672,
+                "fp_per_image": 24.955078125,
+                "recall": 70.63377745768815,
+                "tiny_recall": 50.588235294117645
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 67.23082463089665,
+              "fp_per_image_iou50_at_025": 16.642578125,
+              "tiny_recall50_at_025": 45.68627450980392
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 0.7579975936403361
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 5.841584158415841
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 14.370921373073761
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 12.063823977555348
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 14.595669902234523
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 17.410757483340113
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 4.138332554692767
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 3.4267907010481258
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 138
+              },
+              "other": {
+                "n": 223,
+                "hit": 106
+              }
+            }
+          }
+        },
+        "pairs": [
+          {
+            "left": "ABC",
+            "right": "R",
+            "AP": {
+              "delta": 1.2183586036089906,
+              "ci95": [
+                0.43854654425355316,
+                2.0988316094954556
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 2.3641953760203744,
+              "ci95": [
+                0.3269265561987277,
+                3.4727601363219254
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 121,
+                "left_only": 24,
+                "right_only": 20,
+                "neither": 122,
+                "delta_recall_pp": 1.3937282229965158
+              },
+              "other": {
+                "n": 223,
+                "both": 81,
+                "left_only": 14,
+                "right_only": 28,
+                "neither": 100,
+                "delta_recall_pp": -6.278026905829597
+              }
+            }
+          },
+          {
+            "left": "A",
+            "right": "R",
+            "AP": {
+              "delta": 1.0056308383606876,
+              "ci95": [
+                0.03766130047420149,
+                2.025286928509761
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 2.0019811131543097,
+              "ci95": [
+                -1.9745081515749558,
+                3.2545876217387595
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 125,
+                "left_only": 38,
+                "right_only": 16,
+                "neither": 108,
+                "delta_recall_pp": 7.665505226480836
+              },
+              "other": {
+                "n": 223,
+                "both": 94,
+                "left_only": 23,
+                "right_only": 15,
+                "neither": 91,
+                "delta_recall_pp": 3.587443946188341
+              }
+            }
+          },
+          {
+            "left": "B",
+            "right": "R",
+            "AP": {
+              "delta": 0.9792571734936111,
+              "ci95": [
+                0.07311879703312406,
+                1.8338851321305218
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 3.7068361870422706,
+              "ci95": [
+                0.6357170415308673,
+                5.367106074986285
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 123,
+                "left_only": 27,
+                "right_only": 18,
+                "neither": 119,
+                "delta_recall_pp": 3.1358885017421603
+              },
+              "other": {
+                "n": 223,
+                "both": 87,
+                "left_only": 22,
+                "right_only": 22,
+                "neither": 92,
+                "delta_recall_pp": 0.0
+              }
+            }
+          },
+          {
+            "left": "C",
+            "right": "R",
+            "AP": {
+              "delta": 1.835609699025003,
+              "ci95": [
+                0.9689833120063137,
+                2.7256304817074644
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 1.4338142485831842,
+              "ci95": [
+                -1.2163863524485845,
+                2.927571762325058
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 114,
+                "left_only": 21,
+                "right_only": 27,
+                "neither": 125,
+                "delta_recall_pp": -2.0905923344947737
+              },
+              "other": {
+                "n": 223,
+                "both": 90,
+                "left_only": 19,
+                "right_only": 19,
+                "neither": 95,
+                "delta_recall_pp": 0.0
+              }
+            }
+          },
+          {
+            "left": "ABC",
+            "right": "ABC_off",
+            "AP": {
+              "delta": -0.2283360473695275,
+              "ci95": [
+                -0.4173457653054344,
+                -0.03296074329110493
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 0.2935597385524389,
+              "ci95": [
+                -0.2256569841384034,
+                0.7350560357618219
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 139,
+                "left_only": 6,
+                "right_only": 5,
+                "neither": 137,
+                "delta_recall_pp": 0.34843205574912894
+              },
+              "other": {
+                "n": 223,
+                "both": 93,
+                "left_only": 2,
+                "right_only": 0,
+                "neither": 128,
+                "delta_recall_pp": 0.8968609865470852
+              }
+            }
+          },
+          {
+            "left": "C",
+            "right": "C_off",
+            "AP": {
+              "delta": -0.37895243849158433,
+              "ci95": [
+                -0.7182256086275792,
+                -0.10127426876181662
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": -0.18778428222879562,
+              "ci95": [
+                -0.811173155793798,
+                0.6689117962089148
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 129,
+                "left_only": 6,
+                "right_only": 6,
+                "neither": 146,
+                "delta_recall_pp": 0.0
+              },
+              "other": {
+                "n": 223,
+                "both": 107,
+                "left_only": 2,
+                "right_only": 2,
+                "neither": 112,
+                "delta_recall_pp": 0.0
+              }
+            }
+          },
+          {
+            "left": "ABC",
+            "right": "ABC_self",
+            "AP": {
+              "delta": -0.10153736247312395,
+              "ci95": [
+                -0.2816060136824808,
+                0.061634870829009994
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 0.09440608152297081,
+              "ci95": [
+                -0.34621641502525935,
+                0.4917164917098036
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 140,
+                "left_only": 5,
+                "right_only": 6,
+                "neither": 136,
+                "delta_recall_pp": -0.34843205574912894
+              },
+              "other": {
+                "n": 223,
+                "both": 92,
+                "left_only": 3,
+                "right_only": 0,
+                "neither": 128,
+                "delta_recall_pp": 1.345291479820628
+              }
+            }
+          },
+          {
+            "left": "C",
+            "right": "C_self",
+            "AP": {
+              "delta": -0.3104615194259175,
+              "ci95": [
+                -0.6278169702632999,
+                0.012977118115179006
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": -0.36686102755601624,
+              "ci95": [
+                -1.0218442815955309,
+                0.5464639896700063
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 130,
+                "left_only": 5,
+                "right_only": 8,
+                "neither": 144,
+                "delta_recall_pp": -1.0452961672473868
+              },
+              "other": {
+                "n": 223,
+                "both": 106,
+                "left_only": 3,
+                "right_only": 0,
+                "neither": 114,
+                "delta_recall_pp": 1.345291479820628
+              }
+            }
+          },
+          {
+            "left": "A",
+            "right": "A_flat",
+            "AP": {
+              "delta": 0.09371938110390943,
+              "ci95": [
+                -0.06960363790868236,
+                0.34524212672058546
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 0.08617008781954638,
+              "ci95": [
+                -0.28656971512604756,
+                1.276125156026396
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 161,
+                "left_only": 2,
+                "right_only": 1,
+                "neither": 123,
+                "delta_recall_pp": 0.34843205574912894
+              },
+              "other": {
+                "n": 223,
+                "both": 116,
+                "left_only": 1,
+                "right_only": 4,
+                "neither": 102,
+                "delta_recall_pp": -1.345291479820628
+              }
+            }
+          },
+          {
+            "left": "A",
+            "right": "A_uniform",
+            "AP": {
+              "delta": -0.07536605313058331,
+              "ci95": [
+                -0.22697041442442237,
+                0.07925365128053599
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 0.11045323293970988,
+              "ci95": [
+                -0.26022894311253886,
+                0.33893987677288306
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 162,
+                "left_only": 1,
+                "right_only": 1,
+                "neither": 123,
+                "delta_recall_pp": 0.0
+              },
+              "other": {
+                "n": 223,
+                "both": 117,
+                "left_only": 0,
+                "right_only": 1,
+                "neither": 105,
+                "delta_recall_pp": -0.4484304932735426
+              }
+            }
+          },
+          {
+            "left": "B",
+            "right": "B_noside",
+            "AP": {
+              "delta": 0.06676020002072391,
+              "ci95": [
+                -0.17692590013063098,
+                0.34659113643195816
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 0.4154625394799645,
+              "ci95": [
+                0.026041980868450443,
+                0.880599708937859
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 147,
+                "left_only": 3,
+                "right_only": 2,
+                "neither": 135,
+                "delta_recall_pp": 0.34843205574912894
+              },
+              "other": {
+                "n": 223,
+                "both": 109,
+                "left_only": 0,
+                "right_only": 1,
+                "neither": 113,
+                "delta_recall_pp": -0.4484304932735426
+              }
+            }
+          },
+          {
+            "left": "ABC_off",
+            "right": "R",
+            "AP": {
+              "delta": 1.4466946509785181,
+              "ci95": [
+                0.6563548747955157,
+                2.3396885104135925
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 2.0706356374679356,
+              "ci95": [
+                0.2537917507276408,
+                3.1321989050212053
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 117,
+                "left_only": 27,
+                "right_only": 24,
+                "neither": 119,
+                "delta_recall_pp": 1.0452961672473868
+              },
+              "other": {
+                "n": 223,
+                "both": 80,
+                "left_only": 13,
+                "right_only": 29,
+                "neither": 101,
+                "delta_recall_pp": -7.174887892376682
+              }
+            }
+          },
+          {
+            "left": "C_off",
+            "right": "R",
+            "AP": {
+              "delta": 2.2145621375165874,
+              "ci95": [
+                1.3069488599574903,
+                3.2147355779374207
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": 1.6215985308119798,
+              "ci95": [
+                -1.046783529544402,
+                3.12396897742127
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 114,
+                "left_only": 21,
+                "right_only": 27,
+                "neither": 125,
+                "delta_recall_pp": -2.0905923344947737
+              },
+              "other": {
+                "n": 223,
+                "both": 89,
+                "left_only": 20,
+                "right_only": 20,
+                "neither": 94,
+                "delta_recall_pp": 0.0
+              }
+            }
+          }
+        ],
+        "factorial": {}
+      }
+    },
+    "45": {
+      "5": {
+        "arms": {
+          "R": {
+            "curves": {
+              "10": {
+                "threshold": 0.32766830921173096,
+                "fp_per_image": 9.978515625,
+                "recall": 63.431760893050054,
+                "tiny_recall": 39.80392156862745
+              },
+              "20": {
+                "threshold": 0.23792988061904907,
+                "fp_per_image": 19.849609375,
+                "recall": 69.6975153042852,
+                "tiny_recall": 49.21568627450981
+              },
+              "25": {
+                "threshold": 0.2133771777153015,
+                "fp_per_image": 24.830078125,
+                "recall": 71.40799423838675,
+                "tiny_recall": 50.78431372549019
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 68.79726323370544,
+              "fp_per_image_iou50_at_025": 17.95703125,
+              "tiny_recall50_at_025": 47.84313725490196
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 0.8937070774083743
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 0.42480022631652814
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 6.081472673253177
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 14.452491227259296
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 16.74317710081277
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 14.849924674778151
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 3.3967446072680065
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 2.041908501194947
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 133
+              },
+              "other": {
+                "n": 223,
+                "hit": 118
+              }
+            }
+          },
+          "ABC": {
+            "curves": {
+              "10": {
+                "threshold": 0.3775406777858734,
+                "fp_per_image": 9.994140625,
+                "recall": 63.161685271876124,
+                "tiny_recall": 36.07843137254902
+              },
+              "20": {
+                "threshold": 0.2743513584136963,
+                "fp_per_image": 19.9453125,
+                "recall": 69.53546993158085,
+                "tiny_recall": 44.509803921568626
+              },
+              "25": {
+                "threshold": 0.24508501589298248,
+                "fp_per_image": 24.92578125,
+                "recall": 71.29996398991717,
+                "tiny_recall": 48.03921568627451
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 71.11991357580122,
+              "fp_per_image_iou50_at_025": 23.771484375,
+              "tiny_recall50_at_025": 47.64705882352941
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 0.504513102340401
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 3.38048090523338
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 2.6432638573085283
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 10.866984573003421
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 15.976798153326786
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 14.910128542610948
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 4.756268212915129
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 4.162332716788162
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 122
+              },
+              "other": {
+                "n": 223,
+                "hit": 105
+              }
+            }
+          },
+          "ABC_off": {
+            "curves": {
+              "10": {
+                "threshold": 0.39326852560043335,
+                "fp_per_image": 9.9921875,
+                "recall": 62.31544832553115,
+                "tiny_recall": 34.705882352941174
+              },
+              "20": {
+                "threshold": 0.28776782751083374,
+                "fp_per_image": 19.90625,
+                "recall": 69.13935902052575,
+                "tiny_recall": 43.529411764705884
+              },
+              "25": {
+                "threshold": 0.2583259642124176,
+                "fp_per_image": 24.81640625,
+                "recall": 70.86784299603889,
+                "tiny_recall": 46.470588235294116
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 71.37198415556355,
+              "fp_per_image_iou50_at_025": 26.244140625,
+              "tiny_recall50_at_025": 47.05882352941177
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 0.8412132529015535
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 3.7326732673267333
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 3.0697454630088363
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 10.632749939958567
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 16.31758410561203
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 14.68420089274256
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 4.355885248988807
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 4.079207920792079
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 121
+              },
+              "other": {
+                "n": 223,
+                "hit": 101
+              }
+            }
+          },
+          "ABC_self": {
+            "curves": {
+              "10": {
+                "threshold": 0.3970029056072235,
+                "fp_per_image": 9.96484375,
+                "recall": 62.513503781058695,
+                "tiny_recall": 35.09803921568628
+              },
+              "20": {
+                "threshold": 0.28937169909477234,
+                "fp_per_image": 19.95703125,
+                "recall": 69.24738926899532,
+                "tiny_recall": 43.92156862745098
+              },
+              "25": {
+                "threshold": 0.25982561707496643,
+                "fp_per_image": 24.90234375,
+                "recall": 71.2099387828592,
+                "tiny_recall": 46.470588235294116
+              }
+            },
+            "fixed025": {
+              "all_recall50_at_025": 71.51602448685632,
+              "fp_per_image_iou50_at_025": 26.45703125,
+              "tiny_recall50_at_025": 46.86274509803921
+            },
+            "tiny_classes": {
+              "people": {
+                "count": 31,
+                "images": 22,
+                "ap": 1.0612620459468847
+              },
+              "rider": {
+                "count": 16,
+                "images": 6,
+                "ap": 3.7326732673267333
+              },
+              "bicycle": {
+                "count": 0,
+                "images": 0,
+                "ap": null
+              },
+              "motor": {
+                "count": 17,
+                "images": 5,
+                "ap": 3.0018351018559835
+              },
+              "vehicle": {
+                "count": 93,
+                "images": 42,
+                "ap": 11.015455358699533
+              },
+              "traffic-sign": {
+                "count": 129,
+                "images": 86,
+                "ap": 16.04970072363281
+              },
+              "traffic-light": {
+                "count": 174,
+                "images": 69,
+                "ap": 14.535256777189142
+              },
+              "traffic-camera": {
+                "count": 38,
+                "images": 21,
+                "ap": 4.425600583786738
+              },
+              "warning-cone": {
+                "count": 12,
+                "images": 4,
+                "ap": 3.7006337188340677
+              }
+            },
+            "recall20": {
+              "visible": {
+                "n": 287,
+                "hit": 123
+              },
+              "other": {
+                "n": 223,
+                "hit": 101
+              }
+            }
+          }
+        },
+        "pairs": [
+          {
+            "left": "ABC",
+            "right": "R",
+            "AP": {
+              "delta": -0.08783759982141959,
+              "ci95": [
+                -0.8217119130708196,
+                0.9980682250457027
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": -0.21043200309555932,
+              "ci95": [
+                -3.2032095848869395,
+                1.2857656104988775
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 105,
+                "left_only": 17,
+                "right_only": 28,
+                "neither": 137,
+                "delta_recall_pp": -3.832752613240418
+              },
+              "other": {
+                "n": 223,
+                "both": 94,
+                "left_only": 11,
+                "right_only": 24,
+                "neither": 94,
+                "delta_recall_pp": -5.829596412556054
+              }
+            }
+          },
+          {
+            "left": "ABC",
+            "right": "ABC_off",
+            "AP": {
+              "delta": 0.0969905628573251,
+              "ci95": [
+                -0.14245222651293518,
+                0.3131354750208706
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": -0.06406125347555047,
+              "ci95": [
+                -0.41400381101238315,
+                0.7600881733489553
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 119,
+                "left_only": 3,
+                "right_only": 2,
+                "neither": 163,
+                "delta_recall_pp": 0.34843205574912894
+              },
+              "other": {
+                "n": 223,
+                "both": 101,
+                "left_only": 4,
+                "right_only": 0,
+                "neither": 118,
+                "delta_recall_pp": 1.7937219730941705
+              }
+            }
+          },
+          {
+            "left": "ABC",
+            "right": "ABC_self",
+            "AP": {
+              "delta": 0.15219980949645873,
+              "ci95": [
+                -0.08455074999282387,
+                0.33636327691860646
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": -0.04020593921814086,
+              "ci95": [
+                -1.4276495339333923,
+                0.2764128680049015
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 120,
+                "left_only": 2,
+                "right_only": 3,
+                "neither": 162,
+                "delta_recall_pp": -0.34843205574912894
+              },
+              "other": {
+                "n": 223,
+                "both": 101,
+                "left_only": 4,
+                "right_only": 0,
+                "neither": 118,
+                "delta_recall_pp": 1.7937219730941705
+              }
+            }
+          },
+          {
+            "left": "ABC_off",
+            "right": "R",
+            "AP": {
+              "delta": -0.1848281626787447,
+              "ci95": [
+                -0.9287720155365543,
+                0.9350058661374013
+              ],
+              "valid": 1000
+            },
+            "APeS": {
+              "delta": -0.14637074962000884,
+              "ci95": [
+                -3.0095321798278114,
+                1.3388561462604371
+              ],
+              "valid": 966
+            },
+            "matched20": {
+              "visible": {
+                "n": 287,
+                "both": 104,
+                "left_only": 17,
+                "right_only": 29,
+                "neither": 137,
+                "delta_recall_pp": -4.181184668989547
+              },
+              "other": {
+                "n": 223,
+                "both": 91,
+                "left_only": 10,
+                "right_only": 27,
+                "neither": 95,
+                "delta_recall_pp": -7.623318385650224
+              }
+            }
+          }
+        ],
+        "factorial": {}
+      }
+    }
+  },
+  "means": {
+    "5": [
+      {
+        "left": "ABC",
+        "right": "R",
+        "AP": {
+          "deltas": [
+            1.2183586036089906,
+            -0.08783759982141959
+          ],
+          "mean": 0.5652605018937855,
+          "both_positive": false
+        },
+        "APeS": {
+          "deltas": [
+            2.3641953760203744,
+            -0.21043200309555932
+          ],
+          "mean": 1.0768816864624076,
+          "both_positive": false
+        }
+      },
+      {
+        "left": "ABC",
+        "right": "ABC_off",
+        "AP": {
+          "deltas": [
+            -0.2283360473695275,
+            0.0969905628573251
+          ],
+          "mean": -0.0656727422561012,
+          "both_positive": false
+        },
+        "APeS": {
+          "deltas": [
+            0.2935597385524389,
+            -0.06406125347555047
+          ],
+          "mean": 0.11474924253844421,
+          "both_positive": false
+        }
+      },
+      {
+        "left": "ABC",
+        "right": "ABC_self",
+        "AP": {
+          "deltas": [
+            -0.10153736247312395,
+            0.15219980949645873
+          ],
+          "mean": 0.02533122351166739,
+          "both_positive": false
+        },
+        "APeS": {
+          "deltas": [
+            0.09440608152297081,
+            -0.04020593921814086
+          ],
+          "mean": 0.027100071152414973,
+          "both_positive": false
+        }
+      },
+      {
+        "left": "ABC_off",
+        "right": "R",
+        "AP": {
+          "deltas": [
+            1.4466946509785181,
+            -0.1848281626787447
+          ],
+          "mean": 0.6309332441498867,
+          "both_positive": false
+        },
+        "APeS": {
+          "deltas": [
+            2.0706356374679356,
+            -0.14637074962000884
+          ],
+          "mean": 0.9621324439239634,
+          "both_positive": false
+        }
+      }
+    ]
+  },
+  "validation": {
+    "study": "20fe3b15b3ddc817338ecd9bd2f51bdd183f6eb2cd69ddba4a506c0affe0c554",
+    "arms": [
+      "R",
+      "ABC"
+    ],
+    "results": {
+      "44": {
+        "5": {
+          "arms": {
+            "R": {
+              "key": {
+                "seed": 44,
+                "arm": "R",
+                "epoch": 5,
+                "study": "20fe3b15b3ddc817338ecd9bd2f51bdd183f6eb2cd69ddba4a506c0affe0c554",
+                "geometry": "c958ed96eb26fabf5251f14e71c34603b963caae1873b632aff4bf2204fee40e",
+                "snapshot_sha256": "745a46266f7e953a8da2a6433308f60893776fe7f2b4f9de26f2df91c8d5556b"
+              },
+              "metrics": {
+                "AP": 18.288083617389077,
+                "AP50": 38.14285278377856,
+                "AP75": 15.289467728763967,
+                "APeS": 6.362203771745263,
+                "classes": [
+                  16.548169278705046,
+                  6.886104870924105,
+                  2.444098566023544,
+                  13.456291454376428,
+                  34.90421647461373,
+                  33.86591083071609,
+                  27.84481999718689,
+                  6.267687096372379,
+                  22.375453987583445
+                ]
+              },
+              "curves": {
+                "10": {
+                  "threshold": 0.32766830921173096,
+                  "fp_per_image": 9.985449471795894,
+                  "recall": 61.53612845673506,
+                  "tiny_recall": 38.7580706418534
+                },
+                "20": {
+                  "threshold": 0.24077458679676056,
+                  "fp_per_image": 19.999402033087502,
+                  "recall": 68.15343443354148,
+                  "tiny_recall": 46.80972274971516
+                },
+                "25": {
+                  "threshold": 0.21601155400276184,
+                  "fp_per_image": 24.981064381104247,
+                  "recall": 69.86975914362176,
+                  "tiny_recall": 49.06950246866692
+                }
+              },
+              "images": 5017,
+              "tiles": 109126,
+              "local_sha256": "80be4a8bda5628d12d57dca4bad799e17be712c8556e464fb060eca8bcac664c",
+              "prediction_sha256": "25e5b7d1a6d06725186456e7b732cb224926c3ae80cf70e49694d3c9d1ab5812",
+              "final_session_seconds": 904.2980266399682,
+              "recall20": {
+                "visible": {
+                  "n": 2686,
+                  "hit": 1292
+                },
+                "other": {
+                  "n": 2580,
+                  "hit": 1173
+                }
+              }
+            },
+            "ABC": {
+              "key": {
+                "seed": 44,
+                "arm": "ABC",
+                "epoch": 5,
+                "study": "20fe3b15b3ddc817338ecd9bd2f51bdd183f6eb2cd69ddba4a506c0affe0c554",
+                "geometry": "c958ed96eb26fabf5251f14e71c34603b963caae1873b632aff4bf2204fee40e",
+                "snapshot_sha256": "b16f6bffa174d8e166a724d629d889058a83c7cc64750fea9a375bbc91f2ed5a"
+              },
+              "metrics": {
+                "AP": 18.80826824977625,
+                "AP50": 39.60209348391025,
+                "AP75": 15.697262684555216,
+                "APeS": 6.962468418212965,
+                "classes": [
+                  18.613643653813856,
+                  8.69091293054112,
+                  3.740170476179828,
+                  14.345093527583016,
+                  34.80552831563596,
+                  33.654332348258194,
+                  27.402338629198255,
+                  6.8391263518854135,
+                  21.18326801489065
+                ]
+              },
+              "curves": {
+                "10": {
+                  "threshold": 0.31153160333633423,
+                  "fp_per_image": 9.955351803866852,
+                  "recall": 61.81980374665477,
+                  "tiny_recall": 37.4097987086973
+                },
+                "20": {
+                  "threshold": 0.23231014609336853,
+                  "fp_per_image": 19.81044448873829,
+                  "recall": 68.01605709188225,
+                  "tiny_recall": 44.85377895936195
+                },
+                "25": {
+                  "threshold": 0.20946967601776123,
+                  "fp_per_image": 24.89276460035878,
+                  "recall": 70.02676181980375,
+                  "tiny_recall": 47.075579187238894
+                }
+              },
+              "images": 5017,
+              "tiles": 109126,
+              "local_sha256": "79b60d1e0ee67555bee5d46f4cd7ecd91273548b50ff963ea233a175b48fcfa5",
+              "prediction_sha256": "da60a7fb95c6016a5ec4df217fa6570bd91c847709ed4b44ab801ec7d294c46e",
+              "final_session_seconds": 987.3890082209837,
+              "recall20": {
+                "visible": {
+                  "n": 2686,
+                  "hit": 1254
+                },
+                "other": {
+                  "n": 2580,
+                  "hit": 1108
+                }
+              }
+            }
+          },
+          "pairs": [
+            {
+              "left": "ABC",
+              "right": "R",
+              "AP": {
+                "delta": 0.5201846323871742,
+                "ci95": [
+                  0.2567493448838977,
+                  0.8038218160497713
+                ],
+                "valid": 1000
+              },
+              "APeS": {
+                "delta": 0.6002646464677017,
+                "ci95": [
+                  -0.04695407036661835,
+                  1.2025868146450103
+                ],
+                "valid": 1000
+              },
+              "matched20": {
+                "visible": {
+                  "n": 2686,
+                  "both": 1052,
+                  "left_only": 202,
+                  "right_only": 240,
+                  "neither": 1192,
+                  "delta_recall_pp": -1.4147431124348473
+                },
+                "other": {
+                  "n": 2580,
+                  "both": 936,
+                  "left_only": 172,
+                  "right_only": 237,
+                  "neither": 1235,
+                  "delta_recall_pp": -2.5193798449612403
+                }
+              }
+            }
+          ]
+        }
+      },
+      "45": {
+        "5": {
+          "arms": {
+            "R": {
+              "key": {
+                "seed": 45,
+                "arm": "R",
+                "epoch": 5,
+                "study": "20fe3b15b3ddc817338ecd9bd2f51bdd183f6eb2cd69ddba4a506c0affe0c554",
+                "geometry": "c958ed96eb26fabf5251f14e71c34603b963caae1873b632aff4bf2204fee40e",
+                "snapshot_sha256": "92bbe6f2c07592202e6da44e80fd5a6d1d4620a4065b09deda5865f413a8dae9"
+              },
+              "metrics": {
+                "AP": 18.108190736489636,
+                "AP50": 38.58069789627292,
+                "AP75": 15.067787337745633,
+                "APeS": 6.183660231462521,
+                "classes": [
+                  18.81405307363354,
+                  7.192156687470232,
+                  3.9428583355071614,
+                  11.069949025278843,
+                  34.03649783300917,
+                  33.42221354409305,
+                  26.360056093546063,
+                  6.860850667472194,
+                  21.275081368396478
+                ]
+              },
+              "curves": {
+                "10": {
+                  "threshold": 0.3319854736328125,
+                  "fp_per_image": 9.97030097667929,
+                  "recall": 61.5628902765388,
+                  "tiny_recall": 38.663121914166354
+                },
+                "20": {
+                  "threshold": 0.2422056347131729,
+                  "fp_per_image": 19.91528802072952,
+                  "recall": 68.28902765388047,
+                  "tiny_recall": 47.41739460691227
+                },
+                "25": {
+                  "threshold": 0.21601155400276184,
+                  "fp_per_image": 24.87362965915886,
+                  "recall": 70.13737734165923,
+                  "tiny_recall": 49.75313330801367
+                }
+              },
+              "images": 5017,
+              "tiles": 109126,
+              "local_sha256": "61c345d83399f6190ecbd6f51d66eadaec3898496776831caa02c82eb981fd9e",
+              "prediction_sha256": "78db193c9430f04c8b7322ef5d640ae2f01d3a64768756048f4d59a2b974d291",
+              "final_session_seconds": 900.0984202629188,
+              "recall20": {
+                "visible": {
+                  "n": 2686,
+                  "hit": 1321
+                },
+                "other": {
+                  "n": 2580,
+                  "hit": 1176
+                }
+              }
+            },
+            "ABC": {
+              "key": {
+                "seed": 45,
+                "arm": "ABC",
+                "epoch": 5,
+                "study": "20fe3b15b3ddc817338ecd9bd2f51bdd183f6eb2cd69ddba4a506c0affe0c554",
+                "geometry": "c958ed96eb26fabf5251f14e71c34603b963caae1873b632aff4bf2204fee40e",
+                "snapshot_sha256": "b464b0056e102bb853ab8203994d3968d6027d900287bcddee0a7d7995296cbb"
+              },
+              "metrics": {
+                "AP": 17.598481613350792,
+                "AP50": 37.55334026516893,
+                "AP75": 14.570693942955446,
+                "APeS": 6.147868578698866,
+                "classes": [
+                  18.99359168340275,
+                  9.003666072916886,
+                  2.8010809466836313,
+                  7.845613474416919,
+                  34.06967946328411,
+                  32.30036529382086,
+                  25.781448524709067,
+                  5.297950409871587,
+                  22.292938651051315
+                ]
+              },
+              "curves": {
+                "10": {
+                  "threshold": 0.382602721452713,
+                  "fp_per_image": 9.983854893362567,
+                  "recall": 61.09723461195361,
+                  "tiny_recall": 37.23889099886062
+                },
+                "20": {
+                  "threshold": 0.27747300267219543,
+                  "fp_per_image": 19.999202710783337,
+                  "recall": 67.9322033898305,
+                  "tiny_recall": 46.05013292821876
+                },
+                "25": {
+                  "threshold": 0.24798744916915894,
+                  "fp_per_image": 24.90751445086705,
+                  "recall": 69.70740410347904,
+                  "tiny_recall": 48.385871629320164
+                }
+              },
+              "images": 5017,
+              "tiles": 109126,
+              "local_sha256": "146679b42c64e5e44d3e0a061897841649349029ea55fbe341048d71f1548513",
+              "prediction_sha256": "cd66e61e7641265130cbc20f2224cacd286b86d1f3ac7a92994255fcce31c278",
+              "final_session_seconds": 976.9888552470366,
+              "recall20": {
+                "visible": {
+                  "n": 2686,
+                  "hit": 1287
+                },
+                "other": {
+                  "n": 2580,
+                  "hit": 1138
+                }
+              }
+            }
+          },
+          "pairs": [
+            {
+              "left": "ABC",
+              "right": "R",
+              "AP": {
+                "delta": -0.509709123138844,
+                "ci95": [
+                  -0.7935342708269546,
+                  -0.1583087127973957
+                ],
+                "valid": 1000
+              },
+              "APeS": {
+                "delta": -0.03579165276365526,
+                "ci95": [
+                  -0.6135013250249243,
+                  0.5820558635992549
+                ],
+                "valid": 1000
+              },
+              "matched20": {
+                "visible": {
+                  "n": 2686,
+                  "both": 1082,
+                  "left_only": 205,
+                  "right_only": 239,
+                  "neither": 1160,
+                  "delta_recall_pp": -1.2658227848101267
+                },
+                "other": {
+                  "n": 2580,
+                  "both": 959,
+                  "left_only": 179,
+                  "right_only": 217,
+                  "neither": 1225,
+                  "delta_recall_pp": -1.4728682170542635
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "means": {
+      "5": [
+        {
+          "left": "ABC",
+          "right": "R",
+          "AP": {
+            "deltas": [
+              0.5201846323871742,
+              -0.509709123138844
+            ],
+            "mean": 0.005237754624165092,
+            "both_positive": false
+          },
+          "APeS": {
+            "deltas": [
+              0.6002646464677017,
+              -0.03579165276365526
+            ],
+            "mean": 0.28223649685202323,
+            "both_positive": false
+          }
+        }
+      ]
+    },
+    "split": "converted val5017, 56050 boxes, 5266 tiny, no ignore regions, A only; not official test"
+  }
+}
